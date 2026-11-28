@@ -118,7 +118,7 @@ def _coletar_bling(empresa: str) -> dict[str, dict]:
     result: dict[str, dict] = {}
     pagina = 1
     while True:
-        for _ in range(3):
+        for _ in range(5):
             try:
                 r = requests.get(
                     f"{BLING_BASE}/produtos",
@@ -126,8 +126,9 @@ def _coletar_bling(empresa: str) -> dict[str, dict]:
                     params={"pagina": pagina, "limite": 100, "situacao": "A", "tipo": "P"},
                     timeout=25,
                 )
-                if r.status_code == 429:
-                    time.sleep(3)
+                if r.status_code in (429, 401):
+                    # 401: token renovado no meio da coleta (refresh forçado 3h) → relê o token
+                    time.sleep(5 if r.status_code == 401 else 3)
                     continue
                 break
             except Exception:
@@ -404,6 +405,42 @@ def _estrutura_kit(pid: int) -> list[tuple[int, float]] | None:
     return comps
 
 
+_saldo_extra_cache: dict[str, tuple[float, float] | None] = {}
+
+
+def _get_json(empresa: str, path: str, params: dict | None = None) -> dict | None:
+    for _ in range(4):
+        try:
+            r = requests.get(f"{BLING_BASE}{path}", headers=_bling_hdrs(empresa), params=params, timeout=25)
+            if r.status_code == 429:
+                time.sleep(3)
+                continue
+            time.sleep(0.35)
+            return r.json() if r.ok else None
+        except Exception:
+            time.sleep(2)
+    return None
+
+
+def _saldo_componente_extra(cid: int, cod: str) -> tuple[float, float] | None:
+    """(saldo Shinsei, saldo AKG) de componente fora da listagem (ex.: variação). Cache por execução."""
+    if cod in _saldo_extra_cache:
+        return _saldo_extra_cache[cod]
+    d = _get_json("shinsei", "/estoques/saldos", {"idsProdutos[]": cid})
+    linhas = (d or {}).get("data") or []
+    if d is None:
+        return None  # falha de API: não cacheia
+    shin = float((linhas[0].get("saldoVirtualTotal") if linhas else 0) or 0)
+    a = _get_json("akg", "/produtos", {"codigo": cod, "limite": 5})
+    akg_s = 0.0
+    for p in ((a or {}).get("data") or []):
+        if str(p.get("codigo") or "").strip() == cod:
+            akg_s = float(((p.get("estoque") or {}).get("saldoVirtualTotal")) or 0)
+            break
+    _saldo_extra_cache[cod] = (shin, akg_s)
+    return shin, akg_s
+
+
 def _ref_kit(kit_id: int, shinsei: dict, akg: dict, codigo_por_id: dict) -> float | None:
     comps = _estrutura_kit(kit_id)
     if not comps:
@@ -418,9 +455,16 @@ def _ref_kit(kit_id: int, shinsei: dict, akg: dict, codigo_por_id: dict) -> floa
                 return None
             _codigo_por_id_cache[cid] = cod
         shin = (shinsei.get(cod) or {}).get("saldo")
+        akg_s = (akg.get(cod) or {}).get("saldo")
         if shin is None:
-            return None  # componente inativo/desconhecido → não arrisca
-        tot = shin + ((akg.get(cod) or {}).get("saldo") or 0)
+            # Variação (filha) não vem na listagem /produtos → busca saldo direto
+            extra = _saldo_componente_extra(cid, cod)
+            if extra is None:
+                return None
+            shin, akg_extra = extra
+            if akg_s is None:
+                akg_s = akg_extra
+        tot = shin + (akg_s or 0)
         possiveis.append(math.floor(tot / qtd))
     return float(max(0, min(possiveis)))
 
@@ -471,6 +515,7 @@ def _job_estoque_universal():
     # 7. Cruzamento — iterar sobre todos os SKUs Shinsei
     # 7a. Kits presentes em algum canal → referência por componente
     _eu_cache["etapa"] = "calculando kits por componente"
+    _saldo_extra_cache.clear()  # saldo muda entre execuções; estrutura/código ficam em cache
     codigo_por_id = {int(v["id"]): k for k, v in shinsei.items() if v.get("id")}
     ref_kits: dict[str, float] = {}
     kits_sem_estrutura = 0
