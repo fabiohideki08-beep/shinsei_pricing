@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import json
 import logging
+import math
 import os
 import threading
 import time
@@ -364,6 +365,66 @@ def _coletar_shopee() -> dict[str, int]:
 # Job principal
 # ─────────────────────────────────────────────────────────────────────────────
 
+# ─────────────────────────────────────────────────────────────────────────────
+# Kits (formato E): referência por COMPONENTE, igual ao Bling/Horus
+#   kit = min( floor((Shinsei + AKG do componente) / qtd) ), piso 0
+# Somar o saldo virtual do kit nas duas empresas dá falso 0 quando um componente
+# compartilhado (ex.: Ox 20vol) está −1 na AKG mas sobra na Shinsei (28/11/2026).
+# ─────────────────────────────────────────────────────────────────────────────
+
+_kit_estrutura_cache: dict[int, list[tuple[int, float]] | None] = {}
+_codigo_por_id_cache: dict[int, str] = {}
+
+
+def _get_produto_shinsei(pid: int) -> dict | None:
+    for _ in range(4):
+        try:
+            r = requests.get(f"{BLING_BASE}/produtos/{pid}", headers=_bling_hdrs("shinsei"), timeout=25)
+            if r.status_code == 429:
+                time.sleep(3)
+                continue
+            time.sleep(0.35)
+            return r.json().get("data") if r.ok else None
+        except Exception:
+            time.sleep(2)
+    return None
+
+
+def _estrutura_kit(pid: int) -> list[tuple[int, float]] | None:
+    """[(id_componente, qtd)] do kit no Bling Shinsei; None se não conseguir ler."""
+    if pid in _kit_estrutura_cache:
+        return _kit_estrutura_cache[pid]
+    det = _get_produto_shinsei(pid)
+    if det is None:
+        return None  # não cacheia falha
+    comps = [(int((c.get("produto") or {}).get("id") or 0), float(c.get("quantidade") or 0))
+             for c in ((det.get("estrutura") or {}).get("componentes") or [])]
+    comps = [c for c in comps if c[0] and c[1] > 0] or None
+    _kit_estrutura_cache[pid] = comps
+    return comps
+
+
+def _ref_kit(kit_id: int, shinsei: dict, akg: dict, codigo_por_id: dict) -> float | None:
+    comps = _estrutura_kit(kit_id)
+    if not comps:
+        return None
+    possiveis = []
+    for cid, qtd in comps:
+        cod = codigo_por_id.get(cid) or _codigo_por_id_cache.get(cid)
+        if not cod:
+            det = _get_produto_shinsei(cid)
+            cod = str((det or {}).get("codigo") or "").strip()
+            if not cod:
+                return None
+            _codigo_por_id_cache[cid] = cod
+        shin = (shinsei.get(cod) or {}).get("saldo")
+        if shin is None:
+            return None  # componente inativo/desconhecido → não arrisca
+        tot = shin + ((akg.get(cod) or {}).get("saldo") or 0)
+        possiveis.append(math.floor(tot / qtd))
+    return float(max(0, min(possiveis)))
+
+
 def _job_estoque_universal():
     _eu_cache.clear()
     _eu_cache.update({
@@ -408,6 +469,24 @@ def _job_estoque_universal():
     _eu_cache["canais"]["shopee"] = {"total": len(shopee), "ok": bool(shopee)}
 
     # 7. Cruzamento — iterar sobre todos os SKUs Shinsei
+    # 7a. Kits presentes em algum canal → referência por componente
+    _eu_cache["etapa"] = "calculando kits por componente"
+    codigo_por_id = {int(v["id"]): k for k, v in shinsei.items() if v.get("id")}
+    ref_kits: dict[str, float] = {}
+    kits_sem_estrutura = 0
+    for sku, info in shinsei.items():
+        if info.get("formato") != "E" or not info.get("id"):
+            continue
+        if not (ml_shin.get(sku) or ml_akg_data.get(sku) or sku in shopify or sku in shopee):
+            continue
+        rk = _ref_kit(int(info["id"]), shinsei, akg, codigo_por_id)
+        if rk is None:
+            kits_sem_estrutura += 1
+        else:
+            ref_kits[sku] = rk
+    _eu_cache["kits_por_componente"] = len(ref_kits)
+    _eu_cache["kits_sem_estrutura"] = kits_sem_estrutura
+
     _eu_cache["etapa"] = "cruzando dados"
     skus_result = []
     divergencias = 0
@@ -420,8 +499,11 @@ def _job_estoque_universal():
         # Referência dos canais = depósito MULTIEMPRESA (Geral Shinsei + Geral AKG).
         # Confirmado 28/11: Shopify/Shopee/ML batem com a soma (ex.: 42+2=44, 22-4=18).
         # A API do Bling devolve 0 para o depósito multiempresa, então somamos aqui.
-        # Canal não mostra negativo → piso 0.
-        ref = max(0.0, shin_saldo + (akg_saldo or 0))
+        # Canal não mostra negativo → piso 0. Kits: por componente (ref_kits).
+        ref = ref_kits.get(sku)
+        ref_fonte = "kit_componentes" if ref is not None else "soma_empresas"
+        if ref is None:
+            ref = max(0.0, shin_saldo + (akg_saldo or 0))
         ml_shin_info   = ml_shin.get(sku)
         ml_akg_info    = ml_akg_data.get(sku)
         # Exibe o anúncio mais distante da referência (o que precisa de atenção)
@@ -473,6 +555,7 @@ def _job_estoque_universal():
             "bling_shinsei": shin_saldo,
             "bling_akg":     akg_saldo,
             "multiempresa":  ref,            # referência dos canais (Geral Shinsei + Geral AKG)
+            "ref_fonte":     ref_fonte,      # kit_componentes | soma_empresas
             "ml_shinsei":    ml_shin_qty,
             "ml_akg":        ml_akg_qty,
             "ml_shinsei_ids": ml_shin_ids,   # MLBs do canal Shinsei com divergência
