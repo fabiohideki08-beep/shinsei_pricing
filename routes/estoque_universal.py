@@ -159,7 +159,25 @@ def _coletar_bling(empresa: str) -> dict[str, dict]:
 # Coleta ML (todos os items ativos)
 # ─────────────────────────────────────────────────────────────────────────────
 
-def _coletar_ml(empresa: str) -> dict[str, dict]:
+def _sku_ml(obj: dict, codigos: set | None = None) -> str:
+    """SKU do anúncio/variação ML — mesma regra do Horus (estoque_sync._sku_ml):
+    atributo SELLER_SKU se existe no Bling > seller_custom_field se existe no Bling >
+    atributo > legado. (29/11: 313 anúncios com os 2 campos divergentes.)"""
+    legado = str(obj.get("seller_custom_field") or "").strip()
+    attr = ""
+    for a in obj.get("attributes") or []:
+        if a.get("id") == "SELLER_SKU":
+            attr = str(a.get("value_name") or "").strip()
+            break
+    if codigos:
+        if attr in codigos:
+            return attr
+        if legado in codigos:
+            return legado
+    return attr or legado
+
+
+def _coletar_ml(empresa: str, codigos: set | None = None) -> dict[str, dict]:
     """
     Retorna {sku: {"qty": N, "item_ids": ["MLB123", ...]}} para itens ML ativos.
     Um SKU pode ter múltiplos anúncios (item_ids) — todos são registrados.
@@ -199,23 +217,35 @@ def _coletar_ml(empresa: str) -> dict[str, dict]:
             break
 
         # Buscar detalhes em batch (até 20 por vez)
+        hdr = {"Authorization": f"Bearer {token}"}
         for i in range(0, len(item_ids), 20):
             batch = item_ids[i:i+20]
-            ids_str = ",".join(batch)
+            itens: list[dict] = []
             try:
-                rb = requests.get(
-                    f"{ML_BASE}/items",
-                    headers={"Authorization": f"Bearer {token}"},
-                    params={"ids": ids_str, "attributes": "id,seller_custom_field,available_quantity"},
-                    timeout=25,
-                )
-                if not rb.ok:
-                    continue
-                for entry in rb.json():
-                    item = entry.get("body", {}) if "body" in entry else entry
-                    mlb_id = str(item.get("id") or "").strip()
-                    sku    = str(item.get("seller_custom_field") or "").strip()
-                    qty    = int(item.get("available_quantity", 0) or 0)
+                rb = requests.get(f"{ML_BASE}/items", headers=hdr,
+                                  params={"ids": ",".join(batch), "include_attributes": "all"},
+                                  timeout=25)
+                if rb.ok:
+                    itens = [e.get("body", {}) for e in rb.json() if e.get("code") == 200]
+                else:
+                    # Lote pode voltar 403 embora cada item responda 200 sozinho
+                    for iid in batch:
+                        ri = requests.get(f"{ML_BASE}/items/{iid}", headers=hdr,
+                                          params={"include_attributes": "all"}, timeout=25)
+                        if ri.ok:
+                            itens.append(ri.json())
+                        time.sleep(0.05)
+            except Exception:
+                pass
+            for item in itens:
+                mlb_id = str(item.get("id") or "").strip()
+                vars_ = item.get("variations") or []
+                # Anúncio com variações: cada variação tem SKU e estoque próprios
+                pares = ([(_sku_ml(v, codigos) or _sku_ml(item, codigos),
+                           int(v.get("available_quantity", 0) or 0)) for v in vars_]
+                         if vars_ else
+                         [(_sku_ml(item, codigos), int(item.get("available_quantity", 0) or 0))])
+                for sku, qty in pares:
                     if not sku:
                         continue
                     if sku not in result:
@@ -227,8 +257,6 @@ def _coletar_ml(empresa: str) -> dict[str, dict]:
                     result[sku]["qty"] = max(result[sku]["qtys"].values() or [qty])
                     if mlb_id and mlb_id not in result[sku]["item_ids"]:
                         result[sku]["item_ids"].append(mlb_id)
-            except Exception:
-                pass
             time.sleep(0.1)
 
         total = data.get("paging", {}).get("total", 0)
@@ -523,12 +551,13 @@ def _job_estoque_universal():
 
     # 3. ML Shinsei
     _eu_cache["etapa"] = "coletando ML Shinsei"
-    ml_shin = _coletar_ml("shinsei")
+    codigos_bling = set(shinsei) | set(akg)
+    ml_shin = _coletar_ml("shinsei", codigos_bling)
     _eu_cache["canais"]["ml_shinsei"] = {"total": len(ml_shin), "ok": bool(ml_shin)}
 
     # 4. ML AKG
     _eu_cache["etapa"] = "coletando ML AKG"
-    ml_akg_data = _coletar_ml("akg")
+    ml_akg_data = _coletar_ml("akg", codigos_bling)
     _eu_cache["canais"]["ml_akg"] = {"total": len(ml_akg_data), "ok": bool(ml_akg_data)}
 
     # 5. Shopify
@@ -564,6 +593,8 @@ def _job_estoque_universal():
     _eu_cache["etapa"] = "cruzando dados"
     skus_result = []
     divergencias = 0
+    resumo_risco = {"acima": 0, "abaixo": 0}
+    por_canal: dict[str, dict] = {}
 
     for sku, shin_info in shinsei.items():
         shin_saldo = shin_info["saldo"]
@@ -626,8 +657,27 @@ def _job_estoque_universal():
             ref_fonte = "pai_variacoes"
 
         tem_divergencia = bool(canais_divergentes)
+        # Classificação: canal ACIMA do real = risco de vender sem estoque;
+        # só ABAIXO = perda de venda (não vende o que tem).
+        _qty_canal = {"ml_shinsei": ml_shin_info, "ml_akg": ml_akg_info,
+                      "shopify": shopify_qty, "shopee": shopee_qty}
+        excesso = 0.0
+        falta = 0.0
+        for c in canais_divergentes:
+            v = _qty_canal[c]
+            qs = list((v.get("qtys") or {"_": v["qty"]}).values()) if isinstance(v, dict) else [v]
+            for q in qs:
+                excesso = max(excesso, q - ref)
+                falta = max(falta, ref - q)
+        risco = "acima" if excesso > 0 else ("abaixo" if tem_divergencia else None)
         if tem_divergencia:
             divergencias += 1
+            resumo_risco[risco] += 1
+            for c in canais_divergentes:
+                v = _qty_canal[c]
+                qs = list((v.get("qtys") or {"_": v["qty"]}).values()) if isinstance(v, dict) else [v]
+                por_canal.setdefault(c, {"acima": 0, "abaixo": 0})[
+                    "acima" if any(q > ref for q in qs) else "abaixo"] += 1
 
         skus_result.append({
             "sku": sku,
@@ -647,9 +697,15 @@ def _job_estoque_universal():
             "divergencias":  canais_divergentes,
             "ausentes":      canais_ausentes,
             "tem_divergencia": tem_divergencia,
+            "risco":         risco,          # acima (vende sem ter) | abaixo (perde venda) | None
+            "excesso":       excesso,        # maior unidade a mais anunciada
+            "falta":         falta,          # maior unidade a menos anunciada
         })
 
     _eu_cache["total_divergencias"] = divergencias
+    _eu_cache["divergencias_risco"] = resumo_risco["acima"]
+    _eu_cache["divergencias_perda"] = resumo_risco["abaixo"]
+    _eu_cache["divergencias_por_canal"] = por_canal
     _eu_cache["skus"] = skus_result
     _eu_cache["status"] = "concluido"
     _eu_cache["etapa"] = "concluido"
@@ -704,6 +760,9 @@ def status_estoque_universal():
         "etapa": _eu_cache.get("etapa"),
         "total_skus_shinsei": _eu_cache.get("total_skus_shinsei", 0),
         "total_divergencias": _eu_cache.get("total_divergencias", 0),
+        "divergencias_risco": _eu_cache.get("divergencias_risco"),
+        "divergencias_perda": _eu_cache.get("divergencias_perda"),
+        "divergencias_por_canal": _eu_cache.get("divergencias_por_canal", {}),
         "canais": _eu_cache.get("canais", {}),
         "iniciado_em": _eu_cache.get("iniciado_em"),
         "concluido_em": _eu_cache.get("concluido_em"),
