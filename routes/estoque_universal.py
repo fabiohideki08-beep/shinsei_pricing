@@ -422,6 +422,29 @@ def _get_json(empresa: str, path: str, params: dict | None = None) -> dict | Non
     return None
 
 
+def _expandir_variacoes(empresa: str, dados: dict) -> int:
+    """Variações-filhas não vêm na listagem /produtos: busca o detalhe de cada pai V
+    (traz id, codigo, formato e saldoVirtualTotal de cada variação) e adiciona ao dict.
+    Retorna quantas variações foram adicionadas."""
+    n = 0
+    pais = [(k, v) for k, v in list(dados.items()) if v.get("formato") == "V" and v.get("id")]
+    for cod_pai, info in pais:
+        d = _get_json(empresa, f"/produtos/{info['id']}")
+        for v in ((d or {}).get("data") or {}).get("variacoes") or []:
+            cod = str(v.get("codigo") or "").strip()
+            if not cod or cod in dados or v.get("situacao") not in (None, "A"):
+                continue
+            dados[cod] = {
+                "saldo": float(((v.get("estoque") or {}).get("saldoVirtualTotal")) or 0),
+                "nome": str(v.get("nome") or "")[:80],
+                "formato": v.get("formato", ""),
+                "id": v.get("id"),
+                "pai": cod_pai,
+            }
+            n += 1
+    return n
+
+
 def _saldo_componente_extra(cid: int, cod: str) -> tuple[float, float] | None:
     """(saldo Shinsei, saldo AKG) de componente fora da listagem (ex.: variação). Cache por execução."""
     if cod in _saldo_extra_cache:
@@ -491,6 +514,12 @@ def _job_estoque_universal():
     _eu_cache["etapa"] = "coletando Bling AKG"
     akg = _coletar_bling("akg")
     _eu_cache["canais"]["bling_akg"] = {"total": len(akg), "ok": True}
+
+    # 2b. Variações-filhas (fora da listagem) — auditadas pelo código de cada variação
+    _eu_cache["etapa"] = "expandindo variações"
+    _eu_cache["variacoes_shinsei"] = _expandir_variacoes("shinsei", shinsei)
+    _eu_cache["variacoes_akg"] = _expandir_variacoes("akg", akg)
+    _eu_cache["total_skus_shinsei"] = len(shinsei)
 
     # 3. ML Shinsei
     _eu_cache["etapa"] = "coletando ML Shinsei"
@@ -589,6 +618,13 @@ def _job_estoque_universal():
         if shopee_qty is None:
             canais_ausentes.append("shopee")
 
+        # Pai com variações (V): o anúncio informa a SOMA das variações sob o código
+        # do pai; não há saldo próprio para comparar. As variações são auditadas
+        # pelo código de cada uma (etapa 2b).
+        if shin_info.get("formato") == "V":
+            canais_divergentes = []
+            ref_fonte = "pai_variacoes"
+
         tem_divergencia = bool(canais_divergentes)
         if tem_divergencia:
             divergencias += 1
@@ -597,6 +633,7 @@ def _job_estoque_universal():
             "sku": sku,
             "nome": shin_info["nome"],
             "formato": shin_info["formato"],
+            "pai": shin_info.get("pai"),     # código do pai V, se for variação
             "bling_shinsei": shin_saldo,
             "bling_akg":     akg_saldo,
             "multiempresa":  ref,            # referência dos canais (Geral Shinsei + Geral AKG)
