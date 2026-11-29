@@ -1043,10 +1043,10 @@ def _varrer_negativos_akg(incluir_positivos: bool = False,
     # Variações-filhas não vêm na listagem /produtos → expandir cada pai V.
     # Só NEGATIVOS de variações simples (formato S); kits-variação (E) se
     # ajustam pelos componentes.
-    # Trava: variações só entram no ciclo automático com NEGATIVOS_AKG_VARIACOES=1
+    # Variações no ciclo automático: ligado (teste 6.3 OK 29/11). Desligar: NEGATIVOS_AKG_VARIACOES=0
     # (ou quando apenas_sku é pedido manualmente) — testar 1 antes de escalar.
     import os as _os
-    if not (apenas_sku or _os.getenv("NEGATIVOS_AKG_VARIACOES", "0") == "1"):
+    if not (apenas_sku or _os.getenv("NEGATIVOS_AKG_VARIACOES", "1") == "1"):
         pais_v = []
     ja = {n["id_akg"] for n in negativos}
     var_ids = {}
