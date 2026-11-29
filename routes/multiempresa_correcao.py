@@ -977,7 +977,8 @@ def transferir_shinsei_para_akg(dry_run: bool = True, data_corte: str = "2026-09
     }
 
 
-def _varrer_negativos_akg(incluir_positivos: bool = False) -> list[dict]:
+def _varrer_negativos_akg(incluir_positivos: bool = False,
+                          apenas_sku: str | None = None) -> list[dict]:
     """
     Varre todos os produtos físicos AKG com saldoVirtualTotal != 0.
     incluir_positivos=False (padrão): só negativos (saldo < 0).
@@ -1000,7 +1001,9 @@ def _varrer_negativos_akg(incluir_positivos: bool = False) -> list[dict]:
             return r
         return r
 
+    DEP_AKG = 14889056234
     negativos = []
+    pais_v = []
     pagina = 1
     while True:
         hdrs_a = _hdrs(EMPRESA_AKG)  # renovar a cada página
@@ -1013,6 +1016,14 @@ def _varrer_negativos_akg(incluir_positivos: bool = False) -> list[dict]:
             break
         _t.sleep(0.25)
         for p in prods:
+            # Pai com variações (V) e kit virtual (E) não têm estoque próprio:
+            # lançar neles não move nada (ou move componentes). Pais V são
+            # expandidos abaixo nas variações simples.
+            if p.get("formato") == "V":
+                pais_v.append(p["id"])
+                continue
+            if p.get("formato") == "E":
+                continue
             est = p.get("estoque") or {}
             saldo = float(est.get("saldoVirtualTotal", 0) or 0)
             if saldo == 0:
@@ -1028,6 +1039,57 @@ def _varrer_negativos_akg(incluir_positivos: bool = False) -> list[dict]:
                 "id_shinsei": None,
             })
         pagina += 1
+
+    # Variações-filhas não vêm na listagem /produtos → expandir cada pai V.
+    # Só NEGATIVOS de variações simples (formato S); kits-variação (E) se
+    # ajustam pelos componentes.
+    # Trava: variações só entram no ciclo automático com NEGATIVOS_AKG_VARIACOES=1
+    # (ou quando apenas_sku é pedido manualmente) — testar 1 antes de escalar.
+    import os as _os
+    if not (apenas_sku or _os.getenv("NEGATIVOS_AKG_VARIACOES", "0") == "1"):
+        pais_v = []
+    ja = {n["id_akg"] for n in negativos}
+    var_ids = {}
+    for i, pid in enumerate(pais_v):
+        if i % 50 == 0:
+            hdrs_a = _hdrs(EMPRESA_AKG)
+        _t.sleep(0.3)
+        r = _get(f"{BLING_API}/produtos/{pid}", hdrs_a)
+        if not r.ok:
+            continue
+        for v in (r.json().get("data") or {}).get("variacoes") or []:
+            if v.get("id") and v["id"] not in ja:
+                var_ids[v["id"]] = v
+    ids = list(var_ids)
+    for i in range(0, len(ids), 50):
+        hdrs_a = _hdrs(EMPRESA_AKG)
+        _t.sleep(0.3)
+        r = _get(f"{BLING_API}/estoques/saldos/{DEP_AKG}", hdrs_a,
+                 params={"idsProdutos[]": ids[i:i + 50]})
+        if not r.ok:
+            continue
+        for row in r.json().get("data") or []:
+            saldo = float(row.get("saldoFisicoTotal", 0) or 0)
+            if saldo >= 0:
+                continue
+            vid = (row.get("produto") or {}).get("id")
+            _t.sleep(0.3)
+            rd = _get(f"{BLING_API}/produtos/{vid}", hdrs_a)
+            det = (rd.json().get("data") or {}) if rd.ok else {}
+            if det.get("formato") != "S":
+                continue
+            negativos.append({
+                "sku": det.get("codigo") or var_ids[vid].get("codigo", ""),
+                "nome": str(det.get("nome") or var_ids[vid].get("nome", ""))[:80],
+                "id_akg": vid,
+                "saldo_akg": saldo,
+                "saldo_shinsei": None,
+                "id_shinsei": None,
+                "variacao": True,
+            })
+
+    if apenas_sku:
+        negativos = [n for n in negativos if n["sku"] == apenas_sku]
 
     # Enriquecer com dados Shinsei — renovar headers a cada 50 itens
     for i, n in enumerate(negativos):
@@ -1046,14 +1108,16 @@ def _varrer_negativos_akg(incluir_positivos: bool = False) -> list[dict]:
         prod_s = next((p for p in prods_s if str(p.get("codigo","")) == n["sku"]), prods_s[0])
         n["id_shinsei"] = prod_s["id"]
         _t.sleep(0.25)
-        rs = _get(f"{BLING_API}/estoques/saldos", hdrs_s,
-                  params={"produto": prod_s["id"], "deposito": DEP_SHINSEI})
+        # Saldo do Geral Shinsei (de onde sai a mercadoria) — não o total,
+        # que inclui Full ML.
+        rs = _get(f"{BLING_API}/estoques/saldos/{DEP_SHINSEI}", hdrs_s,
+                  params={"idsProdutos[]": prod_s["id"]})
         if rs.ok:
             saldos = rs.json().get("data", [])
-            n["saldo_shinsei"] = float(saldos[0].get("saldoVirtualTotal", 0) or 0) if saldos else 0
+            n["saldo_shinsei"] = float(saldos[0].get("saldoFisicoTotal", 0) or 0) if saldos else 0
         else:
-            # Fallback: usar estoque total do produto (sem filtrar por depósito)
-            n["saldo_shinsei"] = float((prod_s.get("estoque") or {}).get("saldoVirtualTotal", 0) or 0)
+            # Sem saldo confiável do Geral → não movimenta (cai em "Shinsei insuficiente")
+            n["saldo_shinsei"] = None
 
     negativos.sort(key=lambda x: x["saldo_akg"])
     return negativos
@@ -1209,7 +1273,8 @@ def _job_negativos_shinsei(aplicar: bool, obs_extra: str = "") -> None:
 
 
 def _job_negativos_akg(aplicar: bool, obs_extra: str = "",
-                       incluir_positivos: bool = True) -> None:
+                       incluir_positivos: bool = True,
+                       apenas_sku: str | None = None) -> None:
     """
     Sincroniza depósito AKG com Shinsei: mantém AKG em zero.
     saldo_akg < 0: ENTRADA AKG + SAÍDA Shinsei (repor do estoque pai).
@@ -1232,7 +1297,8 @@ def _job_negativos_akg(aplicar: bool, obs_extra: str = "",
     _negativos_akg_cache["aplicar"] = aplicar
 
     try:
-        itens = _varrer_negativos_akg(incluir_positivos=incluir_positivos)
+        itens = _varrer_negativos_akg(incluir_positivos=incluir_positivos,
+                                      apenas_sku=apenas_sku)
         _negativos_akg_cache["itens"] = itens
         _negativos_akg_cache["total_negativos"] = len(itens)
 
@@ -1315,7 +1381,8 @@ def _job_negativos_akg(aplicar: bool, obs_extra: str = "",
 
 
 @router.post("/multiempresa/negativos-akg/iniciar")
-def iniciar_negativos_akg(aplicar: bool = False, background_tasks=None):
+def iniciar_negativos_akg(aplicar: bool = False, apenas_sku: str | None = None,
+                          background_tasks=None):
     """
     Dispara varredura de negativos AKG em background.
     aplicar=false (padrão): só lista (dry_run).
@@ -1333,10 +1400,12 @@ def iniciar_negativos_akg(aplicar: bool = False, background_tasks=None):
     _negativos_akg_cache["status"] = "iniciando"
 
     import threading
-    t = threading.Thread(target=_job_negativos_akg, args=(aplicar,), daemon=True)
+    t = threading.Thread(target=_job_negativos_akg, args=(aplicar,),
+                         kwargs={"apenas_sku": apenas_sku}, daemon=True)
     t.start()
 
     return {"ok": True, "msg": "Varredura iniciada em background", "aplicar": aplicar,
+            "apenas_sku": apenas_sku,
             "resultado_em": "/multiempresa/negativos-akg/resultado"}
 
 
