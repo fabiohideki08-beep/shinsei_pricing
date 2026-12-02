@@ -391,6 +391,65 @@ def _coletar_shopee() -> dict[str, int]:
 
 
 # ─────────────────────────────────────────────────────────────────────────────
+# Coleta Amazon Shinsei (SP-API — relatório de anúncios)
+# ─────────────────────────────────────────────────────────────────────────────
+
+def _coletar_amazon() -> dict[str, int]:
+    """
+    Retorna {seller_sku: quantity} das ofertas ATIVAS da Amazon (envio próprio).
+    Usa o relatório GET_MERCHANT_LISTINGS_ALL_DATA (1 chamada para o catálogo todo).
+    Anúncios inativos ficam fora: não vendem, então não há risco de estoque.
+    """
+    import csv, gzip, io
+    try:
+        from routes.amazon import _amz_headers, AMAZON_SP_BASE, AMAZON_MARKETPLACE
+        hdrs = _amz_headers()
+    except Exception as e:
+        logger.warning("estoque_universal Amazon: sem credenciais (%s)", e)
+        return {}
+    base = f"{AMAZON_SP_BASE}/reports/2021-06-30"
+    try:
+        r = requests.post(f"{base}/reports", headers=hdrs, timeout=30,
+                          json={"reportType": "GET_MERCHANT_LISTINGS_ALL_DATA",
+                                "marketplaceIds": [AMAZON_MARKETPLACE]})
+        r.raise_for_status()
+        rid = r.json()["reportId"]
+        st: dict = {}
+        for _ in range(90):                       # até ~15 min
+            time.sleep(10)
+            st = requests.get(f"{base}/reports/{rid}", headers=hdrs, timeout=30).json()
+            if st.get("processingStatus") in ("DONE", "FATAL", "CANCELLED"):
+                break
+        if st.get("processingStatus") != "DONE":
+            logger.warning("estoque_universal Amazon: relatório %s", st.get("processingStatus"))
+            return {}
+        doc = requests.get(f"{base}/documents/{st['reportDocumentId']}", headers=hdrs, timeout=30).json()
+        raw = requests.get(doc["url"], timeout=120).content
+        if doc.get("compressionAlgorithm") == "GZIP":
+            raw = gzip.decompress(raw)
+        try:
+            txt = raw.decode("utf-8-sig")
+        except UnicodeDecodeError:
+            txt = raw.decode("cp1252")
+    except Exception as e:
+        logger.warning("estoque_universal Amazon: %s", e)
+        return {}
+
+    result: dict[str, int] = {}
+    for row in csv.DictReader(io.StringIO(txt), delimiter="\t"):
+        status = next((v for k, v in row.items() if k and k.lower().startswith("status")), "")
+        if status != "Active" or (row.get("fulfillment-channel") or "DEFAULT") != "DEFAULT":
+            continue
+        sku = str(row.get("seller-sku") or "").strip()
+        if sku:
+            try:
+                result[sku] = int(float(row.get("quantity") or 0))
+            except ValueError:
+                continue
+    return result
+
+
+# ─────────────────────────────────────────────────────────────────────────────
 # Job principal
 # ─────────────────────────────────────────────────────────────────────────────
 
@@ -570,6 +629,11 @@ def _job_estoque_universal():
     shopee = _coletar_shopee()
     _eu_cache["canais"]["shopee"] = {"total": len(shopee), "ok": bool(shopee)}
 
+    # 6b. Amazon Shinsei (ofertas ativas, envio próprio)
+    _eu_cache["etapa"] = "coletando Amazon"
+    amazon = _coletar_amazon()
+    _eu_cache["canais"]["amazon"] = {"total": len(amazon), "ok": bool(amazon)}
+
     # 7. Cruzamento — iterar sobre todos os SKUs Shinsei
     # 7a. Kits presentes em algum canal → referência por componente
     _eu_cache["etapa"] = "calculando kits por componente"
@@ -580,7 +644,7 @@ def _job_estoque_universal():
     for sku, info in shinsei.items():
         if info.get("formato") != "E" or not info.get("id"):
             continue
-        if not (ml_shin.get(sku) or ml_akg_data.get(sku) or sku in shopify or sku in shopee):
+        if not (ml_shin.get(sku) or ml_akg_data.get(sku) or sku in shopify or sku in shopee or sku in amazon):
             continue
         rk = _ref_kit(int(info["id"]), shinsei, akg, codigo_por_id)
         if rk is None:
@@ -623,6 +687,7 @@ def _job_estoque_universal():
         ml_akg_ids     = ml_akg_info["item_ids"]  if ml_akg_info  else []
         shopify_qty    = shopify.get(sku)
         shopee_qty     = shopee.get(sku)
+        amazon_qty     = amazon.get(sku)
 
         # Detectar divergências (canal presente mas diferente do multiempresa)
         canais_divergentes = []
@@ -635,6 +700,8 @@ def _job_estoque_universal():
             canais_divergentes.append("shopify")
         if shopee_qty is not None and shopee_qty != ref:
             canais_divergentes.append("shopee")
+        if amazon_qty is not None and amazon_qty != ref:
+            canais_divergentes.append("amazon")
 
         # Canais onde o SKU não foi encontrado
         canais_ausentes = []
@@ -648,6 +715,8 @@ def _job_estoque_universal():
             canais_ausentes.append("shopify")
         if shopee_qty is None:
             canais_ausentes.append("shopee")
+        if amazon_qty is None:
+            canais_ausentes.append("amazon")
 
         # Pai com variações (V): o anúncio informa a SOMA das variações sob o código
         # do pai; não há saldo próprio para comparar. As variações são auditadas
@@ -660,7 +729,7 @@ def _job_estoque_universal():
         # Classificação: canal ACIMA do real = risco de vender sem estoque;
         # só ABAIXO = perda de venda (não vende o que tem).
         _qty_canal = {"ml_shinsei": ml_shin_info, "ml_akg": ml_akg_info,
-                      "shopify": shopify_qty, "shopee": shopee_qty}
+                      "shopify": shopify_qty, "shopee": shopee_qty, "amazon": amazon_qty}
         excesso = 0.0
         falta = 0.0
         for c in canais_divergentes:
@@ -694,6 +763,7 @@ def _job_estoque_universal():
             "ml_akg_ids":     ml_akg_ids,    # MLBs do canal AKG com divergência
             "shopify":       shopify_qty,
             "shopee":        shopee_qty,
+            "amazon":        amazon_qty,
             "divergencias":  canais_divergentes,
             "ausentes":      canais_ausentes,
             "tem_divergencia": tem_divergencia,
