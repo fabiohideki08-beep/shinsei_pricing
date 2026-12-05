@@ -255,5 +255,5 @@ def blog_status(_=Depends(verificar_api_key)):
         "shopify_token": bool(SHOPIFY_TOKEN),
         "openai_key": bool(OPENAI_API_KEY),
         "blog_id": SHOPIFY_BLOG_ID,
-        "store": SHOPIFY_STORE,
+        "store": SHOPIFY_SHOP,
     }
