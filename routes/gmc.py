@@ -442,10 +442,22 @@ def _auto_delete_after_scan(resultado: dict) -> list[dict]:
         iss = p.get("issues", [])
         return bool(iss) and all(i.get("resolution") == "pending_processing" for i in iss)
 
+    # Falha de rastreio da página (Google não conseguiu ler a URL: 429/403/timeout da Shopify).
+    # Não é reprovação de conteúdo — o produto volta sozinho quando o Google rastreia de novo.
+    # Remover gerava churn (o app Shopify reenvia e o scan apaga): 1.004 removidos em 05/12.
+    _RASTREIO = {"product page unavailable", "unable to check product pages"}
+
+    def _so_rastreio(p: dict) -> bool:
+        iss = p.get("issues", [])
+        return bool(iss) and all((i.get("description") or "").strip().lower() in _RASTREIO for i in iss)
+
+    def _ignorar(p: dict) -> bool:
+        return _so_pendente(p) or _so_rastreio(p)
+
     # Regra 1: todos os reprovados
     for p in disapproved:
         pid = p["product_id"]
-        if pid in seen or _so_pendente(p):
+        if pid in seen or _ignorar(p):
             continue
         seen.add(pid)
         cat = p.get("category", "other")
@@ -454,7 +466,7 @@ def _auto_delete_after_scan(resultado: dict) -> list[dict]:
     # Regra 2: limitados que estão efetivamente bloqueados no Shopping
     for p in limited:
         pid = p["product_id"]
-        if pid in seen or _so_pendente(p):
+        if pid in seen or _ignorar(p):
             continue
         if _is_shopping_blocked(p):
             seen.add(pid)
