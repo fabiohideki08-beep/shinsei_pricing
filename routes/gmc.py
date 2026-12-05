@@ -509,6 +509,28 @@ def _auto_delete_after_scan(resultado: dict) -> list[dict]:
 
 _SERVABILITY_V1 = {"DISAPPROVED": "disapproved", "DEMOTED": "demoted", "NOT_IMPACTED": "unaffected"}
 _SHOPPING_CONTEXTS_V1 = {"SHOPPING_ADS", "FREE_LISTINGS"}
+_DEST_V1 = {"SHOPPING_ADS": "Shopping ads", "FREE_LISTINGS": "Free listings", "DISPLAY_ADS": "Display ads",
+            "FREE_LOCAL_LISTINGS": "Free local listings", "LOCAL_INVENTORY_ADS": "Local inventory ads"}
+
+
+def _v1_para_status(prod: dict) -> dict:
+    """Converte produto da Merchant API v1 no formato do antigo productstatus (Content API)."""
+    ps = prod.get("productStatus") or {}
+    return {
+        "productId": prod.get("name", "").rsplit("/", 1)[-1],
+        "title":     (prod.get("productAttributes") or {}).get("title", ""),
+        "destinationStatuses": [
+            {"destination": _DEST_V1.get(d.get("reportingContext", ""), d.get("reportingContext", "")),
+             **{k: d[k] for k in ("approvedCountries", "pendingCountries", "disapprovedCountries") if d.get(k)}}
+            for d in ps.get("destinationStatuses", [])
+        ],
+        "itemLevelIssues": [
+            {"code": i.get("code", ""), "description": i.get("description", ""), "detail": i.get("detail", ""),
+             "servability": _SERVABILITY_V1.get(i.get("severity", ""), (i.get("severity") or "").lower()),
+             "resolution": (i.get("resolution") or "").lower(), "attributeName": i.get("attribute", "")}
+            for i in ps.get("itemLevelIssues", [])
+        ],
+    }
 
 
 def _merchant_products_pages(page_size: int = 1000):
@@ -864,28 +886,32 @@ def diagnostico_gmc():
     retorna com status "disapproved" no destino mas cujos issues são do tipo
     "pending_processing" (Google em análise) ou "unaffected"/"demoted" (automáticos).
     """
-    service = _build_service()
+    # Merchant API v1 (Content API sunset 18/08/2026 → 410)
     problemas: list[dict] = []
     recomendacoes: list[str] = []
+    _hdr = {"Authorization": f"Bearer {_get_merchant_token()}"}
+    _acc = f"https://merchantapi.googleapis.com/accounts/v1/accounts/{MERCHANT_ID}"
 
     # ── 1. Account-level status ───────────────────────────────────────────────
     conta_ok = True
     conta_issues: list[dict] = []
     conta_status_raw: dict = {}
     try:
-        conta_status_raw = service.accountstatuses().get(
-            merchantId=MERCHANT_ID,
-            accountId=MERCHANT_ID,
-        ).execute()
-        for issue in conta_status_raw.get("accountLevelIssues", []):
-            severity = issue.get("severity", "")
+        r_hp = requests.get(f"{_acc}/homepage", headers=_hdr, timeout=30)
+        if r_hp.ok:
+            conta_status_raw["websiteClaimed"] = r_hp.json().get("claimed")
+        r_is = requests.get(f"{_acc}/issues", headers=_hdr, params={"languageCode": "pt-BR"}, timeout=30)
+        r_is.raise_for_status()
+        for issue in r_is.json().get("accountIssues", []):
+            severity = (issue.get("severity") or "").lower()
+            dests = issue.get("impactedDestinations") or [{}]
             conta_issues.append({
                 "title":         issue.get("title", ""),
                 "detail":        issue.get("detail", ""),
                 "severity":      severity,
-                "destination":   issue.get("destination", ""),
-                "country":       issue.get("country", ""),
-                "documentation": issue.get("documentation", ""),
+                "destination":   dests[0].get("reportingContext", ""),
+                "country":       ",".join(i.get("regionCode", "") for i in (dests[0].get("impacts") or [])),
+                "documentation": issue.get("documentationUri", ""),
             })
             if severity == "critical":
                 conta_ok = False
@@ -917,14 +943,9 @@ def diagnostico_gmc():
     sample_em_analise: list[dict] = [] # em análise (amostra)
     issues_por_codigo: Counter = Counter()
     total_api = 0
-    page_token = None
 
-    while True:
-        kwargs: dict = {"merchantId": MERCHANT_ID, "maxResults": 250}
-        if page_token:
-            kwargs["pageToken"] = page_token
-        resp = service.productstatuses().list(**kwargs).execute()
-        for st in resp.get("resources", []):
+    for _pagina in _merchant_products_pages():
+        for st in (_v1_para_status(p) for p in _pagina):
             total_api += 1
             item_issues  = st.get("itemLevelIssues", [])
             dest_statuses = st.get("destinationStatuses", [])
@@ -1005,10 +1026,6 @@ def diagnostico_gmc():
                             ],
                         })
 
-        page_token = resp.get("nextPageToken")
-        if not page_token:
-            break
-
     total_produtos = n_aprovado + n_reprovado + n_em_analise + n_limitado
 
     # ── 3. Problemas e recomendações ──────────────────────────────────────────
@@ -1085,116 +1102,6 @@ def diagnostico_gmc():
         "problemas":           problemas,
         "recomendacoes":       recomendacoes,
         "diagnosticado_em":    datetime.utcnow().isoformat(),
-    }
-
-
-@router.get("/analise-shopping")
-def analise_shopping_disapproved():
-    """
-    Analisa especificamente os produtos com Shopping disapproved.
-    Retorna os issues mais comuns e amostras dos produtos afetados.
-    """
-    from collections import Counter
-    from datetime import datetime
-
-    service = _build_service()
-
-    issues_counter: Counter = Counter()
-    issues_detail: dict = {}   # code → {description, servability, resolution, count}
-    amostra: list = []
-    total_shopping_disapproved = 0
-    total_shopping_approved    = 0
-    total_sem_issues           = 0
-    page_token = None
-
-    while True:
-        kwargs = {"merchantId": MERCHANT_ID, "maxResults": 250}
-        if page_token:
-            kwargs["pageToken"] = page_token
-        resp = service.productstatuses().list(**kwargs).execute()
-
-        for st in resp.get("resources", []):
-            dest_statuses = st.get("destinationStatuses", [])
-            item_issues   = st.get("itemLevelIssues", [])
-
-            # Verifica status real do Shopping (só status == "approved")
-            shopping_status = None
-            for d in dest_statuses:
-                if d.get("destination") == "Shopping":
-                    shopping_status = d.get("status")
-                    break
-
-            if shopping_status == "approved":
-                total_shopping_approved += 1
-                continue
-            if shopping_status != "disapproved":
-                continue  # pending, excluded, ou sem Shopping
-
-            total_shopping_disapproved += 1
-
-            # Captura amostra independente de ter issues
-            if len(amostra) < 30:
-                amostra.append({
-                    "product_id": st.get("productId", ""),
-                    "title": st.get("title", "")[:80],
-                    "item_issues": [
-                        {
-                            "code": i.get("code", ""),
-                            "description": i.get("description", ""),
-                            "servability": i.get("servability", ""),
-                            "resolution": i.get("resolution", ""),
-                            "attribute": i.get("attribute", ""),
-                        }
-                        for i in item_issues
-                    ],
-                    "destination_statuses": [
-                        {
-                            "destination": d.get("destination", ""),
-                            "status": d.get("status", ""),
-                            "approvedCountries": d.get("approvedCountries", []),
-                            "disapprovedCountries": d.get("disapprovedCountries", []),
-                            "pendingCountries": d.get("pendingCountries", []),
-                        }
-                        for d in dest_statuses
-                    ],
-                })
-
-            if not item_issues:
-                total_sem_issues += 1
-                continue
-
-            for iss in item_issues:
-                code = iss.get("code") or iss.get("description", "")[:80]
-                desc = iss.get("description", "")
-                serv = iss.get("servability", "")
-                reso = iss.get("resolution", "")
-                attr = iss.get("attribute", "")
-                if code:
-                    issues_counter[code] += 1
-                    if code not in issues_detail:
-                        issues_detail[code] = {
-                            "code": code,
-                            "description": desc,
-                            "servability": serv,
-                            "resolution": reso,
-                            "attribute": attr,
-                            "count": 0,
-                        }
-                    issues_detail[code]["count"] += 1
-
-        page_token = resp.get("nextPageToken")
-        if not page_token:
-            break
-
-    top_issues = sorted(issues_detail.values(), key=lambda x: -x["count"])
-
-    return {
-        "total_shopping_disapproved": total_shopping_disapproved,
-        "total_shopping_approved":    total_shopping_approved,
-        "total_sem_issues":           total_sem_issues,
-        "top_issues":                 top_issues[:25],
-        "amostra_produtos":           amostra,
-        "analisado_em":               datetime.utcnow().isoformat(),
     }
 
 
@@ -1523,114 +1430,6 @@ def datasource_fetch(datasource_id: str | None = None):
         return {"ok": False, "erro": str(e)}
 
 
-@router.post("/corrigir-unavailable")
-def corrigir_product_page_unavailable(dry_run: bool = False):
-    """
-    Busca produtos reprovados por 'Product page unavailable' via Merchant API v1
-    productStatuses e re-insere via productInputs.insert para forçar re-avaliação.
-
-    dry_run=true apenas lista os afetados sem resubmeter.
-    """
-    try:
-        # 1) Listar via Content API productstatuses (ainda funciona pós-sunset)
-        PAGE_UNAVAIL_PHRASES = [
-            "product page unavailable",
-            "página do produto indisponível",
-            "landing page unavailable",
-        ]
-        service = _build_service()
-        afetados: list[dict] = []
-        page_token: str | None = None
-        paginas = 0
-
-        while True:
-            kwargs: dict = {"merchantId": MERCHANT_ID, "maxResults": 250}
-            if page_token:
-                kwargs["pageToken"] = page_token
-            resp = service.productstatuses().list(**kwargs).execute()
-            paginas += 1
-
-            for ps in resp.get("resources", []):
-                issues = ps.get("itemLevelIssues", [])
-                for issue in issues:
-                    desc = issue.get("description", "").lower()
-                    if any(p in desc for p in PAGE_UNAVAIL_PHRASES):
-                        afetados.append({
-                            "product_id": ps.get("productId", ""),
-                            "title": ps.get("title", ""),
-                            "link": ps.get("link", ""),
-                            "issue": issue.get("description", ""),
-                            "servability": issue.get("servability", ""),
-                        })
-                        break
-
-            page_token = resp.get("nextPageToken")
-            if not page_token:
-                break
-
-        if dry_run or not afetados:
-            return {
-                "ok": True,
-                "dry_run": True,
-                "paginas_varridas": paginas,
-                "total_afetados": len(afetados),
-                "produtos": afetados,
-            }
-
-        # 2) Re-inserir via Content API products.insert — força re-avaliação do link pelo Google
-        resultados = []
-        erros = []
-        for item in afetados:
-            pid = item["product_id"]
-
-            # Buscar produto completo via Content API
-            try:
-                produto = service.products().get(
-                    merchantId=MERCHANT_ID, productId=pid
-                ).execute()
-            except Exception as e:
-                erros.append({"produto": pid, "titulo": item.get("title", ""), "erro": f"GET: {e}"})
-                continue
-
-            # Remover campos read-only antes do re-insert
-            READONLY_INSERT = {
-                "id", "kind", "source", "warnings", "destinations",
-                "status", "customAttributes",
-            }
-            clean = {k: v for k, v in produto.items() if k not in READONLY_INSERT}
-
-            # Re-inserir o produto — força Google a re-avaliar link e status
-            try:
-                res = service.products().insert(
-                    merchantId=MERCHANT_ID, body=clean
-                ).execute()
-                resultados.append({
-                    "produto": pid,
-                    "titulo": item.get("title", ""),
-                    "offer_id": res.get("id", ""),
-                    "ok": True,
-                })
-            except Exception as e:
-                erros.append({
-                    "produto": pid,
-                    "titulo": item.get("title", ""),
-                    "erro": str(e)[:300],
-                    "ok": False,
-                })
-
-        return {
-            "ok": True,
-            "dry_run": False,
-            "paginas_varridas": paginas,
-            "total_afetados": len(afetados),
-            "resubmetidos": len(resultados),
-            "erros": len(erros),
-            "detalhes_erro": erros[:10],
-        }
-    except Exception as e:
-        return {"ok": False, "erro": str(e)}
-
-
 @router.post("/registrar-desenvolvedor")
 def registrar_desenvolvedor(developer_email: str = "fabiohideki08@gmail.com"):
     """Registra o projeto GCP com a Merchant API via developerRegistration:registerGcp."""
@@ -1903,16 +1702,18 @@ def verificar_no_gmc(item_id: str):
 
     pid = item["product_id"]
     try:
-        service = _build_service()
-        status_resp = service.productstatuses().get(
-            merchantId=MERCHANT_ID, productId=pid
-        ).execute()
+        prod = _merchant_get(pid)  # Merchant API v1 (Content API sunset → 410)
+        if not prod:
+            return {"ok": True, "aprovado": None,
+                    "message": "Produto não está no GMC (removido ou ainda não reenviado pelo feed)."}
+        status_resp = _v1_para_status(prod)
 
         issues   = status_resp.get("itemLevelIssues", [])
         dest     = status_resp.get("destinationStatuses", [])
         reprov   = any(i.get("servability") == "disapproved" for i in issues)
         approved = not reprov and any(
-            d.get("status") == "approved" for d in dest
+            "BR" in d.get("approvedCountries", []) and d.get("destination") in ("Shopping ads", "Free listings")
+            for d in dest
         )
 
         if approved:

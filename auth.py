@@ -156,7 +156,6 @@ PUBLIC_PATHS = {
     "/seo-health/dados",
     "/gmc",
     "/gmc/status",
-    "/gmc/analise-shopping",
     "/gmc/ads-link-status",
     "/gmc/vincular-ads",
     "/marketing",
