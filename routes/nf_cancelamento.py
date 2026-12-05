@@ -32,7 +32,7 @@ from typing import Optional
 import requests as _req
 from fastapi import APIRouter, Depends, Query
 
-from auth import verificar_api_key
+from auth import api_key_dep as verificar_api_key
 
 logger = logging.getLogger(__name__)
 router = APIRouter()

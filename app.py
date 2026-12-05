@@ -26,7 +26,7 @@ from database import (
 from scheduler import iniciar_scheduler_background, parar_scheduler
 from scbot import iniciar_scbot, parar_scbot, executar_ciclo as scbot_executar, carregar_status as scbot_status
 from logging_config import configurar_logging
-from auth import verificar_api_key
+from auth import verificar_api_key, api_key_dep
 
 configurar_logging()
 
@@ -594,7 +594,7 @@ def taxas_status():
 
 
 @app.post("/taxas/refresh")
-def taxas_refresh(api_key: str = Depends(verificar_api_key)):
+def taxas_refresh(api_key: str = Depends(api_key_dep)):
     """
     Força o refresh imediato do cache de taxas de todos os marketplaces.
     Normalmente roda toda segunda-feira às 03h-05h BRT automaticamente.

@@ -23,7 +23,7 @@ import requests
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 
-from auth import verificar_api_key
+from auth import api_key_dep as verificar_api_key
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/blog", tags=["blog"])

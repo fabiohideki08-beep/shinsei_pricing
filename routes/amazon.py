@@ -1368,7 +1368,6 @@ def amazon_reexportar_marca(
     marca: str = "schwarzkopf",
     product_type: str = "BEAUTY",
     margem_alvo: float = 15.0,
-    background_tasks: BackgroundTasks = None,
 ):
     """Re-exporta todos os produtos de uma marca buscando no Bling via token interno."""
     import threading
