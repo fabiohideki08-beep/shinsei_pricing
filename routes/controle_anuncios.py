@@ -17,6 +17,7 @@ from typing import Any
 import requests as _req
 from fastapi import APIRouter, BackgroundTasks, Query
 from fastapi.responses import HTMLResponse, JSONResponse
+from services.ml_multiget import get_items as _ml_get_items
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/controle-anuncios")
@@ -133,7 +134,7 @@ def _refresh_bg(filtro_campanha: str | None):
 
             det_s: dict[str, Any] = {}
             if ids_s:
-                r = _req.get(f"{ML_API}/items", params={"ids": ",".join(ids_s), "attributes": "id,status,price,pictures"}, headers={"Authorization": f"Bearer {tok_s}"}, timeout=15)
+                r = _ml_get_items(ids_s, {"attributes": "id,status,price,pictures"}, {"Authorization": f"Bearer {tok_s}"}, timeout=15)
                 for entry in r.json():
                     d = entry.get("body") or entry
                     if d.get("id"):
@@ -141,7 +142,7 @@ def _refresh_bg(filtro_campanha: str | None):
 
             det_a: dict[str, Any] = {}
             if ids_a:
-                r2 = _req.get(f"{ML_API}/items", params={"ids": ",".join(ids_a), "attributes": "id,status,price,pictures"}, headers={"Authorization": f"Bearer {tok_a}"}, timeout=15)
+                r2 = _ml_get_items(ids_a, {"attributes": "id,status,price,pictures"}, {"Authorization": f"Bearer {tok_a}"}, timeout=15)
                 for entry in r2.json():
                     d = entry.get("body") or entry
                     if d.get("id"):
@@ -478,12 +479,8 @@ def _fix_sku_bg():
                     break
                 for i in range(0, len(ids), 20):
                     chunk = ids[i:i + 20]
-                    r2 = _req.get(
-                        f"{ML_API}/items",
-                        headers={"Authorization": f"Bearer {tok_a}"},
-                        params={"ids": ",".join(chunk), "attributes": "id,title,seller_custom_field"},
-                        timeout=20,
-                    )
+                    r2 = _ml_get_items(chunk, {"attributes": "id,title,seller_custom_field"},
+                                       {"Authorization": f"Bearer {tok_a}"}, timeout=20)
                     if r2.status_code == 200:
                         for entry in r2.json():
                             d = entry.get("body") or entry
@@ -634,12 +631,7 @@ def _scan_duplicatas_bg():
 
         for i in range(0, len(ids_all), 20):
             chunk = ids_all[i:i + 20]
-            r2 = _req.get(
-                f"{ML_API}/items",
-                headers=headers,
-                params={"ids": ",".join(chunk), "attributes": "id,title,attributes,status"},
-                timeout=20,
-            )
+            r2 = _ml_get_items(chunk, {"attributes": "id,title,attributes,status"}, headers, timeout=20)
             if r2.status_code != 200:
                 time.sleep(0.5)
                 continue

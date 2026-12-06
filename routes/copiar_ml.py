@@ -16,6 +16,7 @@ from typing import Any
 import requests as _req
 from fastapi import APIRouter
 from fastapi.responses import HTMLResponse
+from services.ml_multiget import get_items as _ml_get_items
 
 logger = logging.getLogger(__name__)
 router = APIRouter()
@@ -718,10 +719,8 @@ def _get_akg_family_existing(family_name: str, seller_id: str, token: str) -> di
     # Busca SKU e título de cada membro em lotes de 20
     for i in range(0, len(family_ids), 20):
         batch = family_ids[i:i+20]
-        rb = _req.get(f"{ML_API}/items",
-                      params={"ids": ",".join(batch),
-                              "attributes": "id,seller_custom_field,title"},
-                      headers=_hdrs(token), timeout=15)
+        rb = _ml_get_items(batch, {"attributes": "id,seller_custom_field,title"},
+                           _hdrs(token), timeout=15)
         if rb.status_code != 200:
             continue
         for entry in rb.json():
@@ -1161,9 +1160,7 @@ def _resolve_skus_to_ml_ids(skus: set[str], tok: str, seller_id: str) -> list[st
     for i in range(0, len(all_ids), 20):
         chunk = all_ids[i:i+20]
         ids_str = ",".join(chunk)
-        r = _req.get(f"{ML_API}/items",
-                     params={"ids": ids_str, "attributes": "id,seller_custom_field"},
-                     headers=_hdrs(tok), timeout=20)
+        r = _ml_get_items(chunk, {"attributes": "id,seller_custom_field"}, _hdrs(tok), timeout=20)
         if r.status_code != 200:
             continue
         for entry in r.json():
@@ -1286,9 +1283,8 @@ def _batch_from_faltando_bg(limit: int | None, family_only: bool = False, sort_b
         family_ids: list[str] = []
         for i in range(0, len(ml_ids), 20):
             chunk = ml_ids[i:i+20]
-            r = _req.get(f"{ML_API}/items",
-                         params={"ids": ",".join(chunk), "attributes": "id,family_name"},
-                         headers=_hdrs(tok_s) if tok_s else {}, timeout=20)
+            r = _ml_get_items(chunk, {"attributes": "id,family_name"},
+                              _hdrs(tok_s) if tok_s else {}, timeout=20)
             if r.status_code != 200:
                 continue
             for entry in r.json():
@@ -1307,9 +1303,7 @@ def _batch_from_faltando_bg(limit: int | None, family_only: bool = False, sort_b
         fam_count: dict[str, int] = {}
         for i in range(0, len(ml_ids), 20):
             chunk = ml_ids[i:i+20]
-            r = _req.get(f"{ML_API}/items",
-                         params={"ids": ",".join(chunk), "attributes": "id,family_id"},
-                         headers=_hdrs(tok_s) if tok_s else {}, timeout=20)
+            r = _ml_get_items(chunk, {"attributes": "id,family_id"}, _hdrs(tok_s) if tok_s else {}, timeout=20)
             if r.status_code == 200:
                 for entry in r.json():
                     body = entry.get("body") or {}
@@ -1762,9 +1756,7 @@ def _rebuild_copy_map_bg():
         # Busca seller_custom_field em lotes de 20
         for i in range(0, len(batch), 20):
             chunk = batch[i:i+20]
-            rr = _req.get(f"{ML_API}/items",
-                          params={"ids": ",".join(chunk), "attributes": "id,seller_custom_field"},
-                          headers=_hdrs(tok_a), timeout=20)
+            rr = _ml_get_items(chunk, {"attributes": "id,seller_custom_field"}, _hdrs(tok_a), timeout=20)
             if rr.status_code == 200:
                 for entry in rr.json():
                     body = entry.get("body") or {}
@@ -1800,9 +1792,7 @@ def _rebuild_copy_map_bg():
             break
         for i in range(0, len(batch), 20):
             chunk = batch[i:i+20]
-            rr = _req.get(f"{ML_API}/items",
-                          params={"ids": ",".join(chunk), "attributes": "id,seller_custom_field"},
-                          headers=_hdrs(tok_s), timeout=20)
+            rr = _ml_get_items(chunk, {"attributes": "id,seller_custom_field"}, _hdrs(tok_s), timeout=20)
             if rr.status_code == 200:
                 for entry in rr.json():
                     body = entry.get("body") or {}
@@ -2078,9 +2068,7 @@ def fix_family_name_diagnostico():
 
     for i in range(0, len(akg_ids), 20):
         chunk = akg_ids[i:i + 20]
-        r = _req.get(f"{ML_API}/items",
-                     params={"ids": ",".join(chunk), "attributes": "id,family_name,seller_custom_field"},
-                     headers=_hdrs(tok_a), timeout=20)
+        r = _ml_get_items(chunk, {"attributes": "id,family_name,seller_custom_field"}, _hdrs(tok_a), timeout=20)
         if r.status_code != 200:
             continue
         for entry in r.json():
@@ -2103,9 +2091,7 @@ def fix_family_name_diagnostico():
         chunk = [s for s in shin_ids_needed[i:i + 20] if s]
         if not chunk:
             continue
-        r = _req.get(f"{ML_API}/items",
-                     params={"ids": ",".join(chunk), "attributes": "id,family_name"},
-                     headers=_hdrs(tok_s), timeout=20)
+        r = _ml_get_items(chunk, {"attributes": "id,family_name"}, _hdrs(tok_s), timeout=20)
         if r.status_code == 200:
             for entry in r.json():
                 body = entry.get("body") or {}
@@ -2162,9 +2148,7 @@ def _fix_family_name_bg(copy_map: dict):
     fn_60: list[tuple[str, str, str]] = []  # (akg_id, shinsei_id, family_name)
     for i in range(0, len(akg_ids), 20):
         chunk = akg_ids[i:i + 20]
-        r = _req.get(f"{ML_API}/items",
-                     params={"ids": ",".join(chunk), "attributes": "id,family_name"},
-                     headers=_hdrs(tok_a), timeout=20)
+        r = _ml_get_items(chunk, {"attributes": "id,family_name"}, _hdrs(tok_a), timeout=20)
         if r.status_code != 200:
             continue
         for entry in r.json():

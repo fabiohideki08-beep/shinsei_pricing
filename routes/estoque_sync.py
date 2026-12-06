@@ -35,6 +35,7 @@ from typing import Optional
 import requests
 from fastapi import APIRouter, BackgroundTasks, Query
 from fastapi.responses import JSONResponse
+from services.ml_multiget import get_items as _ml_get_items
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/estoque-sync", tags=["estoque-sync"])
@@ -491,12 +492,7 @@ def _ml_build_sku_map() -> dict:
         for i in range(0, len(item_ids), 20):
             batch   = item_ids[i : i + 20]
             ids_str = ",".join(batch)
-            r2 = requests.get(
-                "https://api.mercadolibre.com/items",
-                params={"ids": ids_str,
-                        "attributes": "id,status,seller_custom_field,attributes"},
-                headers=_ml_headers(), timeout=20,
-            )
+            r2 = _ml_get_items(batch, {"attributes": "id,status,seller_custom_field,attributes"}, _ml_headers(), timeout=20)
             if r2.status_code == 200:
                 for raw in r2.json():
                     item = raw.get("body", raw) if "body" in raw else raw

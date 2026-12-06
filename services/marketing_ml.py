@@ -14,6 +14,7 @@ import time
 from typing import Any
 
 import requests
+from services.ml_multiget import get_items as _ml_get_items
 
 logger = logging.getLogger(__name__)
 
@@ -88,12 +89,8 @@ def _buscar_detalhes_batch(ids: list[str]) -> list[dict]:
     for i in range(0, len(ids), 20):
         batch = ids[i:i + 20]
         try:
-            res = requests.get(
-                f"{ML_API}/items",
-                headers=_ml_headers(),
-                params={"ids": ",".join(batch), "attributes": "id,title,price,seller_sku,seller_custom_field,listing_type_id,status,attributes"},
-                timeout=20,
-            )
+            res = _ml_get_items(batch, {"attributes": "id,title,price,seller_sku,seller_custom_field,listing_type_id,status,attributes"},
+                                _ml_headers(), timeout=20)
             if res.status_code == 200:
                 for entry in res.json():
                     item = entry.get("body") or {}

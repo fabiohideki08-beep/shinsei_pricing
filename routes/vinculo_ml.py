@@ -19,6 +19,7 @@ from pathlib import Path
 
 from fastapi import APIRouter, Request
 from fastapi.responses import FileResponse, JSONResponse
+from services.ml_multiget import get_items as _ml_get_items
 
 router = APIRouter()
 logger = logging.getLogger(__name__)
@@ -606,12 +607,8 @@ async def varredura_sem_sku(request: Request):
         # Busca detalhes em lote (máx 20 por chamada)
         for i in range(0, len(ids), 20):
             lote = ids[i:i+20]
-            r2 = _req.get(
-                "https://api.mercadolibre.com/items",
-                params={"ids": ",".join(lote),
-                        "attributes": "id,title,status,seller_custom_field,variations,catalog_product_id"},
-                headers=ml_h, timeout=20,
-            )
+            r2 = _ml_get_items(lote, {"attributes": "id,title,status,seller_custom_field,variations,catalog_product_id"},
+                               ml_h, timeout=20)
             if r2.status_code != 200:
                 continue
             for entry in r2.json():

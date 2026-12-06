@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Optional
 
 import requests
+from services.ml_multiget import get_items as _ml_get_items
 
 logger = logging.getLogger("shinsei.ml_ads")
 
@@ -272,12 +273,7 @@ def fetch_product_meta(item_ids: list[str]) -> None:
 
     for i in range(0, len(item_ids), 20):
         batch = item_ids[i:i + 20]
-        r = requests.get(
-            f"{ML_API}/items",
-            params={"ids": ",".join(batch), "attributes": "id,title,thumbnail,price,category_id"},
-            headers=H,
-            timeout=20,
-        )
+        r = _ml_get_items(batch, {"attributes": "id,title,thumbnail,price,category_id"}, H, timeout=20)
         if r.status_code != 200:
             continue
         for entry in r.json():
