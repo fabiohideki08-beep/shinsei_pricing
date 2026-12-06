@@ -980,9 +980,14 @@ def _ciclo_nf_cancelamento() -> None:
         return
     try:
         from routes.nf_cancelamento import executar_cancelamento_automatico
-        res = executar_cancelamento_automatico(dias=3)
+        # Cancelamento de NF-e é irreversível na SEFAZ. Até 06/12/2026 o ciclo
+        # quebrava antes de cancelar qualquer NF (bug .is_ok); por isso roda em
+        # DRY-RUN (só identifica e loga) até NF_CANCEL_AUTO_ATIVO=1 no Render.
+        dry = os.getenv("NF_CANCEL_AUTO_ATIVO", "0") != "1"
+        res = executar_cancelamento_automatico(dias=3, dry_run=dry)
         logger.info(
-            "[NF-Cancel] pedidos_cancelados=%d nfs_encontradas=%d nfs_canceladas=%d nfs_erro=%d",
+            "[NF-Cancel]%s pedidos_cancelados=%d nfs_encontradas=%d nfs_canceladas=%d nfs_erro=%d",
+            " DRY-RUN" if dry else "",
             res["total_pedidos_cancelados"],
             res["total_nfs_encontradas"],
             res["total_nfs_canceladas"],
@@ -1048,11 +1053,16 @@ def _loop():
             logger.exception("Erro no job multiempresa: %s", e)
 
         # Reversão autônoma da Rota 5 (Shinsei→AKG) — roda até zerar os 668 ajustes incorretos
+        # DESLIGADO por padrão (06/12/2026): até este fix o UPDATE final falhava
+        # ("no such column: atualizado_em") e os mesmos ajustes eram revertidos
+        # de novo a cada ciclo, duplicando movimentações no Bling. Só religar
+        # (REVERTER_ROTA5_ATIVO=1) depois de auditar o estoque dos SKUs afetados.
         try:
-            from services.multiempresa_correcao import job_reverter_rota5
-            resultado = job_reverter_rota5(batch=10)
-            if resultado.get("processados", 0) > 0:
-                logger.info("job_reverter_rota5: %s", resultado)
+            if os.getenv("REVERTER_ROTA5_ATIVO", "0") == "1":
+                from services.multiempresa_correcao import job_reverter_rota5
+                resultado = job_reverter_rota5(batch=10)
+                if resultado.get("processados", 0) > 0:
+                    logger.info("job_reverter_rota5: %s", resultado)
         except Exception as e:
             logger.exception("Erro no job_reverter_rota5: %s", e)
 

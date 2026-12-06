@@ -416,6 +416,13 @@ def reverter_rota5(dry_run: bool = True, limit: int = 50):
             resultados.append(item)
             continue
 
+        # ── 0. Reservar antes de movimentar (evita reversão duplicada) ───
+        from services.multiempresa_correcao import _reservar_reversao
+        if not _reservar_reversao(aj_id):
+            item["erros"].append("ja_reservado_ou_falha_ao_marcar")
+            resultados.append(item)
+            continue
+
         # ── 1. Reverter entrada artificial em Shinsei Geral ──────────────
         id_prod_sh = _buscar_id_produto("shinsei", sku)
         if id_prod_sh:
@@ -450,15 +457,16 @@ def reverter_rota5(dry_run: bool = True, limit: int = 50):
             item["akg_entrada"] = "SKIP_504"
             skip_akg += 1
 
-        # Marcar o ajuste para não reprocessar
-        if not item["erros"]:
-            conn2 = _db()
-            conn2.execute(
-                "UPDATE me_ajustes SET erro_detalhe=?, atualizado_em=? WHERE id=?",
-                (f"REVERSAL concluido em {_agora()}", _agora(), aj_id)
-            )
-            conn2.commit()
-            conn2.close()
+        # Marcar o resultado final (o ajuste já está reservado e não volta à fila)
+        detalhe = (f"REVERSAL concluido em {_agora()}" if not item["erros"]
+                   else f"REVERSAL parcial: {'; '.join(item['erros'])}")
+        conn2 = _db()
+        conn2.execute(
+            "UPDATE me_ajustes SET erro_detalhe=?, atualizado_em=? WHERE id=?",
+            (detalhe, _agora(), aj_id)
+        )
+        conn2.commit()
+        conn2.close()
 
         resultados.append(item)
 

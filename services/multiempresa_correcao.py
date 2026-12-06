@@ -170,6 +170,9 @@ def init_db():
     # Migrações incrementais (seguro repetir)
     for migration in [
         "ALTER TABLE me_ajustes ADD COLUMN numero_nf TEXT",
+        # Usada pela reversão da Rota 5 — faltava na tabela e o UPDATE final
+        # falhava com "no such column", repetindo as movimentações a cada ciclo.
+        "ALTER TABLE me_ajustes ADD COLUMN atualizado_em TEXT",
     ]:
         try:
             conn.execute(migration)
@@ -1018,6 +1021,28 @@ def resetar_processando(empresa: str, limite: int = 200) -> tuple[list, int]:
 # Job autônomo: reverte movimentações incorretas da Rota 5 (Shinsei→AKG)
 # ─────────────────────────────────────────────────────────────────────────────
 
+def _reservar_reversao(aj_id: int) -> bool:
+    """
+    Marca o ajuste como 'REVERSAL em andamento' antes de qualquer movimentação.
+    Retorna False se já estava marcado (outro ciclo/chamada pegou) ou se não
+    foi possível gravar — nesses casos NÃO se deve movimentar no Bling.
+    """
+    try:
+        conn = _db()
+        cur = conn.execute(
+            "UPDATE me_ajustes SET erro_detalhe=? WHERE id=? "
+            "AND (erro_detalhe IS NULL OR erro_detalhe NOT LIKE '%REVERSAL%')",
+            (f"REVERSAL em andamento {_agora()}", aj_id)
+        )
+        conn.commit()
+        ok = cur.rowcount == 1
+        conn.close()
+        return ok
+    except Exception as exc:
+        logger.error("reversao rota5: falha ao reservar ajuste %s: %s", aj_id, exc)
+        return False
+
+
 def job_reverter_rota5(batch: int = 10) -> dict:
     """
     Roda automaticamente no scheduler a cada ciclo.
@@ -1058,6 +1083,12 @@ def job_reverter_rota5(batch: int = 10) -> dict:
         aj_id = aj["id"]
 
         erros = []
+
+        # 0. Reservar o ajuste ANTES de movimentar no Bling: se qualquer passo
+        #    posterior falhar, o ajuste já está marcado e NÃO é reprocessado
+        #    no próximo ciclo (evita movimentações duplicadas no estoque).
+        if not _reservar_reversao(aj_id):
+            continue
 
         # 1. Reverter entrada artificial em Shinsei Geral
         id_prod_sh = _buscar_id_produto(EMPRESA_SHINSEI, sku)

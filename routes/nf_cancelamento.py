@@ -113,14 +113,19 @@ def _buscar_pedidos_cancelados(empresa: str, dias: int = 7) -> list[dict]:
         if r.status_code == 401:
             logger.warning("[NF-Cancel] %s: token inválido", empresa)
             break
-        if not r.is_ok:
+        if not r.ok:   # requests.Response usa .ok (is_ok não existe)
             logger.warning("[NF-Cancel] %s: HTTP %d ao buscar pedidos", empresa, r.status_code)
             break
 
         data = r.json().get("data", [])
         if not data:
             break
-        resultados.extend(data)
+        # Defesa: só aceita pedidos que o próprio Bling devolve como situação 12
+        # (se o filtro idsSituacoes[] for ignorado, não cancelamos NF de pedido válido).
+        resultados.extend(
+            p for p in data
+            if str(((p.get("situacao") or {}).get("id"))) == "12"
+        )
         if len(data) < 100:
             break
         pagina += 1
