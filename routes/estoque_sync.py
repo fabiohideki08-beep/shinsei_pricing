@@ -48,6 +48,7 @@ SHOPIFY_CACHE_PATH        = DATA_DIR / "shopify_sku_cache.json"
 ML_CACHE_PATH             = DATA_DIR / "ml_sku_cache.json"
 SHOPIFY_CONFIG_PATH       = DATA_DIR / "shopify_config.json"
 ML_TOKENS_PATH            = DATA_DIR / "ml_tokens.json"
+ML_PAUSADOS_SYNC_PATH     = DATA_DIR / "ml_pausados_sync.json"   # anúncios que o sync pausou por estoque 0
 SHOPEE_MAPEAMENTO_PATH    = DATA_DIR / "shopee_mapeamento.json"
 AMAZON_TOKENS_PATH        = DATA_DIR / "amazon_tokens.json"
 
@@ -64,6 +65,7 @@ MAX_RETRY            = 3
 # ── Locks ─────────────────────────────────────────────────────────────────────
 _shopify_lock       = threading.Lock()
 _ml_lock            = threading.Lock()
+_ml_pausados_lock   = threading.Lock()
 _amazon_lock        = threading.Lock()   # protege renovação de token LWA
 _bling_id_map_lock  = threading.Lock()  # protege cache Bling ID → SKU
 
@@ -499,9 +501,13 @@ def _ml_build_sku_map() -> dict:
                     item_id     = str(item.get("id") or "").strip()
                     item_status = str(item.get("status") or status_fallback)
                     if sku and item_id:
-                        existing = sku_map.get(sku)
-                        if not existing or existing.get("status") != "active":
-                            sku_map[sku] = {"item_id": item_id, "status": item_status}
+                        # Um SKU pode ter vários anúncios (Clássico/Premium): guarda todos em "itens";
+                        # item_id/status = principal (ativo preferido), para compatibilidade.
+                        entry = sku_map.setdefault(sku, {"item_id": item_id, "status": item_status, "itens": []})
+                        if not any(x["item_id"] == item_id for x in entry["itens"]):
+                            entry["itens"].append({"item_id": item_id, "status": item_status})
+                        if entry.get("status") != "active" and item_status == "active":
+                            entry["item_id"], entry["status"] = item_id, item_status
             time.sleep(0.3)
 
     def _buscar_ids(status_busca: str) -> list:
@@ -546,10 +552,11 @@ def _ml_build_sku_map() -> dict:
         except Exception as e:
             logger.warning("[SYNC-ML] Erro build cache (%s): %s", status_busca, e)
 
-    logger.info("[SYNC-ML] Cache construído: %d SKUs (%d active, %d paused)",
+    logger.info("[SYNC-ML] Cache construído: %d SKUs (%d active, %d paused) / %d anúncios",
                 len(sku_map),
                 sum(1 for v in sku_map.values() if v.get("status") == "active"),
-                sum(1 for v in sku_map.values() if v.get("status") == "paused"))
+                sum(1 for v in sku_map.values() if v.get("status") == "paused"),
+                sum(len(v.get("itens") or []) for v in sku_map.values()))
     return sku_map
 
 
@@ -588,30 +595,81 @@ def _sync_ml(sku: str, estoque: int) -> dict:
         # SKU não está no cache ML — produto não listado ou cache desatualizado
         return {"ok": False, "skipped": True, "reason": "sku_nao_encontrado_ml"}
 
-    # Compatibilidade: cache antigo guardava string, novo guarda dict
+    # Compatibilidade: cache antigo guardava string; depois dict com 1 anúncio; agora dict + "itens"
     if isinstance(entry, str):
-        item_id     = entry
-        item_status = "active"
-    else:
-        item_id     = entry.get("item_id", "")
-        item_status = entry.get("status", "active")
-
-    if not item_id:
+        entry = {"item_id": entry, "status": "active"}
+        sku_map[sku] = entry
+    principal = entry.get("item_id", "")
+    itens = entry.get("itens") or ([{"item_id": principal, "status": entry.get("status", "active")}]
+                                    if principal else [])
+    entry["itens"] = itens
+    if not itens:
         return {"ok": False, "skipped": True, "reason": "item_id_vazio"}
 
-    # Monta payload:
-    # - estoque=0 → pausa o anúncio (ML não aceita qty=0 sem pausar)
-    # - estoque>0 + listing pausado → reativa E atualiza qty
-    # - estoque>0 + listing ativo   → só atualiza qty
-    if estoque == 0:
-        payload = {"available_quantity": 1, "status": "paused"}
-    elif item_status == "paused":
-        # Reativa o listing junto com o novo estoque
-        payload = {"available_quantity": estoque, "status": "active"}
-        logger.info("[SYNC-ML] Reativando listing pausado %s (SKU=%s, estoque=%d)", item_id, sku, estoque)
-    else:
-        payload = {"available_quantity": estoque}
+    # Regras (um SKU pode ter vários anúncios — Clássico/Premium):
+    # - estoque=0 → pausa os ATIVOS (ML não aceita qty=0 sem pausar) e anota que foi o sync que pausou
+    # - estoque>0 → ativos: só qty | pausados pelo sync: reativa + qty |
+    #               pausados à mão: só qty (continuam pausados), exceto o principal quando o SKU
+    #               não tem nenhum anúncio ativo (comportamento anterior: reativa)
+    with _ml_pausados_lock:
+        pausados_sync = _load_json(ML_PAUSADOS_SYNC_PATH, {})
+    tem_ativo = any(x.get("status") == "active" for x in itens)
 
+    resultados = []
+    for it in itens:
+        item_id, item_status = it.get("item_id", ""), it.get("status", "active")
+        if not item_id:
+            continue
+        if estoque == 0:
+            if item_status != "active":
+                continue
+            payload = {"available_quantity": 1, "status": "paused"}
+        elif item_status == "paused" and (item_id in pausados_sync or (not tem_ativo and item_id == principal)):
+            payload = {"available_quantity": estoque, "status": "active"}
+            logger.info("[SYNC-ML] Reativando listing pausado %s (SKU=%s, estoque=%d)", item_id, sku, estoque)
+        else:
+            payload = {"available_quantity": estoque}
+
+        res = _ml_put_item(item_id, payload)
+        if res.get("ok"):
+            novo_status = payload.get("status", item_status)
+            it["status"] = novo_status
+            res.update({"estoque_set": estoque, "pausado": novo_status == "paused" and item_status == "active",
+                        "reativado": novo_status == "active" and item_status == "paused"})
+            with _ml_pausados_lock:
+                pausados_sync = _load_json(ML_PAUSADOS_SYNC_PATH, {})
+                if res["pausado"]:
+                    pausados_sync[item_id] = datetime.utcnow().isoformat()
+                elif res["reativado"]:
+                    pausados_sync.pop(item_id, None)
+                if res["pausado"] or res["reativado"]:
+                    _save_json(ML_PAUSADOS_SYNC_PATH, pausados_sync)
+        resultados.append(res)
+
+    # Atualiza o principal no cache em memória (ativo preferido)
+    ativo = next((x for x in itens if x.get("status") == "active"), None)
+    if ativo:
+        entry["item_id"], entry["status"] = ativo["item_id"], "active"
+    else:
+        entry["status"] = next((x["status"] for x in itens if x["item_id"] == principal), entry.get("status"))
+
+    if not resultados:
+        return {"ok": False, "skipped": True, "reason": "nada_a_fazer", "anuncios": len(itens)}
+    ok = all(r.get("ok") for r in resultados)
+    return {
+        "ok":          ok,
+        "item_id":     resultados[0].get("item_id"),
+        "estoque_set": estoque,
+        "pausado":     any(r.get("pausado") for r in resultados),
+        "reativado":   any(r.get("reativado") for r in resultados),
+        "anuncios":    resultados,
+        **({} if ok else {"erro": "; ".join(f'{r.get("item_id")}: {r.get("http") or ""} {r.get("erro", "")}'[:150]
+                                             for r in resultados if not r.get("ok"))}),
+    }
+
+
+def _ml_put_item(item_id: str, payload: dict) -> dict:
+    """PUT /items/{id} com retry (429/exceção)."""
     for attempt in range(MAX_RETRY):
         try:
             r = requests.put(
@@ -621,12 +679,7 @@ def _sync_ml(sku: str, estoque: int) -> dict:
                 timeout=15,
             )
             if r.status_code == 200:
-                reativado = estoque > 0 and item_status == "paused"
-                # Atualiza status no cache em memória para evitar reativação dupla
-                entry_updated = {"item_id": item_id, "status": "active" if estoque > 0 else "paused"}
-                sku_map[sku] = entry_updated
-                return {"ok": True, "item_id": item_id, "estoque_set": estoque,
-                        "pausado": estoque == 0, "reativado": reativado}
+                return {"ok": True, "item_id": item_id}
             if r.status_code == 429:
                 time.sleep(2 ** attempt)
                 continue
@@ -636,9 +689,9 @@ def _sync_ml(sku: str, estoque: int) -> dict:
             if attempt < MAX_RETRY - 1:
                 time.sleep(1.5 ** attempt)
             else:
-                return {"ok": False, "erro": str(e)}
+                return {"ok": False, "item_id": item_id, "erro": str(e)}
 
-    return {"ok": False, "erro": "max_retries_ml"}
+    return {"ok": False, "item_id": item_id, "erro": "max_retries_ml"}
 
 
 # ─────────────────────────────────────────────────────────────────────────────
