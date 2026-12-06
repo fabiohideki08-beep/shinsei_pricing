@@ -279,110 +279,145 @@ def _fetch_ml() -> tuple[dict[str, dict], list[dict], bool]:
             return {}, [], False
         user_id = str(me.json().get("id", ""))
 
-        # Busca IDs por status: active + paused + closed
-        def _buscar_ids_por_status(status_filter: str) -> list[tuple[str, str]]:
-            """Retorna lista de (ml_id, status_filter)."""
-            resultado = []
-            offset = 0
-            limit = 100
-            MAX = 5000
-            while offset < MAX:
-                r = requests.get(
-                    f"https://api.mercadolibre.com/users/{user_id}/items/search",
-                    params={"status": status_filter, "limit": limit, "offset": offset},
-                    headers=h, timeout=15,
-                )
-                if r.status_code != 200:
+        def _ml_get(url: str, params: dict, tentativas: int = 5):
+            """GET com retentativa. O ML devolve 403 (além de 429) quando limita a taxa
+            de chamadas — tratado como temporário. Devolve o JSON ou None."""
+            for t in range(tentativas):
+                try:
+                    r = requests.get(url, params=params, headers=h, timeout=30)
+                    if r.status_code == 200:
+                        return r.json()
+                    if r.status_code not in (403, 429, 500, 502, 503, 504):
+                        logger.warning("ML %s → HTTP %s", url, r.status_code)
+                        return None
+                except requests.RequestException as e:
+                    logger.warning("ML %s → %s", url, e)
+                time.sleep(2 * (t + 1))
+            return None
+
+        def _buscar_ids(filtro: dict) -> list[str]:
+            """Todos os IDs do filtro via search_type=scan (paginação por offset para em 1.000)."""
+            resultado: list[str] = []
+            scroll_id = None
+            while True:
+                params = {**filtro, "search_type": "scan", "limit": 100}
+                if scroll_id:
+                    params["scroll_id"] = scroll_id
+                data = _ml_get(f"https://api.mercadolibre.com/users/{user_id}/items/search", params)
+                if not data:
                     break
-                data = r.json()
-                items = data.get("results", [])
+                items = data.get("results") or []
                 if not items:
                     break
-                resultado.extend((item_id, status_filter) for item_id in items)
-                offset += limit
-                if len(items) < limit:
+                resultado.extend(items)
+                scroll_id = data.get("scroll_id")
+                if not scroll_id:
                     break
-                time.sleep(0.1)
             return resultado
 
-        # Coleta IDs apenas de anúncios relevantes para conferência:
-        # "active" = anunciado | "paused" = pausado (ainda existe no ML)
-        # Excluímos "closed" e "inactive" — podem ser milhares de anúncios
-        # históricos encerrados que travam a coleta sem agregar valor à análise.
+        # Anúncios que ainda existem no ML: ativos, pausados e em revisão.
+        # status=under_review retorna 0 na busca — os em revisão só aparecem por
+        # sub_status (forbidden / waiting_for_patch), que também traz encerrados:
+        # o status real vem do detalhe e "closed" é descartado.
+        # Excluímos "closed" — milhares de anúncios históricos sem valor para a conferência.
         todos_ids: list[tuple[str, str]] = []
-        for st in ["active", "paused"]:
-            ids_st = _buscar_ids_por_status(st)
-            logger.info("ML status=%s: %d anúncios", st, len(ids_st))
-            todos_ids.extend(ids_st)
-            time.sleep(0.2)
+        for filtro in ({"status": "active"}, {"status": "paused"},
+                       {"sub_status": "forbidden"}, {"sub_status": "waiting_for_patch"}):
+            ids_f = _buscar_ids(filtro)
+            logger.info("ML %s: %d anúncios", filtro, len(ids_f))
+            todos_ids.extend((i, filtro.get("status", "under_review")) for i in ids_f)
 
         # Mapa id → status_filtro (para atribuir status ao detalhar)
-        id_status_map: dict[str, str] = {ml_id: st for ml_id, st in todos_ids}
+        id_status_map: dict[str, str] = {}
+        for ml_id, st in todos_ids:
+            id_status_map.setdefault(ml_id, st)
 
-        # Detalha em lotes de 20
+        def _sku_attr(obj: dict) -> str:
+            """SKU do campo seller_custom_field; se vazio, do atributo SELLER_SKU."""
+            s = str(obj.get("seller_custom_field") or "").strip()
+            if s:
+                return s
+            for a in obj.get("attributes") or []:
+                if a.get("id") == "SELLER_SKU":
+                    return str(a.get("value_name") or "").strip()
+            return ""
+
+        # Detalha um anúncio por vez (em paralelo). O multiget /items?ids= foi
+        # descontinuado pelo ML para o nosso app ("Resource deprecated - client no
+        # longer allowed", 403 intermitente desde 12/2026) — /items/{id} segue válido.
         # Inclui "variations" para detectar produtos pai (com variações) e processar
         # cada variação individualmente — produtos pai têm available_quantity=0,
         # apenas as variações têm estoque real.
+        import concurrent.futures as _cfm
         ids_uniq = list(id_status_map.keys())
-        for i in range(0, len(ids_uniq), 20):
-            batch = ids_uniq[i: i + 20]
-            ids_str = ",".join(batch)
-            r2 = requests.get(
-                "https://api.mercadolibre.com/items",
-                # Inclui seller_custom_field tanto no item quanto dentro de cada variação
-                # (ML pode omitir variation.seller_custom_field se não explicitado)
-                params={"ids": ids_str, "attributes": "id,title,available_quantity,seller_custom_field,status,variations.id,variations.seller_custom_field,variations.available_quantity"},
-                headers=h, timeout=15,
-            )
-            if r2.status_code != 200:
-                continue
-            for entry in r2.json():
-                item = entry.get("body") or entry
-                ml_id = str(item.get("id") or "")
-                titulo = (item.get("title") or "")[:80]
-                status_real = str(item.get("status") or id_status_map.get(ml_id, "")).strip()
-                variations = item.get("variations") or []
 
-                if variations:
-                    # ── Produto pai com variações ──────────────────────────────
-                    # Descarta o pai (sem estoque próprio); processa cada variação.
-                    # Cada variação tem seu seller_custom_field (SKU) e available_quantity.
-                    # Para itens "Únicos" (1 variação), o SKU pode estar apenas no pai.
-                    item_scf = str(item.get("seller_custom_field") or "").strip()
-                    for v in variations:
-                        v_sku = str(v.get("seller_custom_field") or "").strip()
-                        # Fallback: item "Único" (1 variação) sem SKU na variação → usa SKU do pai
-                        if not v_sku and item_scf and len(variations) == 1:
-                            v_sku = item_scf
-                        v_qty = int(v.get("available_quantity") or 0)
-                        v_id  = str(v.get("id") or ml_id)
-                        if v_sku:
-                            existing = skus.get(v_sku)
-                            if not existing or status_real == "active":
-                                skus[v_sku] = {"ml_id": ml_id, "status": status_real, "qty": v_qty, "titulo": titulo}
-                        else:
-                            # Variação sem SKU — inclui na lista sem mapeamento
-                            sem_sku.append({
-                                "id": ml_id,       # MLB do pai (usado pelo remapeamento via /anuncios)
-                                "titulo": f"{titulo} (var. {v_id})",
-                                "estoque": v_qty,
-                                "status": status_real,
-                            })
-                else:
-                    # ── Produto simples (sem variações) ────────────────────────
-                    sku = str(item.get("seller_custom_field") or "").strip()
-                    estoque = int(item.get("available_quantity") or 0)
-                    if sku:
-                        existing = skus.get(sku)
+        def _detalhe(ml_id: str):
+            # include_attributes=all traz o atributo SELLER_SKU também nas variações
+            return _ml_get(f"https://api.mercadolibre.com/items/{ml_id}", {
+                "include_attributes": "all",
+                "attributes": "id,title,available_quantity,seller_custom_field,status,attributes,variations",
+            })
+
+        with _cfm.ThreadPoolExecutor(max_workers=8) as _pool:
+            detalhes = list(_pool.map(_detalhe, ids_uniq))
+        falhos = [i for i, d in zip(ids_uniq, detalhes) if not isinstance(d, dict)]
+        if falhos:
+            logger.info("ML: refazendo %d anúncios que falharam", len(falhos))
+            time.sleep(10)
+            with _cfm.ThreadPoolExecutor(max_workers=4) as _pool:
+                refeitos = list(_pool.map(_detalhe, falhos))
+            detalhes += refeitos
+            falhos = [i for i, d in zip(falhos, refeitos) if not isinstance(d, dict)]
+
+        for item in detalhes:
+            if not isinstance(item, dict):
+                continue
+            ml_id = str(item.get("id") or "")
+            titulo = (item.get("title") or "")[:80]
+            status_real = str(item.get("status") or id_status_map.get(ml_id, "")).strip()
+            if status_real == "closed":
+                continue
+            variations = item.get("variations") or []
+
+            if variations:
+                # ── Produto pai com variações ──────────────────────────────
+                # Descarta o pai (sem estoque próprio); processa cada variação.
+                # Cada variação tem seu seller_custom_field (SKU) e available_quantity.
+                # Para itens "Únicos" (1 variação), o SKU pode estar apenas no pai.
+                item_scf = _sku_attr(item)
+                for v in variations:
+                    v_sku = _sku_attr(v)
+                    # Fallback: item "Único" (1 variação) sem SKU na variação → usa SKU do pai
+                    if not v_sku and item_scf and len(variations) == 1:
+                        v_sku = item_scf
+                    v_qty = int(v.get("available_quantity") or 0)
+                    v_id  = str(v.get("id") or ml_id)
+                    if v_sku:
+                        existing = skus.get(v_sku)
                         if not existing or status_real == "active":
-                            skus[sku] = {"ml_id": ml_id, "status": status_real, "qty": estoque, "titulo": titulo}
+                            skus[v_sku] = {"ml_id": ml_id, "status": status_real, "qty": v_qty, "titulo": titulo}
                     else:
-                        sem_sku.append({"id": ml_id, "titulo": titulo, "estoque": estoque, "status": status_real})
-            time.sleep(0.1)
+                        # Variação sem SKU — inclui na lista sem mapeamento
+                        sem_sku.append({
+                            "id": ml_id,       # MLB do pai (usado pelo remapeamento via /anuncios)
+                            "titulo": f"{titulo} (var. {v_id})",
+                            "estoque": v_qty,
+                            "status": status_real,
+                        })
+            else:
+                # ── Produto simples (sem variações) ────────────────────────
+                sku = _sku_attr(item)
+                estoque = int(item.get("available_quantity") or 0)
+                if sku:
+                    existing = skus.get(sku)
+                    if not existing or status_real == "active":
+                        skus[sku] = {"ml_id": ml_id, "status": status_real, "qty": estoque, "titulo": titulo}
+                else:
+                    sem_sku.append({"id": ml_id, "titulo": titulo, "estoque": estoque, "status": status_real})
 
         logger.info(
-            "ML: %d SKUs coletados (active+paused), %d sem SKU",
-            len(skus), len(sem_sku),
+            "ML: %d anúncios, %d SKUs coletados (active+paused+under_review), %d sem SKU, %d anúncios sem leitura",
+            len(ids_uniq), len(skus), len(sem_sku), len(falhos),
         )
         return skus, sem_sku, True
 
@@ -811,7 +846,7 @@ def executar_conferencia(bling_client) -> dict:
                 _canais_prontos["concluidos"].append(f"{nome}(erro)")
                 return fallback
 
-        skus_ml,      sem_sku_ml,     ml_ok      = _get(_fut_ml,      450, ({}, [], False), "ML")
+        skus_ml,      sem_sku_ml,     ml_ok      = _get(_fut_ml,      900, ({}, [], False), "ML")
         skus_shopify, shopify_ok               = _get(_fut_shopify, 180, ({}, False),      "Shopify")
         skus_amazon,  amazon_ok               = _get(_fut_amazon,  120, ({}, False),      "Amazon")
         skus_shopee,  sem_sku_shopee, shopee_ok = _get(_fut_shopee,  90, ({}, [], False), "Shopee")
@@ -1074,7 +1109,7 @@ def executar_conferencia(bling_client) -> dict:
         if shopee_ok:  canais_auditaveis.append(("shopee",   "qty_shopee",  "status_shopee"))
 
         STATUS_INATIVOS = {
-            "ml":      {"paused", "closed", "inactive"},
+            "ml":      {"paused", "closed", "inactive", "under_review"},
             "shopify": {"archived", "draft"},
             "amazon":  {"inactive"},
             "shopee":  {"inactive", "unlist", "banned"},
