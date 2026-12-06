@@ -482,16 +482,10 @@ def _ml_build_sku_map() -> dict:
         return {}
 
     sku_map: dict = {}
-    # ML API caps /items/search at 1000 results regardless of total.
-    # Para cobrir catálogos grandes (>1000 itens), fazemos buscas por scroll
-    # de query terms além do scroll por offset.
-    ML_SEARCH_CAP = 1000
-    limit = 100
 
     def _process_batch(item_ids: list, status_fallback: str):
         for i in range(0, len(item_ids), 20):
             batch   = item_ids[i : i + 20]
-            ids_str = ",".join(batch)
             r2 = _ml_get_items(batch, {"attributes": "id,status,seller_custom_field,attributes"}, _ml_headers(), timeout=20)
             if r2.status_code == 200:
                 for raw in r2.json():
@@ -510,75 +504,52 @@ def _ml_build_sku_map() -> dict:
                             sku_map[sku] = {"item_id": item_id, "status": item_status}
             time.sleep(0.3)
 
-    # Busca principal por status (cobre até ML_SEARCH_CAP itens por status)
-    for status_busca in ("active", "paused"):
-        offset = 0
+    def _buscar_ids(status_busca: str) -> list:
+        """Todos os IDs do status via search_type=scan (a paginação por offset para em 1.000)."""
+        ids: list = []
+        scroll_id = None
         while True:
-            try:
-                r = requests.get(
-                    f"https://api.mercadolibre.com/users/{seller_id}/items/search",
-                    params={"offset": offset, "limit": limit, "status": status_busca},
-                    headers=_ml_headers(), timeout=20,
-                )
-                if r.status_code != 200:
-                    logger.warning("[SYNC-ML] Erro listing %s: HTTP %s", status_busca, r.status_code)
+            params = {"status": status_busca, "search_type": "scan", "limit": 100}
+            if scroll_id:
+                params["scroll_id"] = scroll_id
+            r = None
+            for tentativa in range(5):
+                try:
+                    r = requests.get(
+                        f"https://api.mercadolibre.com/users/{seller_id}/items/search",
+                        params=params, headers=_ml_headers(), timeout=30,
+                    )
+                except requests.RequestException as e:
+                    logger.warning("[SYNC-ML] Erro listing %s: %s", status_busca, e)
+                    r = None
+                if r is not None and r.status_code == 200:
                     break
-
-                data     = r.json()
-                item_ids = data.get("results", [])
-                if not item_ids:
-                    break
-
-                _process_batch(item_ids, status_busca)
-
-                total  = data.get("paging", {}).get("total", 0)
-                offset += limit
-                if offset >= min(total, ML_SEARCH_CAP):
-                    break
-            except Exception as e:
-                logger.warning("[SYNC-ML] Erro build cache (%s): %s", status_busca, e)
+                time.sleep(2 * (tentativa + 1))
+            if r is None or r.status_code != 200:
+                logger.warning("[SYNC-ML] Listing %s interrompido (HTTP %s) com %d IDs",
+                               status_busca, getattr(r, "status_code", None), len(ids))
                 break
+            data      = r.json()
+            item_ids  = data.get("results", [])
+            scroll_id = data.get("scroll_id")
+            if not item_ids or not scroll_id:
+                ids.extend(item_ids)
+                break
+            ids.extend(item_ids)
+        return list(dict.fromkeys(ids))
 
-    # Busca suplementar por query terms para catálogos com >1000 itens.
-    # Cada query retorna até 1000 resultados diferentes, ampliando a cobertura.
-    QUERIES_SUPLEMENTARES = ["alfaparf", "igora", "schwarzkopf", "wella", "loreal",
-                              "tonalizante", "coloracao", "ox 20", "ox 30", "ox 40",
-                              "kit tintura", "ampola", "shampoo", "condicionador"]
-    seen_ids: set = set(v["item_id"] for v in sku_map.values())
-
-    for q in QUERIES_SUPLEMENTARES:
+    for status_busca in ("active", "paused"):
         try:
-            r = requests.get(
-                f"https://api.mercadolibre.com/users/{seller_id}/items/search",
-                params={"q": q, "limit": 100, "offset": 0},
-                headers=_ml_headers(), timeout=20,
-            )
-            if r.status_code != 200:
-                continue
-            data = r.json()
-            total_q = data.get("paging", {}).get("total", 0)
-            all_ids = data.get("results", [])
-            # Páginas adicionais desta query
-            for off in range(100, min(total_q, ML_SEARCH_CAP), 100):
-                r2 = requests.get(
-                    f"https://api.mercadolibre.com/users/{seller_id}/items/search",
-                    params={"q": q, "limit": 100, "offset": off},
-                    headers=_ml_headers(), timeout=20,
-                )
-                if r2.status_code == 200:
-                    all_ids.extend(r2.json().get("results", []))
-            # Processa apenas IDs ainda não mapeados
-            novos = [i for i in all_ids if i not in seen_ids]
-            if novos:
-                _process_batch(novos, "active")
-                seen_ids.update(novos)
+            item_ids = _buscar_ids(status_busca)
+            logger.info("[SYNC-ML] %d anúncios %s", len(item_ids), status_busca)
+            _process_batch(item_ids, status_busca)
         except Exception as e:
-            logger.warning("[SYNC-ML] Erro busca suplementar q=%s: %s", q, e)
-            continue
+            logger.warning("[SYNC-ML] Erro build cache (%s): %s", status_busca, e)
 
-    logger.info("[SYNC-ML] Cache construído: %d SKUs (%d active + paused)",
+    logger.info("[SYNC-ML] Cache construído: %d SKUs (%d active, %d paused)",
                 len(sku_map),
-                sum(1 for v in sku_map.values() if v.get("status") == "active"))
+                sum(1 for v in sku_map.values() if v.get("status") == "active"),
+                sum(1 for v in sku_map.values() if v.get("status") == "paused"))
     return sku_map
 
 
