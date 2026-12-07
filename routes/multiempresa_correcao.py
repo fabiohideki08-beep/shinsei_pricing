@@ -367,6 +367,40 @@ def delete_sku_map(id_map: int):
     return {"ok": True}
 
 
+@router.post("/multiempresa/rota5/marcar-resolvido")
+def rota5_marcar_resolvido(sku: str, nota: str = "balanco", dry_run: bool = True):
+    """
+    Marca como resolvidos (sem movimentar no Bling) os ajustes Rota 5 pendentes
+    de UM SKU — usado quando o estoque do SKU já foi acertado por balanço/contagem
+    física e a reversão automática não deve mais ser feita.
+    dry_run=True (padrão): só lista o que seria marcado.
+    """
+    sku = (sku or "").strip()
+    if not sku:
+        return {"ok": False, "erro": "sku obrigatório"}
+    init_db()
+    conn = _db()
+    where = """WHERE sku = ?
+                 AND empresa_vendedora = 'shinsei'
+                 AND id_mov_entrada_bling IS NOT NULL
+                 AND status = 'concluido'
+                 AND (erro_detalhe IS NULL OR erro_detalhe NOT LIKE '%REVERSAL%')"""
+    rows = conn.execute(f"SELECT id, quantidade FROM me_ajustes {where}", (sku,)).fetchall()
+    ids = [r["id"] for r in rows]
+    qtd = sum(float(r["quantidade"] or 0) for r in rows)
+    marcados = 0
+    if not dry_run and ids:
+        cur = conn.execute(
+            f"UPDATE me_ajustes SET erro_detalhe=?, atualizado_em=? {where}",
+            (f"REVERSAL resolvido sem movimentar ({nota[:120]}) {_agora()}", _agora(), sku),
+        )
+        conn.commit()
+        marcados = cur.rowcount
+    conn.close()
+    return {"ok": True, "dry_run": dry_run, "sku": sku, "encontrados": len(ids),
+            "quantidade_total": qtd, "marcados": marcados, "ids": ids}
+
+
 @router.post("/multiempresa/reverter-rota5")
 def reverter_rota5(dry_run: bool = True, limit: int = 50):
     """
