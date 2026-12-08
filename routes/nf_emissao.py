@@ -230,7 +230,8 @@ def emitir_pedido(empresa: str, pedido_id: int, conferir_ml: bool = True) -> dic
             return res | {"status": "pulado", "motivo": motivo}
 
     st, j = _bling(empresa, "POST", f"/pedidos/vendas/{pedido_id}/gerar-nfe")
-    nf_id = (j.get("data") or {}).get("id")
+    # Bling devolve {"data": {"idNotaFiscal": ...}} (validado 08/12/2026)
+    nf_id = (j.get("data") or {}).get("idNotaFiscal") or (j.get("data") or {}).get("id")
     if st not in (200, 201) or not nf_id:
         return res | {"status": "erro", "etapa": "gerar-nfe", "http": st, "resposta": json.dumps(j)[:400]}
     res["nf_id"] = nf_id
