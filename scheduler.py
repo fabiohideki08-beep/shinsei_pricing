@@ -1117,15 +1117,7 @@ def _loop():
         except Exception as e:
             logger.exception("Erro no ciclo de carrinhos abandonados: %s", e)
 
-        # NF cancelamento: alerta p/ aprovação de NF-e de pedidos cancelados (a cada 10 min)
-        try:
-            _ciclo_nf_cancelamento()
-        except Exception as e:
-            logger.exception("Erro no ciclo de cancelamento NF: %s", e)
-        try:
-            _ciclo_nf_emissao()
-        except Exception as e:
-            logger.exception("Erro no ciclo de emissão NF: %s", e)
+        # NF-e (emissão e alerta de cancelamento) roda na thread própria _loop_nf.
 
         # Aguarda o intervalo em fatias de 5s para poder parar rapidamente
 
@@ -1153,6 +1145,27 @@ def _loop():
 
 
 
+
+
+def _loop_nf() -> None:
+    """Ciclos de NF-e numa thread própria: o _loop principal leva ~50 min por volta
+    (motor de preços de todos os SKUs), o que atrasava emissão e alertas de NF."""
+    logger.info("Scheduler NF-e iniciado (emissão %ds, alerta cancelamento %ds)",
+                _INTERVALO_NF_EMISSAO, _INTERVALO_NF_CANCEL)
+    _stop_event.wait(60)  # deixa o startup terminar (tokens) antes do primeiro ciclo
+    while not _stop_event.is_set():
+        try:
+            _ciclo_nf_emissao()
+        except Exception as e:
+            logger.exception("Erro no ciclo de emissão NF: %s", e)
+        try:
+            _ciclo_nf_cancelamento()
+        except Exception as e:
+            logger.exception("Erro no ciclo de cancelamento NF: %s", e)
+        _stop_event.wait(60)
+
+
+_scheduler_nf_thread: Optional[threading.Thread] = None
 
 
 def iniciar_scheduler_background() -> threading.Thread:
@@ -1200,6 +1213,10 @@ def iniciar_scheduler_background() -> threading.Thread:
     _scheduler_thread = threading.Thread(target=_loop, name="shinsei-scheduler", daemon=True)
 
     _scheduler_thread.start()
+    global _scheduler_nf_thread
+    if not (_scheduler_nf_thread and _scheduler_nf_thread.is_alive()):
+        _scheduler_nf_thread = threading.Thread(target=_loop_nf, name="shinsei-scheduler-nf", daemon=True)
+        _scheduler_nf_thread.start()
 
     return _scheduler_thread
 
