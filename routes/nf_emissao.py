@@ -58,6 +58,14 @@ _lock = threading.RLock()
 _cache_lojas: dict[str, tuple[float, dict]] = {}
 
 
+def _unidades_bloqueadas() -> set[int]:
+    """Unidades de negócio cujo cadastro gera NF rejeitada. 2534438 "Osasco Avenida
+    Padre Vicente M" põe IEST 50848236119 (inválida) → SEFAZ 211 em vendas SP/ST
+    (08/12/2026); a NF precisa da unidade Matriz (1054199)."""
+    raw = os.getenv("NF_EMISSAO_UNIDADES_BLOQUEADAS", "2534438")
+    return {int(x) for x in raw.replace(" ", "").split(",") if x.isdigit()}
+
+
 def _excluir() -> set[int]:
     raw = os.getenv("NF_EMISSAO_LOJAS_EXCLUIR", "205259849")
     return {int(x) for x in raw.replace(" ", "").split(",") if x.isdigit()}
@@ -224,6 +232,11 @@ def emitir_pedido(empresa: str, pedido_id: int, conferir_ml: bool = True) -> dic
     lojas = lojas_marketplace(empresa)
     if int(res["loja"] or 0) not in lojas:
         return res | {"status": "pulado", "motivo": "loja fora dos marketplaces"}
+    unidade = int(((d.get("loja") or {}).get("unidadeNegocio") or {}).get("id") or 0)
+    if empresa == "shinsei" and unidade in _unidades_bloqueadas():
+        return res | {"status": "bloqueado",
+                      "motivo": f"unidade de negócio {unidade} (Osasco) gera IE do substituto inválida; "
+                                "emitir no painel com unidade Matriz"}
     if conferir_ml and "MercadoLivre" in lojas.get(int(res["loja"]), ""):
         ok, motivo = _ml_pedido_ok(empresa, str(d.get("numeroLoja")))
         if not ok:
@@ -278,6 +291,12 @@ def ciclo(dry_run: bool = False) -> dict:
                                "nf": r.get("nf_numero")}
             _gravar_estado(estado)
             _log({"evento": r["status"], **{k: v for k, v in r.items() if k != "status"}})
+            if r["status"] == "bloqueado":
+                resumo["pulados"] += 1
+                _whatsapp(f"⚠️ NF NÃO emitida automaticamente — {empresa.upper()} pedido {r.get('pedido_num')} "
+                          f"({p['_loja_nome']}, {r.get('numero_loja')}): pedido na unidade Osasco. "
+                          "Emitir no Bling escolhendo a unidade de negócio *Matriz*.")
+                continue
             if r["status"] == "emitida":
                 resumo["emitidas"] += 1
             else:
