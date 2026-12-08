@@ -615,8 +615,8 @@ _ultima_limpeza_kits: Optional[float] = None
 # Refresh semanal de taxas de marketplace (toda segunda-feira entre 03h-05h BRT)
 _ultima_refresh_taxas_data: Optional[str] = None  # "YYYY-MM-DD" da última execução
 
-# Cancelamento automático de NF para pedidos cancelados (a cada 30 min)
-_INTERVALO_NF_CANCEL = int(os.getenv("INTERVALO_NF_CANCEL", str(30 * 60)))
+# NF-e de pedidos cancelados: detecta e pede aprovação no WhatsApp (a cada 10 min)
+_INTERVALO_NF_CANCEL = int(os.getenv("INTERVALO_NF_CANCEL", str(10 * 60)))
 _ultima_nf_cancel: Optional[float] = None
 
 # Intervalo para sync da coleção de descontos (padrão: 1 hora)
@@ -973,28 +973,24 @@ def _ciclo_refresh_cache_produtos() -> None:
 
 
 def _ciclo_nf_cancelamento() -> None:
-    """Cancela NF-e de pedidos cancelados nos marketplaces — a cada 30 min."""
+    """Detecta NF-e autorizadas de pedidos cancelados e pede aprovação no WhatsApp.
+
+    Nunca cancela: o cancelamento é feito pelo robô local (robo_nf_cancel.py) só
+    depois que o dono aprova no link. NF_CANCEL_ALERTA_ATIVO=0 desliga o ciclo.
+    """
     global _ultima_nf_cancel
     agora = time.time()
     if _ultima_nf_cancel and (agora - _ultima_nf_cancel) < _INTERVALO_NF_CANCEL:
         return
+    if os.getenv("NF_CANCEL_ALERTA_ATIVO", "1") != "1":
+        return
     try:
-        from routes.nf_cancelamento import executar_cancelamento_automatico
-        # Cancelamento de NF-e é irreversível na SEFAZ. Até 06/12/2026 o ciclo
-        # quebrava antes de cancelar qualquer NF (bug .is_ok); por isso roda em
-        # DRY-RUN (só identifica e loga) até NF_CANCEL_AUTO_ATIVO=1 no Render.
-        dry = os.getenv("NF_CANCEL_AUTO_ATIVO", "0") != "1"
-        res = executar_cancelamento_automatico(dias=3, dry_run=dry)
-        logger.info(
-            "[NF-Cancel]%s pedidos_cancelados=%d nfs_encontradas=%d nfs_canceladas=%d nfs_erro=%d",
-            " DRY-RUN" if dry else "",
-            res["total_pedidos_cancelados"],
-            res["total_nfs_encontradas"],
-            res["total_nfs_canceladas"],
-            res["total_nfs_erro"],
-        )
+        from routes.nf_cancelamento import detectar_e_alertar
+        res = detectar_e_alertar(dias=2, alertar=True)
+        logger.info("[NF-Cancel] candidatas=%d novas=%d expiradas=%d",
+                    res["candidatas"], res["novas"], res["expiradas"])
     except Exception as e:
-        logger.exception("[NF-Cancel] Erro no ciclo automatico: %s", e)
+        logger.exception("[NF-Cancel] Erro no ciclo: %s", e)
     finally:
         _ultima_nf_cancel = time.time()
 
@@ -1099,7 +1095,7 @@ def _loop():
         except Exception as e:
             logger.exception("Erro no ciclo de carrinhos abandonados: %s", e)
 
-        # NF cancelamento: cancela NF-e quando pedido foi cancelado no marketplace (a cada 30min)
+        # NF cancelamento: alerta p/ aprovação de NF-e de pedidos cancelados (a cada 10 min)
         try:
             _ciclo_nf_cancelamento()
         except Exception as e:

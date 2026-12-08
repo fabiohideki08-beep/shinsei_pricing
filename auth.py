@@ -278,6 +278,7 @@ PUBLIC_PATHS = {
 PUBLIC_PREFIXES = (
     "/controle-anuncios/",
     "/fila/aprovar/",
+    "/nf/aprovar/",  # link de aprovação de cancelamento de NF-e (token na URL)
     "/fila/rejeitar/",
     "/fila/completar/",
     "/fila/links/",
