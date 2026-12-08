@@ -621,6 +621,8 @@ _ultima_nf_cancel: Optional[float] = None
 
 # Emissão automática de NF-e dos pedidos de marketplace (a cada 10 min)
 _INTERVALO_NF_EMISSAO = int(os.getenv("INTERVALO_NF_EMISSAO", str(10 * 60)))
+_INTERVALO_NF_DADOS_FISCAIS = int(os.getenv("INTERVALO_NF_DADOS_FISCAIS", str(5 * 60)))
+_ultima_nf_dados_fiscais: float = 0.0
 _ultima_nf_emissao: Optional[float] = None
 
 # Intervalo para sync da coleção de descontos (padrão: 1 hora)
@@ -1016,6 +1018,24 @@ def _ciclo_nf_emissao() -> None:
     finally:
         _ultima_nf_emissao = time.time()
 
+def _ciclo_nf_dados_fiscais() -> None:
+    """Enfileira para o robô local o envio dos dados fiscais (TikTok AKG). Liga com NF_DADOS_FISCAIS_AUTO=1."""
+    global _ultima_nf_dados_fiscais
+    if os.getenv("NF_DADOS_FISCAIS_AUTO", "0") != "1":
+        return
+    agora = time.time()
+    if _ultima_nf_dados_fiscais and (agora - _ultima_nf_dados_fiscais) < _INTERVALO_NF_DADOS_FISCAIS:
+        return
+    try:
+        from routes.nf_dados_fiscais import ciclo
+        res = ciclo()
+        logger.info("[NF-DadosFiscais] verificados=%d enfileirados=%d alertas=%d",
+                    res["verificados"], res["enfileirados"], res["alertas"])
+    except Exception as e:
+        logger.exception("[NF-DadosFiscais] Erro no ciclo: %s", e)
+    finally:
+        _ultima_nf_dados_fiscais = time.time()
+
 def _loop():
 
     logger.info("Scheduler iniciado (intervalo: %ds)", _intervalo())
@@ -1162,6 +1182,10 @@ def _loop_nf() -> None:
             _ciclo_nf_cancelamento()
         except Exception as e:
             logger.exception("Erro no ciclo de cancelamento NF: %s", e)
+        try:
+            _ciclo_nf_dados_fiscais()
+        except Exception as e:
+            logger.exception("Erro no ciclo de dados fiscais NF: %s", e)
         _stop_event.wait(60)
 
 

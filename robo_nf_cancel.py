@@ -10,6 +10,10 @@ SEMPRE aberto: uma janela por empresa, login feito por você uma vez, e a sessã
 mantida viva recarregando o painel a cada 10 min. Se cair, o robô volta para a
 tela de login e avisa no WhatsApp.
 
+Também envia os dados fiscais (NF-e) para a loja virtual — hoje TikTok AKG, que só
+libera a etiqueta de envio depois disso (fila em /nf/dados-fiscais/fila): Pedidos de
+venda → selecionar → "Enviar dados para loja virtual" → loja → Enviar Dados NFe = Sim.
+
 Uso:
   python robo_nf_cancel.py                       # Shinsei e AKG
   python robo_nf_cancel.py --empresas shinsei
@@ -21,6 +25,7 @@ API key: variável SHINSEI_API_KEY ou arquivo %LOCALAPPDATA%\\ShinseiRobo\\api_k
 from __future__ import annotations
 
 import argparse
+import re
 import os
 import sys
 import time
@@ -33,6 +38,7 @@ SERVIDOR = os.getenv("SHINSEI_URL", "https://shinsei-pricing.onrender.com")
 BASE_DIR = Path(os.getenv("LOCALAPPDATA", Path.home())) / "ShinseiRobo"
 URL_NOTAS = "https://www.bling.com.br/notas.fiscais.php#list"
 URL_LOGIN = "https://www.bling.com.br/login"
+URL_VENDAS = "https://www.bling.com.br/vendas.php#list"
 INTERVALO = 60                 # consulta da fila
 KEEPALIVE = 10 * 60            # recarrega o painel para manter a sessão
 ALERTA_LOGIN_APOS = 3 * 60     # avisa no WhatsApp se ficar esperando login
@@ -177,6 +183,116 @@ class Sessao:
         except Exception:
             pass
 
+    # ─── Dados fiscais para a loja virtual ───────────────────────────────────
+    def _linha_venda(self, pedido_id: int):
+        return self._pagina().evaluate(
+            """id => { const d = (window.datatable && datatable.getData && datatable.getData()) || [];
+                       const r = d.find(x => String(x.id) === String(id));
+                       return r ? {numero: String(r.numeroPedido), loja: String(r.loja), tipo: r.tipoIntegracao,
+                                   enviado: r.enviadoDadosLoja, nota: !!r.existeNota} : null; }""", pedido_id)
+
+    def _buscar_venda(self, item: dict) -> dict:
+        p = self._pagina()
+        p.goto(URL_VENDAS, wait_until="domcontentloaded", timeout=60000)
+        p.wait_for_selector("#pesquisa-mini", timeout=30000)
+        p.fill("#pesquisa-mini", str(item["pedido_num"]))
+        p.press("#pesquisa-mini", "Enter")
+        p.wait_for_selector(f'#marcado{item["pedido_id"]}', state="attached", timeout=30000)
+        for _ in range(15):
+            linha = self._linha_venda(item["pedido_id"])
+            if linha:
+                break
+            self.esperar(1000)
+        else:
+            raise RuntimeError(f"pedido {item['pedido_num']} não apareceu na lista de vendas")
+        if linha["numero"].lstrip("0") != str(item["pedido_num"]).lstrip("0"):
+            raise RuntimeError(f"linha {item['pedido_id']} tem número {linha['numero']}, esperado {item['pedido_num']}")
+        if linha["loja"] != str(item["loja"]):
+            raise RuntimeError(f"pedido {item['pedido_num']} é da loja {linha['loja']}, esperado {item['loja']}")
+        return linha
+
+    @staticmethod
+    def _ja_enviado(linha: dict) -> bool:
+        return linha.get("enviado") not in (None, "", 0, "0", False)
+
+    def enviar_dados_fiscais(self, item: dict) -> str:
+        """Envia os dados da NF-e do pedido para a loja virtual. Devolve 'enviado' ou 'ja_enviado'."""
+        if not self.logado():
+            self.garantir_login()
+        linha = self._buscar_venda(item)
+        if not linha["nota"]:
+            raise RuntimeError(f"pedido {item['pedido_num']} sem nota no painel")
+        if self._ja_enviado(linha):
+            return "ja_enviado"
+        p = self._pagina()
+        pid = str(item["pedido_id"])
+        cb = p.locator(f"#marcado{pid}")
+        try:
+            cb.check(force=True, timeout=5000)
+        except Exception:
+            cb.locator("xpath=..").click(timeout=5000)
+        self.esperar(500)
+        sel = [str(x) for x in (p.evaluate("() => datatable.getSelectedsIds()") or [])]
+        if sel != [pid]:
+            raise RuntimeError(f"seleção inesperada na lista: {sel}")
+        p.click("#enviarDadosLojaVirtual")
+        lista = p.locator("#listaLojasAtivasGeneral")
+        lista.wait_for(state="visible", timeout=30000)
+        opcao = p.locator(f'#listaLojasAtivasGeneral option[idloja="{item["loja"]}"]')
+        opcao.wait_for(state="attached", timeout=30000)
+        lista.select_option(opcao.get_attribute("value"))
+        nfe_sim = p.locator("#sp_enviar_nfe_loja_virtual_true")
+        nfe_sim.wait_for(state="visible", timeout=15000)
+        nfe_sim.check(force=True)
+        status = p.locator("#enviar_status_loja_virtual")
+        if status.is_visible():
+            status.select_option("false")
+        if not p.evaluate("() => document.getElementById('sp_enviar_nfe_loja_virtual_true').checked"):
+            raise RuntimeError("opção 'Enviar Dados NFe = Sim' não ficou marcada")
+        dlg = p.locator(".ui-dialog:visible").filter(has=lista)
+        dlg.get_by_role("button", name=re.compile(r"^\s*Enviar\s*$")).click(timeout=10000)
+        # o Bling mostra "Enviando dados..." e depois o retorno; guarda o texto para o log
+        self.esperar(5000)
+        textos = []
+        for _ in range(18):
+            textos = [t.strip() for t in p.locator(".ui-dialog:visible, .toast:visible").all_inner_texts() if t.strip()]
+            if not any("Enviando" in t or "Aguarde" in t for t in textos):
+                break
+            self.esperar(5000)
+        _log(f"{self.empresa}: retorno do envio pedido {item['pedido_num']}: {' | '.join(textos)[:300]}")
+        for nome in ("Ok", "OK", "Fechar"):
+            try:
+                p.locator(".ui-dialog:visible").get_by_role("button", name=nome, exact=True).first.click(timeout=2000)
+            except Exception:
+                pass
+        linha = self._buscar_venda(item)
+        if self._ja_enviado(linha):
+            return "enviado"
+        raise RuntimeError("painel não marcou o envio; retorno: " + " | ".join(textos)[:250])
+
+
+def processar_dados_fiscais(sessoes: dict[str, "Sessao"]) -> None:
+    r = _api("GET", "/nf/dados-fiscais/fila", params={"status": "pendente"})
+    r.raise_for_status()
+    for it in r.json().get("itens", []):
+        chave, s = it["chave"], sessoes.get(it["empresa"])
+        if not s:
+            continue
+        p = _api("POST", f"/nf/dados-fiscais/pegar/{chave}")
+        if p.status_code != 200:
+            _log(f"{chave}: servidor não liberou dados fiscais ({p.status_code} {p.text[:150]})")
+            continue
+        item, corpo = p.json(), None
+        try:
+            st = s.enviar_dados_fiscais(item)
+            corpo = {"status": st}
+            _log(f"{chave}: dados fiscais pedido {item['pedido_num']} NF {item['nf_numero']} → {st}")
+        except Exception as exc:
+            corpo = {"status": "erro", "erro": str(exc)[:300]}
+            _log(f"{chave}: ERRO dados fiscais {corpo['erro']}")
+        res = _api("POST", f"/nf/dados-fiscais/resultado/{chave}", json=corpo)
+        _log(f"{chave}: resultado servidor {res.status_code} {res.text[:200]}")
+
 
 def processar_fila(sessoes: dict[str, Sessao]) -> None:
     r = _api("GET", "/nf/cancelar/fila", params={"status": "aprovado"})
@@ -225,6 +341,10 @@ def main() -> None:
                 processar_fila(sessoes)
             except Exception as exc:
                 _log(f"erro na passada: {exc}")
+            try:
+                processar_dados_fiscais(sessoes)
+            except Exception as exc:
+                _log(f"erro na passada (dados fiscais): {exc}")
             for s in sessoes.values():
                 try:
                     s.keepalive()
