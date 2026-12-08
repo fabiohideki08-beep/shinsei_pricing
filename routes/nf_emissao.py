@@ -209,6 +209,11 @@ def _detalhe_apto(empresa: str, pedido_id: int) -> tuple[Optional[dict], str]:
         return None, "situação mudou"
     if (d.get("notaFiscal") or {}).get("id"):
         return None, "já tem NF"
+    # Shopee só manda o CPF depois de validar o pagamento: sem CPF o pedido ainda
+    # não está liberado para NF (Fabio, 08/12/2026). Fica para o próximo ciclo.
+    doc = "".join(ch for ch in str((d.get("contato") or {}).get("numeroDocumento") or "") if ch.isdigit())
+    if not doc:
+        return None, "sem CPF/CNPJ (aguardando liberação do pagamento)"
     criado = None
     for campo in ("dataCriacao", "data"):
         try:
@@ -342,6 +347,15 @@ def emitir_um(empresa: str, pedido_id: int, _key: str = Depends(verificar_api_ke
         _gravar_estado(estado)
         _log({"evento": r["status"], "manual": True, **{k: v for k, v in r.items() if k != "status"}})
     return r
+
+
+@router.post("/nf/emitir/liberar/{empresa}/{pedido_id}")
+def liberar(empresa: str, pedido_id: int, _key: str = Depends(verificar_api_key)):
+    """Tira o pedido da lista de já tentados, para o ciclo tentar de novo."""
+    estado = _estado()
+    removido = estado.setdefault("tentados", {}).pop(f"{empresa}:{pedido_id}", None)
+    _gravar_estado(estado)
+    return {"removido": removido}
 
 
 @router.get("/nf/emissoes")
