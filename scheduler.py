@@ -619,6 +619,10 @@ _ultima_refresh_taxas_data: Optional[str] = None  # "YYYY-MM-DD" da última exec
 _INTERVALO_NF_CANCEL = int(os.getenv("INTERVALO_NF_CANCEL", str(10 * 60)))
 _ultima_nf_cancel: Optional[float] = None
 
+# Emissão automática de NF-e dos pedidos de marketplace (a cada 10 min)
+_INTERVALO_NF_EMISSAO = int(os.getenv("INTERVALO_NF_EMISSAO", str(10 * 60)))
+_ultima_nf_emissao: Optional[float] = None
+
 # Intervalo para sync da coleção de descontos (padrão: 1 hora)
 _INTERVALO_SYNC_DESCONTOS = int(os.getenv("INTERVALO_SYNC_DESCONTOS", str(3600)))
 _ultima_sync_descontos: Optional[float] = None
@@ -994,6 +998,24 @@ def _ciclo_nf_cancelamento() -> None:
     finally:
         _ultima_nf_cancel = time.time()
 
+def _ciclo_nf_emissao() -> None:
+    """Emite NF-e dos pedidos de marketplace em aberto. Liga com NF_EMISSAO_AUTO_ATIVO=1."""
+    global _ultima_nf_emissao
+    if os.getenv("NF_EMISSAO_AUTO_ATIVO", "0") != "1":
+        return
+    agora = time.time()
+    if _ultima_nf_emissao and (agora - _ultima_nf_emissao) < _INTERVALO_NF_EMISSAO:
+        return
+    try:
+        from routes.nf_emissao import ciclo
+        res = ciclo(dry_run=False)
+        logger.info("[NF-Emissão] candidatos=%d emitidas=%d erros=%d pulados=%d",
+                    res["candidatos"], res["emitidas"], res["erros"], res["pulados"])
+    except Exception as e:
+        logger.exception("[NF-Emissão] Erro no ciclo: %s", e)
+    finally:
+        _ultima_nf_emissao = time.time()
+
 def _loop():
 
     logger.info("Scheduler iniciado (intervalo: %ds)", _intervalo())
@@ -1100,6 +1122,10 @@ def _loop():
             _ciclo_nf_cancelamento()
         except Exception as e:
             logger.exception("Erro no ciclo de cancelamento NF: %s", e)
+        try:
+            _ciclo_nf_emissao()
+        except Exception as e:
+            logger.exception("Erro no ciclo de emissão NF: %s", e)
 
         # Aguarda o intervalo em fatias de 5s para poder parar rapidamente
 
