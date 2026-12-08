@@ -4,18 +4,19 @@ Robô local de cancelamento de NF-e no painel do Bling (Playwright).
 Roda neste PC — a API v3 do Bling não cancela NF-e. Só cancela notas que o dono
 APROVOU no link do WhatsApp (fila em shinsei-pricing /nf/cancelar/fila).
 
+O Bling só aceita a sessão no mesmo navegador em que o login foi feito (cookies
+restaurados num navegador reaberto voltam para /login). Por isso o robô fica
+SEMPRE aberto: uma janela por empresa, login feito por você uma vez, e a sessão é
+mantida viva recarregando o painel a cada 10 min. Se cair, o robô volta para a
+tela de login e avisa no WhatsApp.
+
 Uso:
-  1) Login (uma vez por empresa; você digita usuário/senha na janela que abrir):
-       python robo_nf_cancel.py --login shinsei
-       python robo_nf_cancel.py --login akg
-  2) Ensaio (abre o diálogo de cancelamento e FECHA sem cancelar):
-       python robo_nf_cancel.py --ensaio shinsei <nf_id>
-  3) Execução contínua (consulta a fila a cada 60 s):
-       python robo_nf_cancel.py --loop
-     ou uma passada só:  python robo_nf_cancel.py --uma-vez
+  python robo_nf_cancel.py                       # Shinsei e AKG
+  python robo_nf_cancel.py --empresas shinsei
+  python robo_nf_cancel.py --empresas shinsei --ensaio shinsei:27644983608:037922
+      (--ensaio abre o diálogo de cancelamento dessa NF e FECHA sem cancelar)
 
 API key: variável SHINSEI_API_KEY ou arquivo %LOCALAPPDATA%\\ShinseiRobo\\api_key.txt
-Perfis do navegador (sessão Bling de cada empresa): %LOCALAPPDATA%\\ShinseiRobo\\bling_<empresa>
 """
 from __future__ import annotations
 
@@ -32,8 +33,9 @@ SERVIDOR = os.getenv("SHINSEI_URL", "https://shinsei-pricing.onrender.com")
 BASE_DIR = Path(os.getenv("LOCALAPPDATA", Path.home())) / "ShinseiRobo"
 URL_NOTAS = "https://www.bling.com.br/notas.fiscais.php#list"
 URL_LOGIN = "https://www.bling.com.br/login"
-INTERVALO = 60
-HEADLESS = os.getenv("ROBO_HEADLESS", "0") == "1"
+INTERVALO = 60                 # consulta da fila
+KEEPALIVE = 10 * 60            # recarrega o painel para manter a sessão
+ALERTA_LOGIN_APOS = 3 * 60     # avisa no WhatsApp se ficar esperando login
 
 
 def _api_key() -> str:
@@ -50,6 +52,13 @@ def _api(metodo: str, caminho: str, **kw) -> requests.Response:
     return requests.request(metodo, f"{SERVIDOR}{caminho}", headers={"X-API-Key": _api_key()}, timeout=60, **kw)
 
 
+def _alerta(msg: str) -> None:
+    try:
+        _api("POST", "/nf/cancelar/robo-alerta", json={"mensagem": msg})
+    except Exception as exc:
+        _log(f"alerta WhatsApp falhou: {exc}")
+
+
 def _log(msg: str) -> None:
     linha = f"{time.strftime('%d/%m %H:%M:%S')} {msg}"
     print(linha, flush=True)
@@ -58,170 +67,170 @@ def _log(msg: str) -> None:
         f.write(linha + "\n")
 
 
-def _contexto(pw, empresa: str, headless: bool = HEADLESS):
-    perfil = BASE_DIR / f"bling_{empresa}"
-    perfil.mkdir(parents=True, exist_ok=True)
-    return pw.chromium.launch_persistent_context(
-        str(perfil), headless=headless, viewport={"width": 1400, "height": 900}, locale="pt-BR")
+class Sessao:
+    """Uma janela do navegador por empresa, aberta o tempo todo."""
 
+    def __init__(self, pw, empresa: str):
+        self.empresa = empresa
+        perfil = BASE_DIR / f"bling_{empresa}"
+        perfil.mkdir(parents=True, exist_ok=True)
+        # Sem viewport fixo: a página acompanha a janela (telas pequenas / escala do Windows).
+        self.ctx = pw.chromium.launch_persistent_context(
+            str(perfil), headless=False, no_viewport=True, locale="pt-BR",
+            args=["--start-maximized"])
+        self.page = self.ctx.pages[0] if self.ctx.pages else self.ctx.new_page()
+        self.ultimo_keepalive = 0.0
+        self.alertou_login = False
 
-def _logado(page) -> bool:
-    page.goto(URL_NOTAS, wait_until="domcontentloaded", timeout=60000)
-    try:
-        page.wait_for_selector("#pesquisa-mini", timeout=20000)
-        return True
-    except PwTimeout:
-        return False
+    def _pagina(self):
+        if self.page.is_closed():
+            self.page = self.ctx.pages[-1] if self.ctx.pages else self.ctx.new_page()
+        return self.page
 
+    def esperar(self, ms: int) -> None:
+        # time.sleep() trava a API sync do Playwright; wait_for_timeout processa eventos.
+        self._pagina().wait_for_timeout(ms)
 
-def login(empresa: str) -> None:
-    with sync_playwright() as pw:
-        ctx = _contexto(pw, empresa, headless=False)
-        page = ctx.pages[0] if ctx.pages else ctx.new_page()
-        page.goto(URL_LOGIN)
-        print(f"Faça login no Bling {empresa.upper()} na janela aberta (o robô espera até 10 min)...")
-        fim = time.time() + 600
-        while time.time() < fim:
-            try:
-                if "login" not in page.url and page.url.startswith("https://www.bling.com.br"):
-                    if _logado(page):
-                        print(f"OK — sessão {empresa.upper()} salva no perfil do robô.")
-                        break
-            except Exception:
-                pass
-            time.sleep(3)
-        else:
-            print("Tempo esgotado sem login.")
-        ctx.close()
-
-
-def _abrir_dialogo(page, nf_id: int, nf_numero: str | None):
-    """Abre o diálogo 'Cancelar NF-e' da nota e devolve o locator do diálogo (validado)."""
-    if not _logado(page):
-        raise RuntimeError("SESSAO_EXPIRADA")
-    if nf_numero:
-        page.fill("#pesquisa-mini", str(nf_numero))
-        page.press("#pesquisa-mini", "Enter")
-    linha = page.locator(f'tr[id="{nf_id}"]')
-    linha.wait_for(timeout=30000)
-    num, sit = linha.get_attribute("numero"), (linha.get_attribute("strsituacao") or "")
-    if nf_numero and str(num).lstrip("0") != str(nf_numero).lstrip("0"):
-        raise RuntimeError(f"linha da NF {nf_id} tem número {num}, esperado {nf_numero}")
-    if not any(s in sit for s in ("Autorizada", "Emitida")):
-        raise RuntimeError(f"NF {num} com situação '{sit}' no painel")
-    linha.locator("button.dropdown-toggle").click()
-    linha.locator("ul.dropdown-menu li a", has_text="Cancelar NF-e").click()
-    dlg = page.locator(".ui-dialog:visible", has=page.locator("#notaAcao"))
-    dlg.wait_for(timeout=30000)
-    alvo = dlg.locator("#idNota").input_value()
-    if str(alvo) != str(nf_id):
-        raise RuntimeError(f"diálogo aponta para idNota={alvo}, esperado {nf_id}")
-    return dlg
-
-
-def _fechar(dlg) -> None:
-    try:
-        dlg.locator(".ui-dialog-titlebar-close").click(timeout=5000)
-    except Exception:
-        pass
-
-
-def ensaio(empresa: str, nf_id: int, nf_numero: str | None) -> None:
-    with sync_playwright() as pw:
-        ctx = _contexto(pw, empresa)
-        page = ctx.pages[0] if ctx.pages else ctx.new_page()
+    def logado(self) -> bool:
+        p = self._pagina()
+        p.goto(URL_NOTAS, wait_until="domcontentloaded", timeout=60000)
         try:
-            dlg = _abrir_dialogo(page, nf_id, nf_numero)
-            BASE_DIR.mkdir(parents=True, exist_ok=True)
-            shot = BASE_DIR / f"ensaio_{empresa}_{nf_id}.png"
-            page.screenshot(path=str(shot))
-            _fechar(dlg)
-            print(f"ENSAIO OK — diálogo validado (idNota={nf_id}) e fechado SEM cancelar. Print: {shot}")
-        finally:
-            ctx.close()
+            p.wait_for_selector("#pesquisa-mini", timeout=20000)
+            self.ultimo_keepalive = time.time()
+            return True
+        except PwTimeout:
+            return False
+
+    def garantir_login(self) -> None:
+        if self.logado():
+            return
+        p = self._pagina()
+        if "/login" not in p.url:
+            p.goto(URL_LOGIN)
+        print(f"\n>>> Faca login no Bling {self.empresa.upper()} na janela do robo "
+              f"(depois pode minimizar, NAO feche).\n", flush=True)
+        inicio = time.time()
+        while True:
+            self.esperar(3000)
+            url = self._pagina().url
+            if url.startswith("https://www.bling.com.br") and "/login" not in url:
+                self.esperar(3000)
+                if self.logado():
+                    _log(f"{self.empresa}: login OK")
+                    self.alertou_login = False
+                    return
+            if not self.alertou_login and time.time() - inicio > ALERTA_LOGIN_APOS:
+                _alerta(f"esperando login no Bling {self.empresa.upper()} na janela do robô (PC).")
+                self.alertou_login = True
+
+    def keepalive(self) -> None:
+        if time.time() - self.ultimo_keepalive < KEEPALIVE:
+            return
+        if not self.logado():
+            _log(f"{self.empresa}: sessão caiu")
+            self.garantir_login()
+
+    def abrir_dialogo(self, nf_id: int, nf_numero: str | None):
+        """Abre o diálogo 'Cancelar NF-e' da nota e devolve o diálogo (validado)."""
+        if not self.logado():
+            self.garantir_login()
+        p = self._pagina()
+        if nf_numero:
+            p.fill("#pesquisa-mini", str(nf_numero))
+            p.press("#pesquisa-mini", "Enter")
+        linha = p.locator(f'tr[id="{nf_id}"]')
+        linha.wait_for(timeout=30000)
+        num, sit = linha.get_attribute("numero"), (linha.get_attribute("strsituacao") or "")
+        if nf_numero and str(num).lstrip("0") != str(nf_numero).lstrip("0"):
+            raise RuntimeError(f"linha da NF {nf_id} tem número {num}, esperado {nf_numero}")
+        if not any(s in sit for s in ("Autorizada", "Emitida")):
+            raise RuntimeError(f"NF {num} com situação '{sit}' no painel")
+        linha.locator("button.dropdown-toggle").click()
+        linha.locator("ul.dropdown-menu li a", has_text="Cancelar NF-e").click()
+        dlg = p.locator(".ui-dialog:visible", has=p.locator("#notaAcao"))
+        dlg.wait_for(timeout=30000)
+        alvo = dlg.locator("#idNota").input_value()
+        if str(alvo) != str(nf_id):
+            raise RuntimeError(f"diálogo aponta para idNota={alvo}, esperado {nf_id}")
+        return dlg
+
+    def ensaio(self, nf_id: int, nf_numero: str | None) -> None:
+        dlg = self.abrir_dialogo(nf_id, nf_numero)
+        dlg.locator("textarea#justificativa").wait_for(state="visible", timeout=90000)
+        shot = BASE_DIR / f"ensaio_{self.empresa}_{nf_id}.png"
+        self._pagina().screenshot(path=str(shot))
+        dlg.locator(".ui-dialog-titlebar-close").click(timeout=5000)
+        _log(f"ENSAIO OK {self.empresa}: diálogo da NF {nf_numero} (idNota={nf_id}) validado e "
+             f"fechado SEM cancelar. Print: {shot}")
+
+    def cancelar(self, item: dict, justificativa: str) -> None:
+        dlg = self.abrir_dialogo(item["nf_id"], item["nf_numero"])
+        # O diálogo mostra "Aguarde, acessando dispositivo" antes do formulário.
+        ta = dlg.locator("textarea#justificativa")
+        ta.wait_for(state="visible", timeout=90000)
+        ta.fill(justificativa)
+        dlg.locator("#notaAcao").click()
+        p = self._pagina()
+        p.get_by_text("Cancelamento Concluído").wait_for(timeout=120000)
+        try:
+            p.locator(".ui-dialog:visible button", has_text="Ok").first.click(timeout=10000)
+        except Exception:
+            pass
 
 
-def cancelar(page, item: dict, justificativa: str) -> None:
-    dlg = _abrir_dialogo(page, item["nf_id"], item["nf_numero"])
-    dlg.locator("textarea#justificativa").fill(justificativa)
-    dlg.locator("#notaAcao").click()
-    page.get_by_text("Cancelamento Concluído").wait_for(timeout=120000)
-    try:
-        page.locator(".ui-dialog:visible button", has_text="Ok").first.click(timeout=10000)
-    except Exception:
-        pass
-
-
-_ultimo_alerta_sessao: dict[str, float] = {}
-
-
-def uma_passada(pw) -> None:
+def processar_fila(sessoes: dict[str, Sessao]) -> None:
     r = _api("GET", "/nf/cancelar/fila", params={"status": "aprovado"})
     r.raise_for_status()
-    itens = r.json().get("itens", [])
-    if not itens:
-        return
-    por_empresa: dict[str, list] = {}
-    for it in itens:
-        por_empresa.setdefault(it["empresa"], []).append(it)
-    for empresa, lista in por_empresa.items():
-        ctx = _contexto(pw, empresa)
-        page = ctx.pages[0] if ctx.pages else ctx.new_page()
+    for it in r.json().get("itens", []):
+        chave, s = it["chave"], sessoes.get(it["empresa"])
+        if not s:
+            continue  # outra empresa: tratada por outro processo do robô
+        p = _api("POST", f"/nf/cancelar/pegar/{chave}")
+        if p.status_code != 200:
+            _log(f"{chave}: servidor não liberou ({p.status_code} {p.text[:150]})")
+            continue
+        dados, erro = p.json(), None
         try:
-            if not _logado(page):
-                _log(f"{empresa}: sessão Bling expirada — rode: python robo_nf_cancel.py --login {empresa}")
-                if time.time() - _ultimo_alerta_sessao.get(empresa, 0) > 3600:
-                    _api("POST", "/nf/cancelar/robo-alerta", json={"mensagem":
-                         f"sessão do Bling {empresa.upper()} expirou; {len(lista)} NF aprovada(s) aguardando. "
-                         f"No PC: python robo_nf_cancel.py --login {empresa}"})
-                    _ultimo_alerta_sessao[empresa] = time.time()
-                continue
-            for it in lista:
-                chave = it["chave"]
-                p = _api("POST", f"/nf/cancelar/pegar/{chave}")
-                if p.status_code != 200:
-                    _log(f"{chave}: servidor não liberou ({p.status_code} {p.text[:150]})")
-                    continue
-                dados = p.json()
-                erro = None
-                try:
-                    cancelar(page, dados, dados["justificativa"])
-                    _log(f"{chave}: NF {dados['nf_numero']} cancelada no painel")
-                except Exception as exc:
-                    erro = str(exc)[:300]
-                    _log(f"{chave}: ERRO {erro}")
-                time.sleep(5)  # SEFAZ/Bling atualizar antes da conferência via API
-                res = _api("POST", f"/nf/cancelar/resultado/{chave}", json={"ok": erro is None, "erro": erro})
-                _log(f"{chave}: resultado servidor {res.status_code} {res.text[:200]}")
-        finally:
-            ctx.close()
+            s.cancelar(dados, dados["justificativa"])
+            _log(f"{chave}: NF {dados['nf_numero']} cancelada no painel")
+        except Exception as exc:
+            erro = str(exc)[:300]
+            _log(f"{chave}: ERRO {erro}")
+        s.esperar(5000)  # Bling atualizar antes da conferência via API
+        res = _api("POST", f"/nf/cancelar/resultado/{chave}", json={"ok": erro is None, "erro": erro})
+        _log(f"{chave}: resultado servidor {res.status_code} {res.text[:200]}")
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--login", choices=["shinsei", "akg"])
-    ap.add_argument("--ensaio", nargs="+", metavar=("EMPRESA", "NF_ID"))
-    ap.add_argument("--loop", action="store_true")
-    ap.add_argument("--uma-vez", action="store_true")
+    ap.add_argument("--empresas", default="shinsei,akg")
+    ap.add_argument("--ensaio", help="empresa:nf_id:nf_numero — abre e fecha o diálogo sem cancelar")
     a = ap.parse_args()
-    if a.login:
-        return login(a.login)
-    if a.ensaio:
-        empresa, nf_id = a.ensaio[0], int(a.ensaio[1])
-        numero = a.ensaio[2] if len(a.ensaio) > 2 else None
-        return ensaio(empresa, nf_id, numero)
-    if not (a.loop or a.uma_vez):
-        ap.print_help()
-        return
+    _api_key()
+    empresas = [e.strip() for e in a.empresas.split(",") if e.strip() in ("shinsei", "akg")]
     with sync_playwright() as pw:
+        sessoes = {e: Sessao(pw, e) for e in empresas}
+        for s in sessoes.values():
+            s.garantir_login()
+        if a.ensaio:
+            emp, nf_id, numero = a.ensaio.split(":")
+            try:
+                sessoes[emp].ensaio(int(nf_id), numero)
+            except Exception as exc:
+                _log(f"ENSAIO FALHOU {emp}: {exc}")
+        _log(f"robô ativo ({', '.join(empresas)}) — consulta a fila a cada {INTERVALO}s")
+        principal = next(iter(sessoes.values()))
         while True:
             try:
-                uma_passada(pw)
+                processar_fila(sessoes)
             except Exception as exc:
                 _log(f"erro na passada: {exc}")
-            if a.uma_vez:
-                break
-            time.sleep(INTERVALO)
+            for s in sessoes.values():
+                try:
+                    s.keepalive()
+                except Exception as exc:
+                    _log(f"{s.empresa}: keepalive falhou: {exc}")
+            principal.esperar(INTERVALO * 1000)
 
 
 if __name__ == "__main__":
