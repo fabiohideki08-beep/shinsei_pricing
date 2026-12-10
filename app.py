@@ -4376,6 +4376,58 @@ def auditoria_shopify_ignorar(item_id: str):
     from shopify_conferencia import ignorar_shopify
     return ignorar_shopify(item_id)
 
+# ── Shopify: preço de variante (leitura por SKU e alteração só do preço) ──────
+def _shopify_ctx():
+    from shopify_conferencia import _shopify_get_token, _shopify_headers, SHOPIFY_STORE, SHOPIFY_API_VERSION
+    token = _shopify_get_token()
+    if not token:
+        raise HTTPException(status_code=503, detail="Token da Shopify não configurado.")
+    base = f"https://{SHOPIFY_STORE}.myshopify.com/admin/api/{SHOPIFY_API_VERSION}"
+    return base, _shopify_headers(token)
+
+
+@app.get("/shopify/variantes")
+def shopify_variantes_por_sku(sku: str):
+    """Lista as variantes da Shopify com este SKU (id, preço, preço comparado, produto)."""
+    import requests
+    base, hdr = _shopify_ctx()
+    sku_q = sku.replace("'", "")
+    q = {"query": "{ productVariants(first: 10, query: \"sku:'%s'\") { edges { node { legacyResourceId sku price compareAtPrice product { title status } } } } }" % sku_q}
+    r = requests.post(f"{base}/graphql.json", json=q, headers=hdr, timeout=30)
+    if r.status_code != 200:
+        raise HTTPException(status_code=r.status_code, detail=r.text[:300])
+    edges = (((r.json().get("data") or {}).get("productVariants") or {}).get("edges")) or []
+    itens = [{"variant_id": int(e["node"]["legacyResourceId"]), "sku": e["node"]["sku"], "preco": float(e["node"]["price"] or 0),
+              "preco_comparado": float(e["node"]["compareAtPrice"] or 0) or None,
+              "produto": (e["node"].get("product") or {}).get("title"), "status": (e["node"].get("product") or {}).get("status")}
+             for e in edges if (e["node"].get("sku") or "").strip() == sku.strip()]
+    return {"sku": sku, "total": len(itens), "variantes": itens}
+
+
+@app.post("/shopify/variante/preco")
+def shopify_variante_preco(payload: dict = Body(...)):
+    """Altera só o preço de uma variante Shopify. Body: {variant_id, preco}. Devolve antes e depois."""
+    import requests
+    base, hdr = _shopify_ctx()
+    try:
+        vid = int(payload.get("variant_id"))
+        preco = round(float(payload.get("preco")), 2)
+    except (TypeError, ValueError):
+        raise HTTPException(status_code=400, detail="variant_id e preco obrigatórios.")
+    if preco <= 0:
+        raise HTTPException(status_code=400, detail="Preço deve ser maior que zero.")
+    antes = requests.get(f"{base}/variants/{vid}.json", headers=hdr, timeout=20)
+    if antes.status_code != 200:
+        raise HTTPException(status_code=antes.status_code, detail=antes.text[:300])
+    r = requests.put(f"{base}/variants/{vid}.json", json={"variant": {"id": vid, "price": f"{preco:.2f}"}}, headers=hdr, timeout=20)
+    if r.status_code != 200:
+        raise HTTPException(status_code=r.status_code, detail=r.text[:300])
+    v = r.json().get("variant") or {}
+    logger.info("Shopify preço variante %s: %s → %s", vid, antes.json()["variant"].get("price"), v.get("price"))
+    return {"ok": True, "variant_id": vid, "sku": v.get("sku"), "preco_antes": float(antes.json()["variant"].get("price") or 0),
+            "preco_depois": float(v.get("price") or 0)}
+
+
 @app.post("/auditoria/shopify/limpar-resolvidos")
 def auditoria_shopify_limpar():
     from shopify_conferencia import carregar_fila_shopify, salvar_fila_shopify, stats_fila_shopify
