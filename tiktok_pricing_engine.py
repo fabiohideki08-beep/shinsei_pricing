@@ -104,6 +104,32 @@ def _get(path: str, params: dict | None = None, _retry: bool = True) -> dict:
     return js.get("data") or {}
 
 
+def _req(method: str, path: str, params: dict | None = None, body: dict | None = None,
+         com_loja: bool = True, _retry: bool = True) -> dict:
+    """Chamada assinada à TikTok Shop API (GET/POST com corpo JSON). Devolve `data`."""
+    import json as _json
+    c = _credenciais()
+    if not c["access_token"] and c["refresh_token"]:
+        c["access_token"] = _renovar_access_token(c)
+    q = {"app_key": c["app_key"], "timestamp": str(int(time.time())), **(params or {})}
+    if com_loja:
+        q["shop_cipher"] = c["shop_cipher"]
+    corpo = _json.dumps(body, separators=(",", ":"), ensure_ascii=False) if body is not None else ""
+    q["sign"] = _assinar(path, q, c["app_secret"], corpo)
+    hdr = {"x-tts-access-token": c["access_token"], "Content-Type": "application/json"}
+    if method.upper() == "GET":
+        r = requests.get(TTS_API + path, params=q, headers=hdr, timeout=30)
+    else:
+        r = requests.request(method.upper(), TTS_API + path, params=q, headers=hdr, data=corpo.encode("utf-8"), timeout=30)
+    js = r.json() if r.content else {}
+    if js.get("code") in (105002, 36004004) and _retry and c["refresh_token"]:
+        _renovar_access_token(c)
+        return _req(method, path, params, body, com_loja, _retry=False)
+    if js.get("code") not in (0, None):
+        raise RuntimeError(f"TikTok API {path}: {js.get('code')} {js.get('message')}")
+    return js.get("data") or {}
+
+
 def _amostras_extratos(max_extratos: int = 10) -> list[tuple[float, float]]:
     """[(receita, taxa)] por transação de pedido nos extratos mais recentes."""
     stmts = _get("/finance/202309/statements", {"sort_field": "statement_time", "sort_order": "DESC", "page_size": str(max_extratos)})

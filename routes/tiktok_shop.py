@@ -890,3 +890,63 @@ mutation publishablePublish($id: ID!, $input: [PublicationInput!]!) {
         }
     except Exception as e:
         raise HTTPException(500, str(e))
+
+
+# ── API direta TikTok Shop: loja, busca por SKU e alteração só do preço ──────
+# Usa a credencial TIKTOK_* do Render. O Bling só sobrescreve o preço se for
+# enviado o comando de atualização de preço do anúncio.
+
+@router.get("/api/loja")
+def tts_loja(_=Depends(verificar_api_key)):
+    from tiktok_pricing_engine import _req
+    try:
+        return _req("GET", "/authorization/202309/shops", com_loja=False)
+    except Exception as e:
+        raise HTTPException(502, str(e))
+
+
+def _tts_skus(sku: str) -> list:
+    from tiktok_pricing_engine import _req
+    d = _req("POST", "/product/202309/products/search", {"page_size": "20"}, {"seller_skus": [sku]})
+    out = []
+    for p in d.get("products") or []:
+        for k in p.get("skus") or []:
+            if (k.get("seller_sku") or "").strip() == sku.strip():
+                out.append({"product_id": p.get("id"), "titulo": p.get("title"), "status": p.get("status"),
+                            "sku_id": k.get("id"), "seller_sku": k.get("seller_sku"),
+                            "preco": float(((k.get("price") or {}).get("tax_exclusive_price")
+                                            or (k.get("price") or {}).get("sale_price") or 0))})
+    return out
+
+
+@router.get("/api/skus")
+def tts_skus(sku: str, _=Depends(verificar_api_key)):
+    try:
+        itens = _tts_skus(sku)
+    except Exception as e:
+        raise HTTPException(502, str(e))
+    return {"sku": sku, "total": len(itens), "itens": itens}
+
+
+class TTSPrecoRequest(BaseModel):
+    product_id: str
+    sku_id: str
+    preco: float
+
+
+@router.post("/api/preco")
+def tts_preco(body: TTSPrecoRequest, _=Depends(verificar_api_key)):
+    """Altera só o preço de um SKU no TikTok Shop e devolve o preço lido de volta."""
+    from tiktok_pricing_engine import _req
+    if body.preco <= 0:
+        raise HTTPException(400, "Preço deve ser maior que zero.")
+    try:
+        _req("POST", f"/product/202309/products/{body.product_id}/prices/update", None,
+             {"skus": [{"id": str(body.sku_id), "price": {"amount": f"{body.preco:.2f}", "currency": "BRL"}}]})
+        d = _req("GET", f"/product/202309/products/{body.product_id}")
+    except Exception as e:
+        raise HTTPException(502, str(e))
+    k = next((k for k in d.get("skus") or [] if str(k.get("id")) == str(body.sku_id)), {})
+    pr = k.get("price") or {}
+    return {"ok": True, "product_id": body.product_id, "sku_id": body.sku_id, "seller_sku": k.get("seller_sku"),
+            "preco_lido": float(pr.get("tax_exclusive_price") or pr.get("sale_price") or 0), "price_raw": pr}
