@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import json
+from pathlib import Path
 from typing import Dict, List, Any
 
 # ML API em tempo real (opcional)
@@ -324,6 +326,31 @@ def _calcular_um_canal(regras: List[Dict], canal: str, custo_base: float, peso: 
         "taxa_source": taxa_source,
     }
 
+# ── Meta de preço por canal ──────────────────────────────────────────────────
+# integracao_comercial.json → "objetivo_por_canal": {"Shopee": {"objetivo": "margem",
+# "tipo_alvo": "percentual", "valor_alvo": 25}, ...}. O nome sem " AKG" vale também
+# para a conta AKG. Canais fora do mapa seguem a meta global.
+_INTEGRACAO_CFG_PATH = Path(__file__).parent / "data" / "integracao_comercial.json"
+
+
+def _objetivo_por_canal(intelligence_config=None) -> dict:
+    if isinstance(intelligence_config, dict) and isinstance(intelligence_config.get("objetivo_por_canal"), dict):
+        return intelligence_config["objetivo_por_canal"]
+    try:
+        mapa = json.loads(_INTEGRACAO_CFG_PATH.read_text(encoding="utf-8")).get("objetivo_por_canal")
+        return mapa if isinstance(mapa, dict) else {}
+    except Exception:
+        return {}
+
+
+def _meta_do_canal(mapa: dict, canal: str):
+    if not mapa:
+        return None
+    metas = {str(k).strip().lower(): v for k, v in mapa.items() if isinstance(v, dict)}
+    nome = canal.strip().lower()
+    return metas.get(nome) or metas.get(nome.replace(" akg", "").strip())
+
+
 def calcular_canais(regras, preco_compra, embalagem, peso, imposto, quantidade, objetivo, tipo_alvo, valor_alvo, intelligence_config=None, historical_data=None, sku=None, score_config=None, frete_logistico_tiktok: float = 0):
     custo_base = (_safe_float(preco_compra, 0) * _safe_int(quantidade, 1)) + _safe_float(embalagem, 0)
     peso_usado = _safe_float(peso, 0)
@@ -379,11 +406,22 @@ def calcular_canais(regras, preco_compra, embalagem, peso, imposto, quantidade, 
             if canal.lower() not in {n.lower() for n in nomes}:
                 canais.append(canal)
     resultados = []
+    metas_canal = _objetivo_por_canal(intelligence_config)
+    ajuste_sie_pp = valor_alvo_efetivo - _safe_float(valor_alvo, 0)
     for canal in canais:
+        meta = _meta_do_canal(metas_canal, canal)
+        obj, tip, val = objetivo, tipo_alvo, valor_alvo_efetivo
+        if meta:
+            obj = meta.get("objetivo") or objetivo
+            tip = meta.get("tipo_alvo") or "percentual"
+            val = _safe_float(meta.get("valor_alvo"), 0) + ajuste_sie_pp
         try:
-            resultados.append(_calcular_um_canal(regras, canal, custo_base, peso_usado, imposto, objetivo, tipo_alvo, valor_alvo_efetivo, embalagem=_safe_float(embalagem, 0), frete_logistico_tiktok=_safe_float(frete_logistico_tiktok, 0)))
+            r = _calcular_um_canal(regras, canal, custo_base, peso_usado, imposto, obj, tip, val, embalagem=_safe_float(embalagem, 0), frete_logistico_tiktok=_safe_float(frete_logistico_tiktok, 0))
         except Exception:
             continue
+        if meta:
+            r["meta_canal"] = {"objetivo": obj, "tipo_alvo": tip, "valor_alvo": val}
+        resultados.append(r)
     resultados_ordenados = sorted(resultados, key=lambda x: (x.get("indice_final", 0), x.get("lucro_liquido", 0)), reverse=True)
     resultado = {
         "custo_total": _round2(custo_base),

@@ -4876,6 +4876,19 @@ async def set_integracao_config(request: Request):
             **data["forcas_canais"],
         }
 
+    if "objetivo_por_canal" in data and isinstance(data["objetivo_por_canal"], dict):
+        metas = dict(cfg_atual.get("objetivo_por_canal") or {})
+        for canal, meta in data["objetivo_por_canal"].items():
+            if meta is None:
+                metas.pop(canal, None)
+            elif isinstance(meta, dict) and str(meta.get("objetivo", "")) in ("markup", "margem", "lucro_liquido"):
+                try:
+                    metas[str(canal)] = {"objetivo": str(meta["objetivo"]), "tipo_alvo": str(meta.get("tipo_alvo") or "percentual"),
+                                         "valor_alvo": float(meta.get("valor_alvo") or 0)}
+                except (TypeError, ValueError):
+                    pass
+        cfg_atual["objetivo_por_canal"] = metas
+
     if "regra_estoque" in data and isinstance(data["regra_estoque"], dict):
         cfg_atual["regra_estoque"] = {
             **cfg_atual.get("regra_estoque", {}),
