@@ -990,12 +990,16 @@ class ShopeeRawPayload(BaseModel):
     body: dict = {}
     params: dict = {}
     method: str = "POST"
+    akg: bool = False   # True = loja Shopee AKG (tokens shopee_tokens_akg.json)
 
 
 @router.post("/shopee/debug/raw")
 def shopee_debug_raw(payload: ShopeeRawPayload):
-    """Debug: chamar qualquer endpoint Shopee com body/params arbitrário."""
-    svc = ShopeeService()
+    """Debug: chamar qualquer endpoint Shopee com body/params arbitrário (akg=true → loja AKG)."""
+    try:
+        svc = ShopeeService(akg=payload.akg)
+    except RuntimeError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
     resp = _shopee_req(payload.method, payload.path, svc,
                        json=payload.body, params=payload.params)
     return {"path": payload.path, "resp": resp}
