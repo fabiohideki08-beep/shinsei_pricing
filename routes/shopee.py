@@ -1666,7 +1666,9 @@ def bling_verificar_ean_componentes_alfaparf_status():
 # ── Repasse (escrow) por pedido — ponte para a conferência de taxas do Horus Eye ──
 
 _TAXAS_ESCROW = ("commission_fee", "service_fee", "seller_transaction_fee", "seller_order_processing_fee",
-                 "campaign_fee", "order_ams_commission_fee", "fbs_fee", "sspl_fee")
+                 "campaign_fee", "order_ams_commission_fee", "fbs_fee", "sspl_fee",
+                 # descontados no repasse (conferido 11/12/2026): ~1,5% e R$0,49 por pedido
+                 "ads_escrow_top_up_fee_or_technical_support_fee", "shipping_seller_protection_fee_amount")
 
 
 @router.get("/shopee/escrow/{order_sn}")
