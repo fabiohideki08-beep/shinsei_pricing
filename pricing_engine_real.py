@@ -31,6 +31,17 @@ except ImportError:
 # TikTok Shop — tabela oficial BR (comissão + taxa fixa por faixa de preço)
 from tiktok_pricing_engine import TIKTOK_CANAIS, resolver_preco_tiktok
 
+# Shopee — tabela oficial CNPJ + extras medidos no repasse (Shinsei e AKG)
+from shopee_pricing_engine import tabela_shopee as _tabela_shopee
+SHOPEE_CANAIS = ("Shopee", "Shopee AKG")
+
+# Mercado Livre — comissão por categoria (listing_prices + pedidos reais 11/12/2026).
+# Demais categorias seguem a regra do canal (tinturas MLB264861: 12% Clássico / 17% Premium).
+ML_COMISSAO_POR_CATEGORIA = {
+    "MLB32130": {"Classico": 0.14, "Premium": 0.19},   # tratamentos capilares
+    "MLB44379": {"Classico": 0.14, "Premium": 0.19},
+}
+
 # ── Flags globais de API real-time ────────────────────────────────────────────
 _ML_API_REAL = False
 _ML_PESO_G = 0
@@ -75,7 +86,7 @@ def configurar_tiktok(ativo: bool = True, isento=None):
     _TIKTOK_ISENTO = isento
 
 
-FORMULA_VERSION = "v3.5.0-tiktok"
+FORMULA_VERSION = "v3.6.0-taxas-reais-11-12"
 
 def _safe_float(v, default=0.0):
     try:
@@ -219,9 +230,80 @@ def _calcular_canal_tiktok(regras: List[Dict], canal: str, custo_base: float, pe
     }
 
 
+def _calcular_canal_shopee(canal: str, custo_base: float, imposto: float, objetivo: str, tipo_alvo: str, valor_alvo: float):
+    """
+    Shopee/Shopee AKG: taxas da tabela oficial por faixa de preço + extras do repasse
+    (1,5% e R$0,49 por pedido). Frete R$0 (Programa Frete Grátis). Não usa regras.json
+    nem a média de pedidos (que ignorava a taxa fixa).
+    """
+    preco = max(custo_base * 1.5, 1.0)
+    vistos = []
+    tx = _tabela_shopee(preco)
+    for _ in range(30):
+        tx = _tabela_shopee(preco)
+        if tx["meio_preco"]:
+            # taxa fixa = metade do preço → entra como +50% na parte variável
+            novo = _resolver_preco_por_objetivo(custo_base, 0.0, _tabela_shopee(preco)["taxa_pedido"], tx["total_pct"] + 0.5, imposto, objetivo, tipo_alvo, valor_alvo)
+        else:
+            novo = _resolver_preco_por_objetivo(custo_base, 0.0, tx["taxa_fixa"], tx["total_pct"], imposto, objetivo, tipo_alvo, valor_alvo)
+        if abs(novo - preco) < 0.01:
+            preco = novo
+            break
+        if any(abs(novo - v) < 0.01 for v in vistos):
+            # oscila na fronteira de faixa (ex.: R$79,99 × R$80): fica com o maior preço
+            preco = max(novo, preco)
+            break
+        vistos.append(preco)
+        preco = novo
+    preco_final = _round2(preco)
+    tx = _tabela_shopee(preco_final)
+    comissao_pct = tx["total_pct"]
+    taxa_fixa = _round2(tx["taxa_fixa"])
+    comissao_valor = _round2(preco_final * comissao_pct)
+    imposto_valor = _round2(preco_final * imposto)
+    receita_liquida = _round2(preco_final - taxa_fixa - comissao_valor)
+    lucro_bruto = _round2(receita_liquida - custo_base)
+    lucro_liquido = _round2(lucro_bruto - imposto_valor)
+    margem = _round2((lucro_liquido / preco_final) * 100 if preco_final else 0)
+    fixo_txt = "metade do preço" if tx["meio_preco"] else f"R${tx['taxa_fixa_unidade']:.2f}/un"
+    return {
+        "canal": canal,
+        "preco_final": preco_final,
+        "receita_liquida": receita_liquida,
+        "lucro_bruto": lucro_bruto,
+        "lucro": lucro_bruto,
+        "lucro_liquido": lucro_liquido,
+        "margem": margem,
+        "margem_liquida_percentual": margem,
+        "frete": 0.0,
+        "taxa_fixa": taxa_fixa,
+        "comissao": _round2(comissao_pct * 100),
+        "comissao_valor": comissao_valor,
+        "imposto": imposto_valor,
+        "custo_total": _round2(custo_base),
+        "faixa_aplicada": (f"Shopee R${tx['preco_min']:g}–{tx['preco_max']:g}: {tx['comissao_pct'] * 100:g}% + {fixo_txt}"
+                           f" + {tx['extra_pct'] * 100:g}% ads/suporte + R${tx['taxa_pedido']:.2f}/pedido"),
+        "indice_final": round(lucro_liquido, 4),
+        "taxa_source": tx["source"],
+    }
+
+
+def _ajustar_regra_ml(canal: str, regra: Dict) -> Dict:
+    """Comissão ML por categoria (quando a categoria do anúncio é conhecida)."""
+    if not canal.startswith("Mercado Livre") or not _ML_CATEGORY_ID:
+        return regra
+    tab = ML_COMISSAO_POR_CATEGORIA.get(str(_ML_CATEGORY_ID).strip().upper())
+    if not tab:
+        return regra
+    tipo = "Premium" if "Premium" in canal else "Classico"
+    return {**regra, "comissao": tab[tipo], "categoria_ml": _ML_CATEGORY_ID}
+
+
 def _calcular_um_canal(regras: List[Dict], canal: str, custo_base: float, peso: float, imposto: float, objetivo: str, tipo_alvo: str, valor_alvo: float, embalagem: float = 0, frete_logistico_tiktok: float = 0):
     if canal in TIKTOK_CANAIS:
         return _calcular_canal_tiktok(regras, canal, custo_base, peso, imposto, objetivo, tipo_alvo, valor_alvo)
+    if canal in SHOPEE_CANAIS:
+        return _calcular_canal_shopee(canal, custo_base, imposto, objetivo, tipo_alvo, valor_alvo)
     # Para canais Full, embalagem é por conta do ML
     if 'Full' in canal:
         custo_base = custo_base - _safe_float(embalagem, 0)
@@ -232,7 +314,7 @@ def _calcular_um_canal(regras: List[Dict], canal: str, custo_base: float, peso: 
     preco = max(custo_base_efetivo * 1.5, 1.0)
     regra = None
     for _ in range(25):
-        regra = _achar_regra(regras, canal, peso, preco)
+        regra = _ajustar_regra_ml(canal, _achar_regra(regras, canal, peso, preco))
         preco_novo = _resolver_preco_por_objetivo(custo_base_efetivo, regra["taxa_frete"], regra["taxa_fixa"], regra["comissao"], imposto, objetivo, tipo_alvo, valor_alvo)
         if abs(preco_novo - preco) < 0.01:
             preco = preco_novo
@@ -273,14 +355,7 @@ def _calcular_um_canal(regras: List[Dict], canal: str, custo_base: float, peso: 
         except Exception:
             pass
 
-    elif _SHOPEE_API_REAL and _get_shopee_taxa_real and canal in ("Shopee", "Shopee AKG"):
-        _is_akg_shopee = canal == "Shopee AKG"
-        try:
-            _taxa = _get_shopee_taxa_real(preco, category_hint=_SHOPEE_CATEGORY, akg=_is_akg_shopee)
-            comissao_api = _taxa.get("total_pct")
-            taxa_source  = _taxa.get("source", "tabela_br")
-        except Exception:
-            pass
+    # Shopee: tratada em _calcular_canal_shopee (tabela oficial + extras do repasse)
 
     # Se a taxa da API difere das regras, reiterar o preço com a taxa real
     if comissao_api is not None and abs(comissao_api - comissao_pct) > 0.0005:
@@ -849,7 +924,7 @@ def _selecionar_produto_bling_por_sku(client, sku: str) -> dict:
         "sku_informado": sku,
     }
 
-def montar_precificacao_bling(regras, criterio, valor_busca, embalagem, imposto, quantidade, objetivo, tipo_alvo, valor_alvo, peso_override=0, intelligence_config=None, historical_data=None, score_config=None, modo_aprovacao="manual", preco_compra_anterior_bling=0, modo_preco_virtual="percentual_acima", acrescimo_percentual=20, acrescimo_nominal=0, preco_manual=0, arredondamento="sem", regra_estoque=None, produto_prefetchado=None, frete_logistico_tiktok=0):
+def montar_precificacao_bling(regras, criterio, valor_busca, embalagem, imposto, quantidade, objetivo, tipo_alvo, valor_alvo, peso_override=0, intelligence_config=None, historical_data=None, score_config=None, modo_aprovacao="manual", preco_compra_anterior_bling=0, modo_preco_virtual="percentual_acima", acrescimo_percentual=20, acrescimo_nominal=0, preco_manual=0, arredondamento="sem", regra_estoque=None, produto_prefetchado=None, frete_logistico_tiktok=0, ml_category_id=""):
     from bling_client import BlingClient
     criterio = (criterio or "sku").strip().lower()
     if criterio != "sku":
@@ -934,7 +1009,8 @@ def montar_precificacao_bling(regras, criterio, valor_busca, embalagem, imposto,
     _usar_ml_api     = intelligence_config.get("ml_api_real", True)     if isinstance(intelligence_config, dict) else True
     _usar_amazon_api = intelligence_config.get("amazon_api_real", True) if isinstance(intelligence_config, dict) else True
     _usar_shopee_api = intelligence_config.get("shopee_api_real", True) if isinstance(intelligence_config, dict) else True
-    configurar_ml_api(_usar_ml_api, _peso_g)
+    _ml_cat = (ml_category_id or (intelligence_config.get("ml_category_id") if isinstance(intelligence_config, dict) else "") or "")
+    configurar_ml_api(_usar_ml_api, _peso_g, str(_ml_cat).strip())
     configurar_amazon_api(_usar_amazon_api, sku=sku)
     configurar_shopee_api(_usar_shopee_api)
     _cfg_intel = intelligence_config if isinstance(intelligence_config, dict) else {}

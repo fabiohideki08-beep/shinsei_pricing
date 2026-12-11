@@ -216,13 +216,13 @@
     "peso_max": 0.299,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 5.65,
+    "taxa_frete": 7.15,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675607, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:51",
-    "atualizado_em": "2026-08-01 07:54:51"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681376,
@@ -231,13 +231,13 @@
     "peso_max": 0.299,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 7.75,
+    "taxa_frete": 9.25,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675665, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:51",
-    "atualizado_em": "2026-08-01 07:54:51"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681377,
@@ -306,13 +306,13 @@
     "peso_max": 0.299,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 6.55,
+    "taxa_frete": 8.05,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675636, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:51",
-    "atualizado_em": "2026-08-01 07:54:51"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681382,
@@ -336,13 +336,13 @@
     "peso_max": 0.499,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 5.95,
+    "taxa_frete": 7.45,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675608, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:51",
-    "atualizado_em": "2026-08-01 07:54:51"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681384,
@@ -351,13 +351,13 @@
     "peso_max": 0.499,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 6.65,
+    "taxa_frete": 8.15,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675637, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:51",
-    "atualizado_em": "2026-08-01 07:54:51"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681385,
@@ -366,13 +366,13 @@
     "peso_max": 0.499,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 7.85,
+    "taxa_frete": 9.35,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675666, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:51",
-    "atualizado_em": "2026-08-01 07:54:51"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681386,
@@ -456,13 +456,13 @@
     "peso_max": 0.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.05,
+    "taxa_frete": 7.55,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675609, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:51",
-    "atualizado_em": "2026-08-01 07:54:51"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681392,
@@ -471,13 +471,13 @@
     "peso_max": 0.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 6.75,
+    "taxa_frete": 8.25,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675638, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:51",
-    "atualizado_em": "2026-08-01 07:54:51"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681393,
@@ -486,13 +486,13 @@
     "peso_max": 0.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 7.95,
+    "taxa_frete": 9.45,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675667, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:51",
-    "atualizado_em": "2026-08-01 07:54:51"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681394,
@@ -576,13 +576,13 @@
     "peso_max": 1.499,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.15,
+    "taxa_frete": 7.65,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675610, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:51",
-    "atualizado_em": "2026-08-01 07:54:51"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681400,
@@ -591,13 +591,13 @@
     "peso_max": 1.499,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 6.85,
+    "taxa_frete": 8.35,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675639, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:51",
-    "atualizado_em": "2026-08-01 07:54:51"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681401,
@@ -606,13 +606,13 @@
     "peso_max": 1.499,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 8.05,
+    "taxa_frete": 9.55,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675668, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:51",
-    "atualizado_em": "2026-08-01 07:54:51"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681402,
@@ -696,13 +696,13 @@
     "peso_max": 1.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.25,
+    "taxa_frete": 7.75,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675611, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:51",
-    "atualizado_em": "2026-08-01 07:54:51"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681408,
@@ -711,13 +711,13 @@
     "peso_max": 1.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 6.95,
+    "taxa_frete": 8.45,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675640, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:51",
-    "atualizado_em": "2026-08-01 07:54:51"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681409,
@@ -726,13 +726,13 @@
     "peso_max": 1.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 8.15,
+    "taxa_frete": 9.65,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675669, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:51",
-    "atualizado_em": "2026-08-01 07:54:51"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681410,
@@ -816,13 +816,13 @@
     "peso_max": 2.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.35,
+    "taxa_frete": 7.85,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675612, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:51",
-    "atualizado_em": "2026-08-01 07:54:51"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681416,
@@ -831,13 +831,13 @@
     "peso_max": 2.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 7.95,
+    "taxa_frete": 9.45,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675641, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:51",
-    "atualizado_em": "2026-08-01 07:54:51"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681417,
@@ -846,13 +846,13 @@
     "peso_max": 2.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 8.55,
+    "taxa_frete": 10.05,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675670, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:51",
-    "atualizado_em": "2026-08-01 07:54:51"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681418,
@@ -936,13 +936,13 @@
     "peso_max": 3.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.45,
+    "taxa_frete": 7.95,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675613, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:51",
-    "atualizado_em": "2026-08-01 07:54:51"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681424,
@@ -951,13 +951,13 @@
     "peso_max": 3.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 8.15,
+    "taxa_frete": 9.65,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675642, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:51",
-    "atualizado_em": "2026-08-01 07:54:51"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681425,
@@ -966,13 +966,13 @@
     "peso_max": 3.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 8.95,
+    "taxa_frete": 10.45,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675671, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:51",
-    "atualizado_em": "2026-08-01 07:54:51"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681426,
@@ -1056,13 +1056,13 @@
     "peso_max": 4.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.55,
+    "taxa_frete": 8.05,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675614, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681432,
@@ -1071,13 +1071,13 @@
     "peso_max": 4.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 8.35,
+    "taxa_frete": 9.85,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675643, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681433,
@@ -1086,13 +1086,13 @@
     "peso_max": 4.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 9.75,
+    "taxa_frete": 11.25,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675672, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681434,
@@ -1176,13 +1176,13 @@
     "peso_max": 5.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.65,
+    "taxa_frete": 8.15,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675615, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681440,
@@ -1191,13 +1191,13 @@
     "peso_max": 5.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 8.55,
+    "taxa_frete": 10.05,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675644, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681441,
@@ -1206,13 +1206,13 @@
     "peso_max": 5.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 9.95,
+    "taxa_frete": 11.45,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675673, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681442,
@@ -1296,13 +1296,13 @@
     "peso_max": 6.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.75,
+    "taxa_frete": 8.25,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675616, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681448,
@@ -1311,13 +1311,13 @@
     "peso_max": 6.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 8.75,
+    "taxa_frete": 10.25,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675645, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681449,
@@ -1326,13 +1326,13 @@
     "peso_max": 6.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 10.15,
+    "taxa_frete": 11.65,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675674, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681450,
@@ -1416,13 +1416,13 @@
     "peso_max": 7.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.85,
+    "taxa_frete": 8.35,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675617, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681456,
@@ -1431,13 +1431,13 @@
     "peso_max": 7.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 8.95,
+    "taxa_frete": 10.45,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675646, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681457,
@@ -1446,13 +1446,13 @@
     "peso_max": 7.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 10.35,
+    "taxa_frete": 11.85,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675675, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681458,
@@ -1536,13 +1536,13 @@
     "peso_max": 8.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.95,
+    "taxa_frete": 8.45,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675618, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681464,
@@ -1551,13 +1551,13 @@
     "peso_max": 8.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 9.15,
+    "taxa_frete": 10.65,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675647, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681465,
@@ -1566,13 +1566,13 @@
     "peso_max": 8.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 10.55,
+    "taxa_frete": 12.05,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675676, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681466,
@@ -1656,13 +1656,13 @@
     "peso_max": 10.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 7.05,
+    "taxa_frete": 8.55,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675619, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681472,
@@ -1671,13 +1671,13 @@
     "peso_max": 10.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 9.55,
+    "taxa_frete": 11.05,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675648, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681473,
@@ -1686,13 +1686,13 @@
     "peso_max": 10.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 10.95,
+    "taxa_frete": 12.45,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675677, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681474,
@@ -1776,13 +1776,13 @@
     "peso_max": 12.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 7.15,
+    "taxa_frete": 8.65,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675620, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681480,
@@ -1791,13 +1791,13 @@
     "peso_max": 12.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 9.95,
+    "taxa_frete": 11.45,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675649, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681481,
@@ -1806,13 +1806,13 @@
     "peso_max": 12.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 11.35,
+    "taxa_frete": 12.85,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675678, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681482,
@@ -1896,13 +1896,13 @@
     "peso_max": 14.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 7.25,
+    "taxa_frete": 8.75,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675621, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681488,
@@ -1911,13 +1911,13 @@
     "peso_max": 14.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 10.15,
+    "taxa_frete": 11.65,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675650, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681489,
@@ -1926,13 +1926,13 @@
     "peso_max": 14.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 11.55,
+    "taxa_frete": 13.05,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675679, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681490,
@@ -2016,13 +2016,13 @@
     "peso_max": 16.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 7.35,
+    "taxa_frete": 8.85,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675622, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681496,
@@ -2031,13 +2031,13 @@
     "peso_max": 16.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 10.35,
+    "taxa_frete": 11.85,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675651, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681497,
@@ -2046,13 +2046,13 @@
     "peso_max": 16.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 11.75,
+    "taxa_frete": 13.25,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675680, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681498,
@@ -2136,13 +2136,13 @@
     "peso_max": 19.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 7.45,
+    "taxa_frete": 8.95,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675623, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681504,
@@ -2151,13 +2151,13 @@
     "peso_max": 19.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 10.55,
+    "taxa_frete": 12.05,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675652, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681505,
@@ -2166,13 +2166,13 @@
     "peso_max": 19.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 11.95,
+    "taxa_frete": 13.45,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675681, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681506,
@@ -2256,13 +2256,13 @@
     "peso_max": 24.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 7.65,
+    "taxa_frete": 9.15,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675624, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681512,
@@ -2271,13 +2271,13 @@
     "peso_max": 24.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 10.95,
+    "taxa_frete": 12.45,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675653, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681513,
@@ -2286,13 +2286,13 @@
     "peso_max": 24.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 12.15,
+    "taxa_frete": 13.65,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675682, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681514,
@@ -2376,13 +2376,13 @@
     "peso_max": 29.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 7.75,
+    "taxa_frete": 9.25,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675625, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681520,
@@ -2391,13 +2391,13 @@
     "peso_max": 29.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 11.15,
+    "taxa_frete": 12.65,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675654, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681521,
@@ -2406,13 +2406,13 @@
     "peso_max": 29.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 12.35,
+    "taxa_frete": 13.85,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675683, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681522,
@@ -2496,13 +2496,13 @@
     "peso_max": 30.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 7.85,
+    "taxa_frete": 9.35,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675626, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681528,
@@ -2511,13 +2511,13 @@
     "peso_max": 30.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 11.35,
+    "taxa_frete": 12.85,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675655, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681529,
@@ -2526,13 +2526,13 @@
     "peso_max": 30.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 12.55,
+    "taxa_frete": 14.05,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675684, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681530,
@@ -2616,13 +2616,13 @@
     "peso_max": 49.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 7.95,
+    "taxa_frete": 9.45,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675627, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681536,
@@ -2631,13 +2631,13 @@
     "peso_max": 49.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 11.55,
+    "taxa_frete": 13.05,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675656, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681537,
@@ -2646,13 +2646,13 @@
     "peso_max": 49.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 12.75,
+    "taxa_frete": 14.25,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675685, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681538,
@@ -2736,13 +2736,13 @@
     "peso_max": 59.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 8.05,
+    "taxa_frete": 9.55,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675628, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681544,
@@ -2751,13 +2751,13 @@
     "peso_max": 59.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 11.75,
+    "taxa_frete": 13.25,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675657, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681545,
@@ -2766,13 +2766,13 @@
     "peso_max": 59.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 12.95,
+    "taxa_frete": 14.45,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675686, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681546,
@@ -2856,13 +2856,13 @@
     "peso_max": 69.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 8.15,
+    "taxa_frete": 9.65,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675629, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681552,
@@ -2871,13 +2871,13 @@
     "peso_max": 69.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 11.95,
+    "taxa_frete": 13.45,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675658, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681553,
@@ -2886,13 +2886,13 @@
     "peso_max": 69.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 13.15,
+    "taxa_frete": 14.65,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675687, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681554,
@@ -2976,13 +2976,13 @@
     "peso_max": 79.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 8.25,
+    "taxa_frete": 9.75,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675630, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681560,
@@ -2991,13 +2991,13 @@
     "peso_max": 79.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 12.15,
+    "taxa_frete": 13.65,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675659, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681561,
@@ -3006,13 +3006,13 @@
     "peso_max": 79.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 13.35,
+    "taxa_frete": 14.85,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675688, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681562,
@@ -3096,13 +3096,13 @@
     "peso_max": 89.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 8.35,
+    "taxa_frete": 9.85,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675631, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681568,
@@ -3111,13 +3111,13 @@
     "peso_max": 89.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 12.35,
+    "taxa_frete": 13.85,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675660, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681569,
@@ -3126,13 +3126,13 @@
     "peso_max": 89.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 13.55,
+    "taxa_frete": 15.05,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675689, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681570,
@@ -3216,13 +3216,13 @@
     "peso_max": 99.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 8.45,
+    "taxa_frete": 9.95,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675632, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681576,
@@ -3231,13 +3231,13 @@
     "peso_max": 99.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 12.55,
+    "taxa_frete": 14.05,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675661, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681577,
@@ -3246,13 +3246,13 @@
     "peso_max": 99.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 13.75,
+    "taxa_frete": 15.25,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675690, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681578,
@@ -3336,13 +3336,13 @@
     "peso_max": 124.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 8.55,
+    "taxa_frete": 10.05,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675633, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681584,
@@ -3351,13 +3351,13 @@
     "peso_max": 124.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 12.75,
+    "taxa_frete": 14.25,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675662, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681585,
@@ -3366,13 +3366,13 @@
     "peso_max": 124.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 13.95,
+    "taxa_frete": 15.45,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675691, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681586,
@@ -3456,13 +3456,13 @@
     "peso_max": 149.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 8.65,
+    "taxa_frete": 10.15,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675634, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681592,
@@ -3471,13 +3471,13 @@
     "peso_max": 149.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 12.75,
+    "taxa_frete": 14.25,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675663, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681593,
@@ -3486,13 +3486,13 @@
     "peso_max": 149.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 14.15,
+    "taxa_frete": 15.65,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675692, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681594,
@@ -3576,13 +3576,13 @@
     "peso_max": 99999999999.0,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 8.75,
+    "taxa_frete": 10.25,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675635, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681600,
@@ -3591,13 +3591,13 @@
     "peso_max": 99999999999.0,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 12.75,
+    "taxa_frete": 14.25,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675664, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681601,
@@ -3606,13 +3606,13 @@
     "peso_max": 99999999999.0,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 14.35,
+    "taxa_frete": 15.85,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675693, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 681602,
@@ -10656,13 +10656,13 @@
     "peso_max": 0.299,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 5.65,
+    "taxa_frete": 7.15,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675839, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682072,
@@ -10671,13 +10671,13 @@
     "peso_max": 0.299,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 6.55,
+    "taxa_frete": 8.05,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675868, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682073,
@@ -10686,13 +10686,13 @@
     "peso_max": 0.299,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 7.75,
+    "taxa_frete": 9.25,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675897, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682074,
@@ -10776,13 +10776,13 @@
     "peso_max": 0.499,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 5.95,
+    "taxa_frete": 7.45,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675840, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682080,
@@ -10791,13 +10791,13 @@
     "peso_max": 0.499,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 6.65,
+    "taxa_frete": 8.15,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675869, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682081,
@@ -10806,13 +10806,13 @@
     "peso_max": 0.499,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 7.85,
+    "taxa_frete": 9.35,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675898, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682082,
@@ -10896,13 +10896,13 @@
     "peso_max": 0.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.05,
+    "taxa_frete": 7.55,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675841, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682088,
@@ -10911,13 +10911,13 @@
     "peso_max": 0.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 6.75,
+    "taxa_frete": 8.25,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675870, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682089,
@@ -10926,13 +10926,13 @@
     "peso_max": 0.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 7.95,
+    "taxa_frete": 9.45,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675899, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682090,
@@ -11016,13 +11016,13 @@
     "peso_max": 1.499,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.15,
+    "taxa_frete": 7.65,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675842, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682096,
@@ -11031,13 +11031,13 @@
     "peso_max": 1.499,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 6.85,
+    "taxa_frete": 8.35,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675871, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682097,
@@ -11046,13 +11046,13 @@
     "peso_max": 1.499,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 8.05,
+    "taxa_frete": 9.55,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675900, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:52",
-    "atualizado_em": "2026-08-01 07:54:52"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682098,
@@ -11136,13 +11136,13 @@
     "peso_max": 1.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.25,
+    "taxa_frete": 7.75,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675843, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682104,
@@ -11151,13 +11151,13 @@
     "peso_max": 1.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 6.95,
+    "taxa_frete": 8.45,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675872, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682105,
@@ -11166,13 +11166,13 @@
     "peso_max": 1.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 8.15,
+    "taxa_frete": 9.65,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675901, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682106,
@@ -11256,13 +11256,13 @@
     "peso_max": 2.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.35,
+    "taxa_frete": 7.85,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675844, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682112,
@@ -11271,13 +11271,13 @@
     "peso_max": 2.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 7.95,
+    "taxa_frete": 9.45,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675873, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682113,
@@ -11286,13 +11286,13 @@
     "peso_max": 2.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 8.55,
+    "taxa_frete": 10.05,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675902, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682114,
@@ -11376,13 +11376,13 @@
     "peso_max": 3.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.45,
+    "taxa_frete": 7.95,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675845, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682120,
@@ -11391,13 +11391,13 @@
     "peso_max": 3.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 8.15,
+    "taxa_frete": 9.65,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675874, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682121,
@@ -11406,13 +11406,13 @@
     "peso_max": 3.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 8.95,
+    "taxa_frete": 10.45,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675903, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682122,
@@ -11496,13 +11496,13 @@
     "peso_max": 4.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.55,
+    "taxa_frete": 8.05,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675846, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682128,
@@ -11511,13 +11511,13 @@
     "peso_max": 4.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 8.35,
+    "taxa_frete": 9.85,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675875, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682129,
@@ -11526,13 +11526,13 @@
     "peso_max": 4.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 9.75,
+    "taxa_frete": 11.25,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675904, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682130,
@@ -11616,13 +11616,13 @@
     "peso_max": 5.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.65,
+    "taxa_frete": 8.15,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675847, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682136,
@@ -11631,13 +11631,13 @@
     "peso_max": 5.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 8.55,
+    "taxa_frete": 10.05,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675876, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682137,
@@ -11646,13 +11646,13 @@
     "peso_max": 5.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 9.95,
+    "taxa_frete": 11.45,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675905, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682138,
@@ -11736,13 +11736,13 @@
     "peso_max": 6.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.75,
+    "taxa_frete": 8.25,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675848, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682144,
@@ -11751,13 +11751,13 @@
     "peso_max": 6.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 8.75,
+    "taxa_frete": 10.25,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675877, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682145,
@@ -11766,13 +11766,13 @@
     "peso_max": 6.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 10.15,
+    "taxa_frete": 11.65,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675906, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682146,
@@ -11856,13 +11856,13 @@
     "peso_max": 7.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.85,
+    "taxa_frete": 8.35,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675849, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682152,
@@ -11871,13 +11871,13 @@
     "peso_max": 7.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 8.95,
+    "taxa_frete": 10.45,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675878, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682153,
@@ -11886,13 +11886,13 @@
     "peso_max": 7.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 10.35,
+    "taxa_frete": 11.85,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675907, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682154,
@@ -11976,13 +11976,13 @@
     "peso_max": 8.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.95,
+    "taxa_frete": 8.45,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675850, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682160,
@@ -11991,13 +11991,13 @@
     "peso_max": 8.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 9.15,
+    "taxa_frete": 10.65,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675879, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682161,
@@ -12006,13 +12006,13 @@
     "peso_max": 8.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 10.55,
+    "taxa_frete": 12.05,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675908, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682162,
@@ -12096,13 +12096,13 @@
     "peso_max": 10.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 7.05,
+    "taxa_frete": 8.55,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675851, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682168,
@@ -12111,13 +12111,13 @@
     "peso_max": 10.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 9.55,
+    "taxa_frete": 11.05,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675880, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682169,
@@ -12126,13 +12126,13 @@
     "peso_max": 10.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 10.95,
+    "taxa_frete": 12.45,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675909, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682170,
@@ -12216,13 +12216,13 @@
     "peso_max": 12.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 7.15,
+    "taxa_frete": 8.65,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675852, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682176,
@@ -12231,13 +12231,13 @@
     "peso_max": 12.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 9.95,
+    "taxa_frete": 11.45,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675881, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682177,
@@ -12246,13 +12246,13 @@
     "peso_max": 12.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 11.35,
+    "taxa_frete": 12.85,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675910, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682178,
@@ -12336,13 +12336,13 @@
     "peso_max": 14.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 7.25,
+    "taxa_frete": 8.75,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675853, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682184,
@@ -12351,13 +12351,13 @@
     "peso_max": 14.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 10.15,
+    "taxa_frete": 11.65,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675882, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682185,
@@ -12366,13 +12366,13 @@
     "peso_max": 14.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 11.55,
+    "taxa_frete": 13.05,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675911, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682186,
@@ -12456,13 +12456,13 @@
     "peso_max": 16.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 7.35,
+    "taxa_frete": 8.85,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675854, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682192,
@@ -12471,13 +12471,13 @@
     "peso_max": 16.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 10.35,
+    "taxa_frete": 11.85,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675883, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682193,
@@ -12486,13 +12486,13 @@
     "peso_max": 16.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 11.75,
+    "taxa_frete": 13.25,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675912, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682194,
@@ -12576,13 +12576,13 @@
     "peso_max": 19.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 7.45,
+    "taxa_frete": 8.95,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675855, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682200,
@@ -12591,13 +12591,13 @@
     "peso_max": 19.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 10.55,
+    "taxa_frete": 12.05,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675884, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682201,
@@ -12606,13 +12606,13 @@
     "peso_max": 19.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 11.95,
+    "taxa_frete": 13.45,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675913, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682202,
@@ -12696,13 +12696,13 @@
     "peso_max": 24.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 7.65,
+    "taxa_frete": 9.15,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675856, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682208,
@@ -12711,13 +12711,13 @@
     "peso_max": 24.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 10.95,
+    "taxa_frete": 12.45,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675885, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682209,
@@ -12726,13 +12726,13 @@
     "peso_max": 24.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 12.15,
+    "taxa_frete": 13.65,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675914, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682210,
@@ -12816,13 +12816,13 @@
     "peso_max": 29.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 7.75,
+    "taxa_frete": 9.25,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675857, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682216,
@@ -12831,13 +12831,13 @@
     "peso_max": 29.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 11.15,
+    "taxa_frete": 12.65,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675886, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682217,
@@ -12846,13 +12846,13 @@
     "peso_max": 29.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 12.35,
+    "taxa_frete": 13.85,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675915, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682218,
@@ -12936,13 +12936,13 @@
     "peso_max": 30.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 7.85,
+    "taxa_frete": 9.35,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675858, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682224,
@@ -12951,13 +12951,13 @@
     "peso_max": 30.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 11.35,
+    "taxa_frete": 12.85,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675887, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682225,
@@ -12966,13 +12966,13 @@
     "peso_max": 30.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 12.55,
+    "taxa_frete": 14.05,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675916, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682226,
@@ -13056,13 +13056,13 @@
     "peso_max": 49.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 7.95,
+    "taxa_frete": 9.45,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675859, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682232,
@@ -13071,13 +13071,13 @@
     "peso_max": 49.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 11.55,
+    "taxa_frete": 13.05,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675888, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682233,
@@ -13086,13 +13086,13 @@
     "peso_max": 49.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 12.75,
+    "taxa_frete": 14.25,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675917, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682234,
@@ -13176,13 +13176,13 @@
     "peso_max": 59.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 8.05,
+    "taxa_frete": 9.55,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675860, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682240,
@@ -13191,13 +13191,13 @@
     "peso_max": 59.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 11.75,
+    "taxa_frete": 13.25,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675889, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682241,
@@ -13206,13 +13206,13 @@
     "peso_max": 59.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 12.95,
+    "taxa_frete": 14.45,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675918, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682242,
@@ -13296,13 +13296,13 @@
     "peso_max": 69.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 8.15,
+    "taxa_frete": 9.65,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675861, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682248,
@@ -13311,13 +13311,13 @@
     "peso_max": 69.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 11.95,
+    "taxa_frete": 13.45,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675890, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682249,
@@ -13326,13 +13326,13 @@
     "peso_max": 69.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 13.15,
+    "taxa_frete": 14.65,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675919, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682250,
@@ -13416,13 +13416,13 @@
     "peso_max": 79.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 8.25,
+    "taxa_frete": 9.75,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675862, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682256,
@@ -13431,13 +13431,13 @@
     "peso_max": 79.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 12.15,
+    "taxa_frete": 13.65,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675891, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682257,
@@ -13446,13 +13446,13 @@
     "peso_max": 79.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 13.35,
+    "taxa_frete": 14.85,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675920, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682258,
@@ -13536,13 +13536,13 @@
     "peso_max": 89.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 8.35,
+    "taxa_frete": 9.85,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675863, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682264,
@@ -13551,13 +13551,13 @@
     "peso_max": 89.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 12.35,
+    "taxa_frete": 13.85,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675892, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682265,
@@ -13566,13 +13566,13 @@
     "peso_max": 89.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 13.55,
+    "taxa_frete": 15.05,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675921, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682266,
@@ -13656,13 +13656,13 @@
     "peso_max": 99.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 8.45,
+    "taxa_frete": 9.95,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675864, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682272,
@@ -13671,13 +13671,13 @@
     "peso_max": 99.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 12.55,
+    "taxa_frete": 14.05,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675893, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682273,
@@ -13686,13 +13686,13 @@
     "peso_max": 99.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 13.75,
+    "taxa_frete": 15.25,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675922, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682274,
@@ -13776,13 +13776,13 @@
     "peso_max": 124.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 8.55,
+    "taxa_frete": 10.05,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675865, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682280,
@@ -13791,13 +13791,13 @@
     "peso_max": 124.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 12.75,
+    "taxa_frete": 14.25,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675894, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682281,
@@ -13806,13 +13806,13 @@
     "peso_max": 124.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 13.95,
+    "taxa_frete": 15.45,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675923, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682282,
@@ -13896,13 +13896,13 @@
     "peso_max": 149.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 8.65,
+    "taxa_frete": 10.15,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675866, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682288,
@@ -13911,13 +13911,13 @@
     "peso_max": 149.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 12.75,
+    "taxa_frete": 14.25,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675895, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682289,
@@ -13926,13 +13926,13 @@
     "peso_max": 149.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 14.15,
+    "taxa_frete": 15.65,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675924, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682290,
@@ -14016,13 +14016,13 @@
     "peso_max": 99999999999.0,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 8.75,
+    "taxa_frete": 10.25,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675867, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682296,
@@ -14031,13 +14031,13 @@
     "peso_max": 99999999999.0,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 12.75,
+    "taxa_frete": 14.25,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675896, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682297,
@@ -14046,13 +14046,13 @@
     "peso_max": 99999999999.0,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 14.35,
+    "taxa_frete": 15.85,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675925, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682298,
@@ -14285,14 +14285,14 @@
     "peso_min": 0.0,
     "peso_max": 9999999.0,
     "preco_min": 0.01,
-    "preco_max": 78.99,
-    "taxa_frete": 4.0,
-    "comissao": 0.1457,
-    "taxa_fixa": 0.0,
+    "preco_max": 79.99,
+    "taxa_frete": 0.0,
+    "comissao": 0.215,
+    "taxa_fixa": 4.99,
     "ativo": 1,
     "extra_json": "{\"id\": 676071, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682314,
@@ -14301,13 +14301,13 @@
     "peso_max": 9999999.0,
     "preco_min": 80.0,
     "preco_max": 99.99,
-    "taxa_frete": 16.0,
-    "comissao": 0.14,
-    "taxa_fixa": 0.0,
+    "taxa_frete": 0.0,
+    "comissao": 0.155,
+    "taxa_fixa": 16.49,
     "ativo": 1,
     "extra_json": "{\"id\": 676072, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682315,
@@ -14316,13 +14316,13 @@
     "peso_max": 9999999.0,
     "preco_min": 100.0,
     "preco_max": 199.99,
-    "taxa_frete": 20.0,
-    "comissao": 0.14,
-    "taxa_fixa": 0.0,
+    "taxa_frete": 0.0,
+    "comissao": 0.155,
+    "taxa_fixa": 20.49,
     "ativo": 1,
     "extra_json": "{\"id\": 676073, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682316,
@@ -14331,13 +14331,13 @@
     "peso_max": 9999999.0,
     "preco_min": 200.0,
     "preco_max": 99999999.0,
-    "taxa_frete": 26.0,
-    "comissao": 0.14,
-    "taxa_fixa": 0.0,
+    "taxa_frete": 0.0,
+    "comissao": 0.155,
+    "taxa_fixa": 26.49,
     "ativo": 1,
     "extra_json": "{\"id\": 676074, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-01 07:54:53",
-    "atualizado_em": "2026-08-01 07:54:53"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682317,
@@ -14391,13 +14391,13 @@
     "peso_max": 0.299,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 5.65,
+    "taxa_frete": 7.15,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675607, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682321,
@@ -14406,13 +14406,13 @@
     "peso_max": 0.299,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 7.75,
+    "taxa_frete": 9.25,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675665, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682322,
@@ -14481,13 +14481,13 @@
     "peso_max": 0.299,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 6.55,
+    "taxa_frete": 8.05,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675636, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682327,
@@ -14511,13 +14511,13 @@
     "peso_max": 0.499,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 5.95,
+    "taxa_frete": 7.45,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675608, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682329,
@@ -14526,13 +14526,13 @@
     "peso_max": 0.499,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 6.65,
+    "taxa_frete": 8.15,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675637, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682330,
@@ -14541,13 +14541,13 @@
     "peso_max": 0.499,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 7.85,
+    "taxa_frete": 9.35,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675666, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682331,
@@ -14631,13 +14631,13 @@
     "peso_max": 0.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.05,
+    "taxa_frete": 7.55,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675609, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682337,
@@ -14646,13 +14646,13 @@
     "peso_max": 0.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 6.75,
+    "taxa_frete": 8.25,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675638, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682338,
@@ -14661,13 +14661,13 @@
     "peso_max": 0.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 7.95,
+    "taxa_frete": 9.45,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675667, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682339,
@@ -14751,13 +14751,13 @@
     "peso_max": 1.499,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.15,
+    "taxa_frete": 7.65,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675610, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682345,
@@ -14766,13 +14766,13 @@
     "peso_max": 1.499,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 6.85,
+    "taxa_frete": 8.35,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675639, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682346,
@@ -14781,13 +14781,13 @@
     "peso_max": 1.499,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 8.05,
+    "taxa_frete": 9.55,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675668, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682347,
@@ -14871,13 +14871,13 @@
     "peso_max": 1.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.25,
+    "taxa_frete": 7.75,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675611, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682353,
@@ -14886,13 +14886,13 @@
     "peso_max": 1.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 6.95,
+    "taxa_frete": 8.45,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675640, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682354,
@@ -14901,13 +14901,13 @@
     "peso_max": 1.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 8.15,
+    "taxa_frete": 9.65,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675669, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682355,
@@ -14991,13 +14991,13 @@
     "peso_max": 2.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.35,
+    "taxa_frete": 7.85,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675612, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682361,
@@ -15006,13 +15006,13 @@
     "peso_max": 2.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 7.95,
+    "taxa_frete": 9.45,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675641, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682362,
@@ -15021,13 +15021,13 @@
     "peso_max": 2.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 8.55,
+    "taxa_frete": 10.05,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675670, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682363,
@@ -15111,13 +15111,13 @@
     "peso_max": 3.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.45,
+    "taxa_frete": 7.95,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675613, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682369,
@@ -15126,13 +15126,13 @@
     "peso_max": 3.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 8.15,
+    "taxa_frete": 9.65,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675642, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682370,
@@ -15141,13 +15141,13 @@
     "peso_max": 3.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 8.95,
+    "taxa_frete": 10.45,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675671, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682371,
@@ -15231,13 +15231,13 @@
     "peso_max": 4.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.55,
+    "taxa_frete": 8.05,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675614, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682377,
@@ -15246,13 +15246,13 @@
     "peso_max": 4.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 8.35,
+    "taxa_frete": 9.85,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675643, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682378,
@@ -15261,13 +15261,13 @@
     "peso_max": 4.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 9.75,
+    "taxa_frete": 11.25,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675672, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682379,
@@ -15351,13 +15351,13 @@
     "peso_max": 5.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.65,
+    "taxa_frete": 8.15,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675615, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682385,
@@ -15366,13 +15366,13 @@
     "peso_max": 5.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 8.55,
+    "taxa_frete": 10.05,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675644, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682386,
@@ -15381,13 +15381,13 @@
     "peso_max": 5.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 9.95,
+    "taxa_frete": 11.45,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675673, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682387,
@@ -15471,13 +15471,13 @@
     "peso_max": 6.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.75,
+    "taxa_frete": 8.25,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675616, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682393,
@@ -15486,13 +15486,13 @@
     "peso_max": 6.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 8.75,
+    "taxa_frete": 10.25,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675645, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682394,
@@ -15501,13 +15501,13 @@
     "peso_max": 6.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 10.15,
+    "taxa_frete": 11.65,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675674, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682395,
@@ -15591,13 +15591,13 @@
     "peso_max": 7.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.85,
+    "taxa_frete": 8.35,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675617, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682401,
@@ -15606,13 +15606,13 @@
     "peso_max": 7.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 8.95,
+    "taxa_frete": 10.45,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675646, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682402,
@@ -15621,13 +15621,13 @@
     "peso_max": 7.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 10.35,
+    "taxa_frete": 11.85,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675675, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682403,
@@ -15711,13 +15711,13 @@
     "peso_max": 8.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.95,
+    "taxa_frete": 8.45,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675618, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682409,
@@ -15726,13 +15726,13 @@
     "peso_max": 8.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 9.15,
+    "taxa_frete": 10.65,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675647, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682410,
@@ -15741,13 +15741,13 @@
     "peso_max": 8.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 10.55,
+    "taxa_frete": 12.05,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675676, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682411,
@@ -15831,13 +15831,13 @@
     "peso_max": 10.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 7.05,
+    "taxa_frete": 8.55,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675619, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682417,
@@ -15846,13 +15846,13 @@
     "peso_max": 10.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 9.55,
+    "taxa_frete": 11.05,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675648, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682418,
@@ -15861,13 +15861,13 @@
     "peso_max": 10.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 10.95,
+    "taxa_frete": 12.45,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675677, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682419,
@@ -15951,13 +15951,13 @@
     "peso_max": 12.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 7.15,
+    "taxa_frete": 8.65,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675620, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682425,
@@ -15966,13 +15966,13 @@
     "peso_max": 12.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 9.95,
+    "taxa_frete": 11.45,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675649, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682426,
@@ -15981,13 +15981,13 @@
     "peso_max": 12.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 11.35,
+    "taxa_frete": 12.85,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675678, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682427,
@@ -16071,13 +16071,13 @@
     "peso_max": 14.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 7.25,
+    "taxa_frete": 8.75,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675621, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682433,
@@ -16086,13 +16086,13 @@
     "peso_max": 14.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 10.15,
+    "taxa_frete": 11.65,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675650, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682434,
@@ -16101,13 +16101,13 @@
     "peso_max": 14.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 11.55,
+    "taxa_frete": 13.05,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675679, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682435,
@@ -16191,13 +16191,13 @@
     "peso_max": 16.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 7.35,
+    "taxa_frete": 8.85,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675622, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682441,
@@ -16206,13 +16206,13 @@
     "peso_max": 16.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 10.35,
+    "taxa_frete": 11.85,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675651, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682442,
@@ -16221,13 +16221,13 @@
     "peso_max": 16.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 11.75,
+    "taxa_frete": 13.25,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675680, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682443,
@@ -16311,13 +16311,13 @@
     "peso_max": 19.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 7.45,
+    "taxa_frete": 8.95,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675623, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682449,
@@ -16326,13 +16326,13 @@
     "peso_max": 19.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 10.55,
+    "taxa_frete": 12.05,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675652, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682450,
@@ -16341,13 +16341,13 @@
     "peso_max": 19.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 11.95,
+    "taxa_frete": 13.45,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675681, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682451,
@@ -16431,13 +16431,13 @@
     "peso_max": 24.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 7.65,
+    "taxa_frete": 9.15,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675624, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682457,
@@ -16446,13 +16446,13 @@
     "peso_max": 24.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 10.95,
+    "taxa_frete": 12.45,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675653, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682458,
@@ -16461,13 +16461,13 @@
     "peso_max": 24.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 12.15,
+    "taxa_frete": 13.65,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675682, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682459,
@@ -16551,13 +16551,13 @@
     "peso_max": 29.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 7.75,
+    "taxa_frete": 9.25,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675625, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682465,
@@ -16566,13 +16566,13 @@
     "peso_max": 29.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 11.15,
+    "taxa_frete": 12.65,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675654, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682466,
@@ -16581,13 +16581,13 @@
     "peso_max": 29.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 12.35,
+    "taxa_frete": 13.85,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675683, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682467,
@@ -16671,13 +16671,13 @@
     "peso_max": 30.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 7.85,
+    "taxa_frete": 9.35,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675626, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682473,
@@ -16686,13 +16686,13 @@
     "peso_max": 30.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 11.35,
+    "taxa_frete": 12.85,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675655, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682474,
@@ -16701,13 +16701,13 @@
     "peso_max": 30.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 12.55,
+    "taxa_frete": 14.05,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675684, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682475,
@@ -16791,13 +16791,13 @@
     "peso_max": 49.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 7.95,
+    "taxa_frete": 9.45,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675627, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682481,
@@ -16806,13 +16806,13 @@
     "peso_max": 49.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 11.55,
+    "taxa_frete": 13.05,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675656, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682482,
@@ -16821,13 +16821,13 @@
     "peso_max": 49.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 12.75,
+    "taxa_frete": 14.25,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675685, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682483,
@@ -16911,13 +16911,13 @@
     "peso_max": 59.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 8.05,
+    "taxa_frete": 9.55,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675628, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682489,
@@ -16926,13 +16926,13 @@
     "peso_max": 59.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 11.75,
+    "taxa_frete": 13.25,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675657, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682490,
@@ -16941,13 +16941,13 @@
     "peso_max": 59.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 12.95,
+    "taxa_frete": 14.45,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675686, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682491,
@@ -17031,13 +17031,13 @@
     "peso_max": 69.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 8.15,
+    "taxa_frete": 9.65,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675629, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682497,
@@ -17046,13 +17046,13 @@
     "peso_max": 69.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 11.95,
+    "taxa_frete": 13.45,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675658, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682498,
@@ -17061,13 +17061,13 @@
     "peso_max": 69.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 13.15,
+    "taxa_frete": 14.65,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675687, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682499,
@@ -17151,13 +17151,13 @@
     "peso_max": 79.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 8.25,
+    "taxa_frete": 9.75,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675630, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682505,
@@ -17166,13 +17166,13 @@
     "peso_max": 79.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 12.15,
+    "taxa_frete": 13.65,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675659, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682506,
@@ -17181,13 +17181,13 @@
     "peso_max": 79.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 13.35,
+    "taxa_frete": 14.85,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675688, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682507,
@@ -17271,13 +17271,13 @@
     "peso_max": 89.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 8.35,
+    "taxa_frete": 9.85,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675631, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682513,
@@ -17286,13 +17286,13 @@
     "peso_max": 89.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 12.35,
+    "taxa_frete": 13.85,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675660, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682514,
@@ -17301,13 +17301,13 @@
     "peso_max": 89.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 13.55,
+    "taxa_frete": 15.05,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675689, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682515,
@@ -17391,13 +17391,13 @@
     "peso_max": 99.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 8.45,
+    "taxa_frete": 9.95,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675632, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682521,
@@ -17406,13 +17406,13 @@
     "peso_max": 99.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 12.55,
+    "taxa_frete": 14.05,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675661, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682522,
@@ -17421,13 +17421,13 @@
     "peso_max": 99.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 13.75,
+    "taxa_frete": 15.25,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675690, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682523,
@@ -17511,13 +17511,13 @@
     "peso_max": 124.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 8.55,
+    "taxa_frete": 10.05,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675633, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682529,
@@ -17526,13 +17526,13 @@
     "peso_max": 124.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 12.75,
+    "taxa_frete": 14.25,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675662, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682530,
@@ -17541,13 +17541,13 @@
     "peso_max": 124.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 13.95,
+    "taxa_frete": 15.45,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675691, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682531,
@@ -17631,13 +17631,13 @@
     "peso_max": 149.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 8.65,
+    "taxa_frete": 10.15,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675634, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682537,
@@ -17646,13 +17646,13 @@
     "peso_max": 149.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 12.75,
+    "taxa_frete": 14.25,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675663, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682538,
@@ -17661,13 +17661,13 @@
     "peso_max": 149.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 14.15,
+    "taxa_frete": 15.65,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675692, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682539,
@@ -17751,13 +17751,13 @@
     "peso_max": 99999999999.0,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 8.75,
+    "taxa_frete": 10.25,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675635, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682545,
@@ -17766,13 +17766,13 @@
     "peso_max": 99999999999.0,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 12.75,
+    "taxa_frete": 14.25,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675664, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682546,
@@ -17781,13 +17781,13 @@
     "peso_max": 99999999999.0,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 14.35,
+    "taxa_frete": 15.85,
     "comissao": 0.12,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675693, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682547,
@@ -17871,13 +17871,13 @@
     "peso_max": 0.299,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 5.65,
+    "taxa_frete": 7.15,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675839, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682553,
@@ -17886,13 +17886,13 @@
     "peso_max": 0.299,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 6.55,
+    "taxa_frete": 8.05,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675868, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682554,
@@ -17901,13 +17901,13 @@
     "peso_max": 0.299,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 7.75,
+    "taxa_frete": 9.25,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675897, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682555,
@@ -17991,13 +17991,13 @@
     "peso_max": 0.499,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 5.95,
+    "taxa_frete": 7.45,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675840, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682561,
@@ -18006,13 +18006,13 @@
     "peso_max": 0.499,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 6.65,
+    "taxa_frete": 8.15,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675869, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682562,
@@ -18021,13 +18021,13 @@
     "peso_max": 0.499,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 7.85,
+    "taxa_frete": 9.35,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675898, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682563,
@@ -18111,13 +18111,13 @@
     "peso_max": 0.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.05,
+    "taxa_frete": 7.55,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675841, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682569,
@@ -18126,13 +18126,13 @@
     "peso_max": 0.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 6.75,
+    "taxa_frete": 8.25,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675870, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682570,
@@ -18141,13 +18141,13 @@
     "peso_max": 0.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 7.95,
+    "taxa_frete": 9.45,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675899, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682571,
@@ -18231,13 +18231,13 @@
     "peso_max": 1.499,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.15,
+    "taxa_frete": 7.65,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675842, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682577,
@@ -18246,13 +18246,13 @@
     "peso_max": 1.499,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 6.85,
+    "taxa_frete": 8.35,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675871, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682578,
@@ -18261,13 +18261,13 @@
     "peso_max": 1.499,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 8.05,
+    "taxa_frete": 9.55,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675900, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682579,
@@ -18351,13 +18351,13 @@
     "peso_max": 1.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.25,
+    "taxa_frete": 7.75,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675843, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682585,
@@ -18366,13 +18366,13 @@
     "peso_max": 1.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 6.95,
+    "taxa_frete": 8.45,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675872, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682586,
@@ -18381,13 +18381,13 @@
     "peso_max": 1.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 8.15,
+    "taxa_frete": 9.65,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675901, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682587,
@@ -18471,13 +18471,13 @@
     "peso_max": 2.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.35,
+    "taxa_frete": 7.85,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675844, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682593,
@@ -18486,13 +18486,13 @@
     "peso_max": 2.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 7.95,
+    "taxa_frete": 9.45,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675873, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682594,
@@ -18501,13 +18501,13 @@
     "peso_max": 2.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 8.55,
+    "taxa_frete": 10.05,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675902, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682595,
@@ -18591,13 +18591,13 @@
     "peso_max": 3.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.45,
+    "taxa_frete": 7.95,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675845, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682601,
@@ -18606,13 +18606,13 @@
     "peso_max": 3.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 8.15,
+    "taxa_frete": 9.65,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675874, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682602,
@@ -18621,13 +18621,13 @@
     "peso_max": 3.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 8.95,
+    "taxa_frete": 10.45,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675903, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682603,
@@ -18711,13 +18711,13 @@
     "peso_max": 4.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.55,
+    "taxa_frete": 8.05,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675846, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682609,
@@ -18726,13 +18726,13 @@
     "peso_max": 4.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 8.35,
+    "taxa_frete": 9.85,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675875, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682610,
@@ -18741,13 +18741,13 @@
     "peso_max": 4.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 9.75,
+    "taxa_frete": 11.25,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675904, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682611,
@@ -18831,13 +18831,13 @@
     "peso_max": 5.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.65,
+    "taxa_frete": 8.15,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675847, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682617,
@@ -18846,13 +18846,13 @@
     "peso_max": 5.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 8.55,
+    "taxa_frete": 10.05,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675876, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682618,
@@ -18861,13 +18861,13 @@
     "peso_max": 5.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 9.95,
+    "taxa_frete": 11.45,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675905, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682619,
@@ -18951,13 +18951,13 @@
     "peso_max": 6.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.75,
+    "taxa_frete": 8.25,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675848, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682625,
@@ -18966,13 +18966,13 @@
     "peso_max": 6.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 8.75,
+    "taxa_frete": 10.25,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675877, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682626,
@@ -18981,13 +18981,13 @@
     "peso_max": 6.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 10.15,
+    "taxa_frete": 11.65,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675906, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682627,
@@ -19071,13 +19071,13 @@
     "peso_max": 7.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.85,
+    "taxa_frete": 8.35,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675849, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682633,
@@ -19086,13 +19086,13 @@
     "peso_max": 7.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 8.95,
+    "taxa_frete": 10.45,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675878, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682634,
@@ -19101,13 +19101,13 @@
     "peso_max": 7.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 10.35,
+    "taxa_frete": 11.85,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675907, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682635,
@@ -19191,13 +19191,13 @@
     "peso_max": 8.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 6.95,
+    "taxa_frete": 8.45,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675850, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682641,
@@ -19206,13 +19206,13 @@
     "peso_max": 8.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 9.15,
+    "taxa_frete": 10.65,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675879, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682642,
@@ -19221,13 +19221,13 @@
     "peso_max": 8.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 10.55,
+    "taxa_frete": 12.05,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675908, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682643,
@@ -19311,13 +19311,13 @@
     "peso_max": 10.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 7.05,
+    "taxa_frete": 8.55,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675851, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682649,
@@ -19326,13 +19326,13 @@
     "peso_max": 10.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 9.55,
+    "taxa_frete": 11.05,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675880, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682650,
@@ -19341,13 +19341,13 @@
     "peso_max": 10.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 10.95,
+    "taxa_frete": 12.45,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675909, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682651,
@@ -19431,13 +19431,13 @@
     "peso_max": 12.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 7.15,
+    "taxa_frete": 8.65,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675852, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682657,
@@ -19446,13 +19446,13 @@
     "peso_max": 12.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 9.95,
+    "taxa_frete": 11.45,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675881, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682658,
@@ -19461,13 +19461,13 @@
     "peso_max": 12.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 11.35,
+    "taxa_frete": 12.85,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675910, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682659,
@@ -19551,13 +19551,13 @@
     "peso_max": 14.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 7.25,
+    "taxa_frete": 8.75,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675853, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682665,
@@ -19566,13 +19566,13 @@
     "peso_max": 14.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 10.15,
+    "taxa_frete": 11.65,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675882, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682666,
@@ -19581,13 +19581,13 @@
     "peso_max": 14.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 11.55,
+    "taxa_frete": 13.05,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675911, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682667,
@@ -19671,13 +19671,13 @@
     "peso_max": 16.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 7.35,
+    "taxa_frete": 8.85,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675854, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682673,
@@ -19686,13 +19686,13 @@
     "peso_max": 16.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 10.35,
+    "taxa_frete": 11.85,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675883, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682674,
@@ -19701,13 +19701,13 @@
     "peso_max": 16.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 11.75,
+    "taxa_frete": 13.25,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675912, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682675,
@@ -19791,13 +19791,13 @@
     "peso_max": 19.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 7.45,
+    "taxa_frete": 8.95,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675855, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682681,
@@ -19806,13 +19806,13 @@
     "peso_max": 19.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 10.55,
+    "taxa_frete": 12.05,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675884, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682682,
@@ -19821,13 +19821,13 @@
     "peso_max": 19.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 11.95,
+    "taxa_frete": 13.45,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675913, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682683,
@@ -19911,13 +19911,13 @@
     "peso_max": 24.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 7.65,
+    "taxa_frete": 9.15,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675856, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682689,
@@ -19926,13 +19926,13 @@
     "peso_max": 24.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 10.95,
+    "taxa_frete": 12.45,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675885, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682690,
@@ -19941,13 +19941,13 @@
     "peso_max": 24.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 12.15,
+    "taxa_frete": 13.65,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675914, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682691,
@@ -20031,13 +20031,13 @@
     "peso_max": 29.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 7.75,
+    "taxa_frete": 9.25,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675857, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682697,
@@ -20046,13 +20046,13 @@
     "peso_max": 29.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 11.15,
+    "taxa_frete": 12.65,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675886, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682698,
@@ -20061,13 +20061,13 @@
     "peso_max": 29.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 12.35,
+    "taxa_frete": 13.85,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675915, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682699,
@@ -20151,13 +20151,13 @@
     "peso_max": 30.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 7.85,
+    "taxa_frete": 9.35,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675858, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682705,
@@ -20166,13 +20166,13 @@
     "peso_max": 30.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 11.35,
+    "taxa_frete": 12.85,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675887, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682706,
@@ -20181,13 +20181,13 @@
     "peso_max": 30.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 12.55,
+    "taxa_frete": 14.05,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675916, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682707,
@@ -20271,13 +20271,13 @@
     "peso_max": 49.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 7.95,
+    "taxa_frete": 9.45,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675859, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682713,
@@ -20286,13 +20286,13 @@
     "peso_max": 49.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 11.55,
+    "taxa_frete": 13.05,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675888, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682714,
@@ -20301,13 +20301,13 @@
     "peso_max": 49.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 12.75,
+    "taxa_frete": 14.25,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675917, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682715,
@@ -20391,13 +20391,13 @@
     "peso_max": 59.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 8.05,
+    "taxa_frete": 9.55,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675860, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682721,
@@ -20406,13 +20406,13 @@
     "peso_max": 59.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 11.75,
+    "taxa_frete": 13.25,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675889, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682722,
@@ -20421,13 +20421,13 @@
     "peso_max": 59.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 12.95,
+    "taxa_frete": 14.45,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675918, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682723,
@@ -20511,13 +20511,13 @@
     "peso_max": 69.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 8.15,
+    "taxa_frete": 9.65,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675861, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682729,
@@ -20526,13 +20526,13 @@
     "peso_max": 69.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 11.95,
+    "taxa_frete": 13.45,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675890, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682730,
@@ -20541,13 +20541,13 @@
     "peso_max": 69.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 13.15,
+    "taxa_frete": 14.65,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675919, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682731,
@@ -20631,13 +20631,13 @@
     "peso_max": 79.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 8.25,
+    "taxa_frete": 9.75,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675862, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682737,
@@ -20646,13 +20646,13 @@
     "peso_max": 79.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 12.15,
+    "taxa_frete": 13.65,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675891, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682738,
@@ -20661,13 +20661,13 @@
     "peso_max": 79.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 13.35,
+    "taxa_frete": 14.85,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675920, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682739,
@@ -20751,13 +20751,13 @@
     "peso_max": 89.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 8.35,
+    "taxa_frete": 9.85,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675863, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682745,
@@ -20766,13 +20766,13 @@
     "peso_max": 89.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 12.35,
+    "taxa_frete": 13.85,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675892, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682746,
@@ -20781,13 +20781,13 @@
     "peso_max": 89.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 13.55,
+    "taxa_frete": 15.05,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675921, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682747,
@@ -20871,13 +20871,13 @@
     "peso_max": 99.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 8.45,
+    "taxa_frete": 9.95,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675864, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682753,
@@ -20886,13 +20886,13 @@
     "peso_max": 99.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 12.55,
+    "taxa_frete": 14.05,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675893, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682754,
@@ -20901,13 +20901,13 @@
     "peso_max": 99.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 13.75,
+    "taxa_frete": 15.25,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675922, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682755,
@@ -20991,13 +20991,13 @@
     "peso_max": 124.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 8.55,
+    "taxa_frete": 10.05,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675865, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682761,
@@ -21006,13 +21006,13 @@
     "peso_max": 124.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 12.75,
+    "taxa_frete": 14.25,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675894, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682762,
@@ -21021,13 +21021,13 @@
     "peso_max": 124.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 13.95,
+    "taxa_frete": 15.45,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675923, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682763,
@@ -21111,13 +21111,13 @@
     "peso_max": 149.999,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 8.65,
+    "taxa_frete": 10.15,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675866, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682769,
@@ -21126,13 +21126,13 @@
     "peso_max": 149.999,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 12.75,
+    "taxa_frete": 14.25,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675895, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682770,
@@ -21141,13 +21141,13 @@
     "peso_max": 149.999,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 14.15,
+    "taxa_frete": 15.65,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675924, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682771,
@@ -21231,13 +21231,13 @@
     "peso_max": 99999999999.0,
     "preco_min": 0.01,
     "preco_max": 18.99,
-    "taxa_frete": 8.75,
+    "taxa_frete": 10.25,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675867, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682777,
@@ -21246,13 +21246,13 @@
     "peso_max": 99999999999.0,
     "preco_min": 19.0,
     "preco_max": 48.99,
-    "taxa_frete": 12.75,
+    "taxa_frete": 14.25,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675896, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682778,
@@ -21261,13 +21261,13 @@
     "peso_max": 99999999999.0,
     "preco_min": 49.0,
     "preco_max": 78.99,
-    "taxa_frete": 14.35,
+    "taxa_frete": 15.85,
     "comissao": 0.17,
     "taxa_fixa": 0.0,
     "ativo": 1,
     "extra_json": "{\"id\": 675925, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 682779,
@@ -28310,14 +28310,14 @@
     "peso_min": 0.0,
     "peso_max": 9999999.0,
     "preco_min": 0.01,
-    "preco_max": 78.99,
-    "taxa_frete": 4.0,
-    "comissao": 0.1457,
-    "taxa_fixa": 0.0,
+    "preco_max": 79.99,
+    "taxa_frete": 0.0,
+    "comissao": 0.215,
+    "taxa_fixa": 4.99,
     "ativo": 1,
     "extra_json": "{\"id\": 676071, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 683249,
@@ -28326,13 +28326,13 @@
     "peso_max": 9999999.0,
     "preco_min": 80.0,
     "preco_max": 99.99,
-    "taxa_frete": 16.0,
-    "comissao": 0.14,
-    "taxa_fixa": 0.0,
+    "taxa_frete": 0.0,
+    "comissao": 0.155,
+    "taxa_fixa": 16.49,
     "ativo": 1,
     "extra_json": "{\"id\": 676072, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 683250,
@@ -28341,13 +28341,13 @@
     "peso_max": 9999999.0,
     "preco_min": 100.0,
     "preco_max": 199.99,
-    "taxa_frete": 20.0,
-    "comissao": 0.14,
-    "taxa_fixa": 0.0,
+    "taxa_frete": 0.0,
+    "comissao": 0.155,
+    "taxa_fixa": 20.49,
     "ativo": 1,
     "extra_json": "{\"id\": 676073, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   },
   {
     "id": 683251,
@@ -28356,12 +28356,12 @@
     "peso_max": 9999999.0,
     "preco_min": 200.0,
     "preco_max": 99999999.0,
-    "taxa_frete": 26.0,
-    "comissao": 0.14,
-    "taxa_fixa": 0.0,
+    "taxa_frete": 0.0,
+    "comissao": 0.155,
+    "taxa_fixa": 26.49,
     "ativo": 1,
     "extra_json": "{\"id\": 676074, \"criado_em\": \"2026-05-20 00:46:56\", \"atualizado_em\": \"2026-05-20 00:46:56\"}",
     "criado_em": "2026-08-20 23:04:37",
-    "atualizado_em": "2026-08-20 23:04:37"
+    "atualizado_em": "2026-12-11 23:59:00"
   }
 ]

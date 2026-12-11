@@ -45,6 +45,59 @@ _SHOPEE_FEES_BR: dict[str, dict] = {
 }
 
 
+# ── Tabela OFICIAL Shopee CNPJ 2026 + extras medidos no escrow (11/12/2026) ─────
+# Conferida em 39 repasses (payment/get_escrow_detail) da Shopee Shinsei e 41 pedidos
+# da Shopee AKG (taxa informada ao Bling): commission_fee 18,6% + service_fee 1,4%
+# + R$4,50 por unidade = tabela 20% + R$4,50; além disso o escrow desconta
+# ads_escrow_top_up_fee_or_technical_support_fee (1,5%) e
+# shipping_seller_protection_fee_amount (R$0,49 por pedido). Frete: R$0 (Frete Grátis).
+SHOPEE_FAIXAS_BR: list[tuple[float, float, float, float]] = [
+    # (preco_min, preco_max, comissao_pct, taxa_fixa_por_unidade)
+    (0.0,    79.99,        0.20, 4.50),
+    (80.0,   99.99,        0.14, 16.00),
+    (100.0,  199.99,       0.14, 20.00),
+    (200.0,  999999999.0,  0.14, 26.00),
+]
+SHOPEE_LIMIAR_MEIO_PRECO = 9.0   # abaixo disso a taxa fixa é metade do preço do item
+SHOPEE_EXTRA_PCT = 0.015         # ads/suporte técnico descontado no repasse
+SHOPEE_TAXA_PEDIDO = 0.49        # proteção de envio do vendedor, por pedido
+
+
+def tabela_shopee(preco: float, unidades_no_pedido: int = 1) -> dict:
+    """
+    Taxas Shopee BR para um item ao preço `preco` (Shinsei e AKG — mesma tabela).
+    Retorna comissão (%), extra (%), total_pct e taxa fixa por unidade já com a
+    parcela da taxa por pedido (R$0,49 / unidades_no_pedido).
+    """
+    preco = float(preco or 0)
+    pmin, pmax, com, fixo = SHOPEE_FAIXAS_BR[-1]
+    for fmin, fmax, fcom, ffixo in SHOPEE_FAIXAS_BR:
+        if preco <= fmax + 1e-9:
+            pmin, pmax, com, fixo = fmin, fmax, fcom, ffixo
+            break
+    meio_preco = preco < SHOPEE_LIMIAR_MEIO_PRECO
+    if meio_preco:
+        fixo = round(preco / 2, 2)
+    unid = max(int(unidades_no_pedido or 1), 1)
+    taxa_fixa = round(fixo + SHOPEE_TAXA_PEDIDO / unid, 2)
+    total_pct = round(com + SHOPEE_EXTRA_PCT, 4)
+    total = round(preco * total_pct + taxa_fixa, 2)
+    return {
+        "comissao_pct": com,
+        "extra_pct": SHOPEE_EXTRA_PCT,
+        "total_pct": total_pct,
+        "taxa_fixa_unidade": fixo,
+        "taxa_pedido": SHOPEE_TAXA_PEDIDO,
+        "taxa_fixa": taxa_fixa,
+        "meio_preco": meio_preco,
+        "preco_min": pmin,
+        "preco_max": pmax,
+        "total_shopee": total,
+        "voce_recebe": round(preco - total, 2),
+        "source": "tabela_oficial_cnpj+escrow_11_12_2026",
+    }
+
+
 def _load_cache() -> dict:
     if not CACHE_PATH.exists():
         return {}
@@ -174,17 +227,24 @@ def _calcular_taxa_efetiva_de_pedidos() -> dict | None:
             oi   = resp.get("order_income") or resp
             # Usa preço do produto (sem frete) como base do cálculo
             items = oi.get("items") or []
+            # discounted_price do escrow já é o TOTAL da linha (qtd × unitário)
             product_price = sum(
-                float(it.get("discounted_price", 0) or 0) * int(it.get("quantity_purchased", 1))
-                for it in items
+                float(it.get("discounted_price", 0) or 0) for it in items
             ) or float(oi.get("order_discounted_price", 0) or oi.get("buyer_total_amount", 0) or 0)
             if product_price <= 0:
                 continue
             # Usa taxa de serviço proporcional (exclui taxas fixas)
             # Aproximação: 2% de taxa de pagamento publicada pela Shopee BR
+            if not float(oi.get("commission_fee", 0) or 0):
+                continue  # cancelado/devolvido: repasse sem comissão
             total_receita   += product_price
             total_comissao  += float(oi.get("commission_fee", 0) or 0)
-            total_pagamento += product_price * 0.02  # taxa de pagamento padrão Shopee BR
+            # service_fee (1,4% + fixo/unid), transação e demais descontos do repasse
+            total_pagamento += sum(float(oi.get(k, 0) or 0) for k in (
+                "service_fee", "seller_transaction_fee", "seller_order_processing_fee",
+                "campaign_fee", "order_ams_commission_fee",
+                "ads_escrow_top_up_fee_or_technical_support_fee",
+                "shipping_seller_protection_fee_amount"))
             count += 1
             time.sleep(0.2)
 
@@ -195,7 +255,7 @@ def _calcular_taxa_efetiva_de_pedidos() -> dict | None:
             "comissao_pct":  round(total_comissao  / total_receita, 4),
             "pagamento_pct": round(total_pagamento / total_receita, 4),
             "total_pct":     round((total_comissao + total_pagamento) / total_receita, 4),
-            "source":        "pedidos_reais",
+            "source":        "pedidos_reais (diagnóstico; inclui taxas fixas no %)",
             "amostras":      count,
         }
     except Exception as e:
@@ -210,41 +270,12 @@ def get_shopee_taxa_real(
     akg: bool = False,
 ) -> dict:
     """
-    Retorna taxas Shopee com cache de 12h.
-    Tenta derivar da análise de pedidos reais; fallback para tabela Brasil.
-    akg=True usa tokens da conta AKG (shopee_tokens_akg.json).
+    Taxas Shopee para precificação (Shinsei e AKG).
+
+    Usa a tabela oficial CNPJ + extras medidos no repasse (ver tabela_shopee).
+    Antes (até 11/12/2026) a média de commission_fee de 10 pedidos sobrescrevia a
+    comissão (≈9,9–14,6%) e ignorava a taxa fixa por unidade — subestimava a taxa
+    real em ~R$3,50 por unidade. A análise de pedidos ficou só como diagnóstico
+    (_calcular_taxa_efetiva_de_pedidos).
     """
-    cache = _load_cache()
-    account_suffix = "_akg" if akg else ""
-    key   = f"shopee_{category_hint or 'default'}{account_suffix}"
-
-    if not force_refresh and key in cache:
-        entry = cache[key]
-        if time.time() - entry.get("ts", 0) < CACHE_TTL:
-            rates = entry["data"]
-            total = round(price * rates["total_pct"], 2)
-            return {**rates, "total_shopee": total, "voce_recebe": round(price - total, 2)}
-
-    # Tentar derivar de pedidos reais (usa token da conta correta)
-    rates = _calcular_taxa_efetiva_de_pedidos() if not akg else None  # AKG sem pedidos ainda → tabela
-
-    if rates:
-        cache[key] = {"ts": time.time(), "data": rates}
-        _save_cache(cache)
-        total = round(price * rates["total_pct"], 2)
-        return {**rates, "total_shopee": total, "voce_recebe": round(price - total, 2)}
-
-    # Fallback: tabela
-    result = _fallback_taxa(price, category_hint)
-    cache[key] = {
-        "ts":   time.time(),
-        "data": {
-            "comissao_pct":  result["comissao_pct"],
-            "pagamento_pct": result["pagamento_pct"],
-            "total_pct":     result["total_pct"],
-            "source":        result["source"],
-            "categoria":     result.get("categoria", "default"),
-        },
-    }
-    _save_cache(cache)
-    return result
+    return tabela_shopee(price)
