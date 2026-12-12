@@ -78,6 +78,14 @@ def _salvar_tokens(tokens: dict, akg: bool = False) -> None:
     path = _tokens_path(akg)
     _DATA_DIR.mkdir(exist_ok=True)
     path.write_text(json.dumps(tokens, indent=2, ensure_ascii=False), encoding="utf-8")
+    if akg:
+        # AKG: cópia persistente nas env vars do Render (sobrevive à perda do arquivo)
+        try:
+            from render_persistence import save_shopee_tokens_akg
+            save_shopee_tokens_akg(tokens.get("access_token", ""), tokens.get("refresh_token", ""),
+                                   int(tokens.get("shop_id", 0) or 0), float(tokens.get("expires_at", 0) or 0))
+        except Exception as _e:
+            logger.warning("Shopee AKG: falha ao persistir tokens no Render: %s", _e)
     # Secret Manager só para conta Shinsei
     if not akg:
         try:

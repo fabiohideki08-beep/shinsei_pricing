@@ -143,6 +143,20 @@ def save_bling_tokens_akg(access_token: str, refresh_token: str) -> bool:
     })
 
 
+def save_shopee_tokens_akg(access_token: str, refresh_token: str, shop_id: int = 0,
+                           expires_at: float = 0) -> bool:
+    """Persiste tokens Shopee AKG nas env vars do Render (o refresh_token rotaciona a cada renovação)."""
+    updates: dict[str, str] = {
+        "SHOPEE_AKG_ACCESS_TOKEN":  access_token,
+        "SHOPEE_AKG_REFRESH_TOKEN": refresh_token,
+    }
+    if shop_id:
+        updates["SHOPEE_AKG_SHOP_ID"] = str(shop_id)
+    if expires_at:
+        updates["SHOPEE_AKG_EXPIRES_AT"] = str(int(expires_at))
+    return _patch_env_vars(updates)
+
+
 def save_shopee_tokens(access_token: str, refresh_token: str, shop_id: int = 0) -> bool:
     """Persiste tokens Shopee nas env vars do Render."""
     updates: dict[str, str] = {

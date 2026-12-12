@@ -248,7 +248,19 @@ def shopee_tokens():
         "expirado": token_expirado(),
         "obtido_em": t.get("obtido_em"),
         "renovado_em": t.get("renovado_em"),
+        "akg": _meta_akg(),
     }
+
+
+def _meta_akg() -> dict | None:
+    """Metadados do token Shopee AKG (sem expor access/refresh)."""
+    ta = _carregar_tokens(akg=True)
+    if not ta:
+        return None
+    exp = float(ta.get("expires_at", 0) or 0)
+    return {"shop_id": ta.get("shop_id"), "expires_at": exp, "expirado": time.time() >= exp,
+            "obtido_em": ta.get("obtido_em"), "renovado_em": ta.get("renovado_em"),
+            "restaurado_em": ta.get("restaurado_em")}
 
 
 @router.get("/shopee/exportar-tokens")

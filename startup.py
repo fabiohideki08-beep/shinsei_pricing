@@ -409,6 +409,33 @@ if shopee_access_token and shopee_refresh_token and shopee_shop_id:
 elif not shopee_tokens_path.exists():
     pr("INFO: SHOPEE_ACCESS_TOKEN não definido — shopee_tokens.json não criado (OAuth necessário)")
 
+# ── Shopee AKG tokens (shopee_tokens_akg.json) ───────────────────────────────
+# O arquivo fica no disco persistente; as env vars SHOPEE_AKG_* são a cópia de segurança
+# gravada a cada renovação. Só recria o arquivo se faltar ou se a env var for mais nova.
+# Não renova aqui: o token_autorefresh renova antes de vencer.
+_sh_akg_access  = os.getenv("SHOPEE_AKG_ACCESS_TOKEN", "")
+_sh_akg_refresh = os.getenv("SHOPEE_AKG_REFRESH_TOKEN", "")
+_sh_akg_shop    = os.getenv("SHOPEE_AKG_SHOP_ID", "")
+_sh_akg_exp     = float(os.getenv("SHOPEE_AKG_EXPIRES_AT", "0") or 0)
+_sh_akg_path    = DATA_DIR / "shopee_tokens_akg.json"
+if _sh_akg_access and _sh_akg_refresh and _sh_akg_shop:
+    _atual = {}
+    try:
+        if _sh_akg_path.exists():
+            _atual = json.loads(_sh_akg_path.read_text(encoding="utf-8"))
+    except Exception:
+        _atual = {}
+    if not _atual.get("refresh_token") or float(_atual.get("expires_at", 0) or 0) < _sh_akg_exp:
+        _sh_akg_path.write_text(json.dumps({
+            **_atual,
+            "access_token":  _sh_akg_access,
+            "refresh_token": _sh_akg_refresh,
+            "shop_id":       int(_sh_akg_shop),
+            "expires_at":    _sh_akg_exp,
+            "restaurado_em": datetime.now(timezone.utc).isoformat(),
+        }, indent=2, ensure_ascii=False), encoding="utf-8")
+        pr("shopee_tokens_akg.json restaurado a partir das env vars")
+
 # ── Amazon config (amazon_config.json) ───────────────────────────────────────
 amazon_client_id     = os.getenv("AMAZON_CLIENT_ID", "")
 amazon_client_secret = os.getenv("AMAZON_CLIENT_SECRET", "")

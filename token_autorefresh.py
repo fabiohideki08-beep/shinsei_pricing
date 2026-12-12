@@ -295,6 +295,53 @@ def _renovar_shopee() -> bool:
         return False
 
 
+def _renovar_shopee_akg() -> bool:
+    """Renova o token Shopee AKG via refresh_token (só no servidor). _salvar_tokens persiste no Render."""
+    try:
+        from services.shopee import ShopeeOAuthService
+        result = ShopeeOAuthService(akg=True).renovar_token()
+        if not result.get("success"):
+            logger.error("Shopee AKG auto-refresh falhou: %s", result.get("error"))
+            return False
+        logger.info("Shopee AKG: token renovado automaticamente ✓ (expira em %s)",
+                    time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime(result["data"].get("expires_at", 0))))
+        return True
+    except Exception as e:
+        logger.error("Shopee AKG auto-refresh erro: %s", e)
+        return False
+
+
+def _checar_expiry_shopee_akg() -> float:
+    """Segundos até expirar o token Shopee AKG; -1 se não há token."""
+    try:
+        p = DATA_DIR / "shopee_tokens_akg.json"
+        if not p.exists():
+            return -1
+        tok = json.loads(p.read_text(encoding="utf-8"))
+        if not tok.get("refresh_token"):
+            return -1
+        return max(0, float(tok.get("expires_at", 0) or 0) - time.time())
+    except Exception:
+        return -1
+
+
+def _persistir_shopee_akg_se_preciso() -> None:
+    """Primeira execução: copia o token AKG do arquivo para as env vars do Render se ainda não estiver lá."""
+    try:
+        p = DATA_DIR / "shopee_tokens_akg.json"
+        if not p.exists():
+            return
+        tok = json.loads(p.read_text(encoding="utf-8"))
+        if tok.get("refresh_token") and os.getenv("SHOPEE_AKG_REFRESH_TOKEN", "") != tok["refresh_token"]:
+            from render_persistence import save_shopee_tokens_akg
+            if save_shopee_tokens_akg(tok.get("access_token", ""), tok["refresh_token"],
+                                      int(tok.get("shop_id", 0) or 0), float(tok.get("expires_at", 0) or 0)):
+                os.environ["SHOPEE_AKG_REFRESH_TOKEN"] = tok["refresh_token"]
+                logger.info("Shopee AKG: token copiado para as env vars do Render ✓")
+    except Exception as e:
+        logger.warning("Shopee AKG: falha ao persistir token atual: %s", e)
+
+
 def _checar_expiry_shopee() -> float:
     """Retorna segundos até expirar o token Shopee. -1 se desconhecido."""
     try:
@@ -500,6 +547,18 @@ def _loop():
                     _ultima_renovacao["shopee"] = agora
         except Exception as e:
             logger.error("Auto-refresh Shopee inesperado: %s", e)
+
+        # ── Shopee AKG ─────────────────────────────────────────────────────────
+        try:
+            _persistir_shopee_akg_se_preciso()
+            restante = _checar_expiry_shopee_akg()
+            ult = _ultima_renovacao.get("shopee_akg", 0)
+            if restante >= 0 and restante < LIMITE_SHOPEE and (agora - ult) > COOLDOWN:
+                logger.info("Shopee AKG: expira em %.0f min — renovando…", restante / 60)
+                if _renovar_shopee_akg():
+                    _ultima_renovacao["shopee_akg"] = agora
+        except Exception as e:
+            logger.error("Auto-refresh Shopee AKG inesperado: %s", e)
 
         # ── ML Shinsei ─────────────────────────────────────────────────────────
         try:
